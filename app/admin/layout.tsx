@@ -1,16 +1,16 @@
 import { PropsWithChildren } from 'react';
-import { isAdmin } from '@/lib/admin';
+import { requireAdmin } from '@/lib/admin/server';
 import { redirect } from 'next/navigation';
 
 export const metadata = {
-  title: 'Admin Dashboard - AJ',
+  title: 'Admin Dashboard - Scira',
   description: 'Admin dashboard for managing users and system settings',
 };
 
 export default async function AdminLayout({ children }: PropsWithChildren) {
-  const admin = await isAdmin();
-
-  if (!admin) {
+  try {
+    await requireAdmin();
+  } catch {
     redirect('/');
   }
 
