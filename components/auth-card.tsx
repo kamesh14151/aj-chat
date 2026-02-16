@@ -144,7 +144,7 @@ export default function AuthCard({ title, description, mode = 'sign-in' }: AuthC
           provider="google"
           loading={googleLoading}
           setLoading={setGoogleLoading}
-          callbackURL="/"
+          callbackURL="/auth-success"
           icon={<AuthIcons.Google className="w-4 h-4" />}
           isLastUsed={lastMethod === 'google'}
         />
@@ -153,7 +153,7 @@ export default function AuthCard({ title, description, mode = 'sign-in' }: AuthC
           provider="github"
           loading={githubLoading}
           setLoading={setGithubLoading}
-          callbackURL="/"
+          callbackURL="/auth-success"
           icon={<AuthIcons.Github className="w-4 h-4" />}
           isLastUsed={lastMethod === 'github'}
         />
@@ -162,7 +162,7 @@ export default function AuthCard({ title, description, mode = 'sign-in' }: AuthC
           provider="twitter"
           loading={twitterLoading}
           setLoading={setTwitterLoading}
-          callbackURL="/"
+          callbackURL="/auth-success"
           icon={<AuthIcons.Twitter className="w-4 h-4" />}
           isLastUsed={lastMethod === 'twitter'}
         />
@@ -171,7 +171,7 @@ export default function AuthCard({ title, description, mode = 'sign-in' }: AuthC
           provider="microsoft"
           loading={microsoftLoading}
           setLoading={setMicrosoftLoading}
-          callbackURL="/"
+          callbackURL="/auth-success"
           icon={<AuthIcons.Microsoft className="w-4 h-4" />}
           isLastUsed={lastMethod === 'microsoft'}
         />
