@@ -647,77 +647,85 @@ export default function AccountPage() {
 
         {/* View Session Dialog */}
         <Dialog open={!!sessionToView} onOpenChange={() => setSessionToView(null)}>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle>Session Details</DialogTitle>
               <DialogDescription>
-                {sessionToView?.location?.city && sessionToView?.location?.city !== 'Unknown' 
-                  ? `${sessionToView.location.city}, ${sessionToView.location.country}`
-                  : 'Session information'}
+                Manage your active sessions below.
               </DialogDescription>
             </DialogHeader>
             {sessionToView && (
-              <div className="space-y-4">
-                {/* Compact Info Grid */}
-                <div className="grid grid-cols-2 gap-3 text-sm">
-                  <div>
-                    <p className="text-muted-foreground text-xs mb-1">Location</p>
-                    <p className="font-medium">
-                      {sessionToView.location?.city && sessionToView.location.city !== 'Unknown'
-                        ? `${sessionToView.location.city}, ${sessionToView.location.region}`
-                        : 'Unknown'}
-                    </p>
+              <div className="space-y-6">
+                {/* Map */}
+                <div className="h-[300px] rounded-lg overflow-hidden border">
+                  <SessionMap
+                    city={sessionToView.location?.city}
+                    region={sessionToView.location?.region}
+                    country={sessionToView.location?.country}
+                    ipAddress={sessionToView.ipAddress || undefined}
+                  />
+                </div>
+
+                {/* Session Information Grid */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">City</p>
+                    <p className="font-medium">{sessionToView.location?.city || 'Unknown'}</p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs mb-1">Country</p>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Region</p>
+                    <p className="font-medium">{sessionToView.location?.region || 'Unknown'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Country</p>
                     <p className="font-medium">{sessionToView.location?.country || 'Unknown'}</p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs mb-1">IP Address</p>
-                    <p className="font-mono text-xs">{sessionToView.ipAddress || 'Unknown'}</p>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Timezone</p>
+                    <p className="font-medium">{sessionToView.location?.timezone || 'Unknown'}</p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs mb-1">Browser</p>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">IP Address</p>
+                    <p className="font-mono text-sm">{sessionToView.ipAddress || 'Unknown'}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Browser</p>
                     <p className="font-medium">{parseUserAgent(sessionToView.userAgent)}</p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs mb-1">Created</p>
-                    <p className="font-medium">{format(new Date(sessionToView.createdAt), 'MMM dd, yyyy')}</p>
-                    <p className="text-xs text-muted-foreground">{format(new Date(sessionToView.createdAt), 'h:mm a')}</p>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Created</p>
+                    <p className="font-medium">{format(new Date(sessionToView.createdAt), 'MMM dd, yyyy, h:mm a')}</p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs mb-1">Expires</p>
-                    <p className="font-medium">{format(new Date(sessionToView.expiresAt), 'MMM dd, yyyy')}</p>
-                    <p className="text-xs text-muted-foreground">{format(new Date(sessionToView.expiresAt), 'h:mm a')}</p>
+                  <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Expires</p>
+                    <p className="font-medium">{format(new Date(sessionToView.expiresAt), 'MMM dd, yyyy, h:mm a')}</p>
                   </div>
                 </div>
 
                 {sessionToView.userAgent && (
-                  <div className="pt-2 border-t">
-                    <p className="text-muted-foreground text-xs mb-1">User Agent</p>
-                    <p className="text-xs font-mono break-all bg-muted p-2 rounded">
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">User Agent</p>
+                    <p className="text-xs font-mono break-all bg-muted p-3 rounded border">
                       {sessionToView.userAgent}
                     </p>
                   </div>
                 )}
               </div>
             )}
-            <DialogFooter className="gap-2 sm:gap-0">
+            <DialogFooter className="gap-2">
               {sessionToView && sessionToView.id !== sessions[0]?.id && (
                 <Button
                   variant="destructive"
-                  size="sm"
                   onClick={() => {
                     setSessionToView(null);
                     setSelectedSessionId(sessionToView.id);
                     setDeleteDialogOpen(true);
                   }}
                 >
-                  <Trash2 className="h-4 w-4 mr-2" />
-                  Delete
+                  Delete session
                 </Button>
               )}
-              <Button variant="outline" size="sm" onClick={() => setSessionToView(null)}>
+              <Button variant="outline" onClick={() => setSessionToView(null)}>
                 Close
               </Button>
             </DialogFooter>
