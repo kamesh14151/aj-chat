@@ -94,45 +94,7 @@ export default function AccountPage() {
       if (!response.ok) throw new Error('Failed to fetch sessions');
       const data = await response.json();
       
-      // Fetch location data for each session
-      const sessionsWithLocation = await Promise.all(
-        (data.sessions || []).map(async (session: Session) => {
-          if (session.ipAddress) {
-            try {
-              const locationResponse = await fetch(
-                `http://ip-api.com/json/${session.ipAddress}?fields=status,city,regionName,country,timezone`
-              );
-              const locationData = await locationResponse.json();
-              
-              if (locationData.status === 'success') {
-                return {
-                  ...session,
-                  location: {
-                    city: locationData.city || 'Unknown',
-                    region: locationData.regionName || 'Unknown',
-                    country: locationData.country || 'Unknown',
-                    timezone: locationData.timezone || 'Unknown',
-                  },
-                };
-              }
-            } catch (error) {
-              console.error('Error fetching location:', error);
-            }
-          }
-          
-          return {
-            ...session,
-            location: {
-              city: '-',
-              region: '-',
-              country: '-',
-              timezone: '-',
-            },
-          };
-        })
-      );
-      
-      setSessions(sessionsWithLocation);
+      setSessions(data.sessions || []);
     } catch (error) {
       console.error('Error fetching sessions:', error);
       toast.error('Failed to load sessions');
@@ -519,23 +481,23 @@ export default function AccountPage() {
                         <div className="space-y-3">
                           <div className="flex justify-between py-2 border-b">
                             <span className="text-sm text-muted-foreground">City</span>
-                            <span className="text-sm font-medium">{sessions[0].location?.city || '-'}</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.city || 'Unknown'}</span>
                           </div>
                           <div className="flex justify-between py-2 border-b">
                             <span className="text-sm text-muted-foreground">Region</span>
-                            <span className="text-sm font-medium">{sessions[0].location?.region || '-'}</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.region || 'Unknown'}</span>
                           </div>
                           <div className="flex justify-between py-2 border-b">
                             <span className="text-sm text-muted-foreground">Country</span>
-                            <span className="text-sm font-medium">{sessions[0].location?.country || '-'}</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.country || 'Unknown'}</span>
                           </div>
                           <div className="flex justify-between py-2 border-b">
                             <span className="text-sm text-muted-foreground">Timezone</span>
-                            <span className="text-sm font-medium">{sessions[0].location?.timezone || '-'}</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.timezone || 'Unknown'}</span>
                           </div>
                           <div className="flex justify-between py-2">
                             <span className="text-sm text-muted-foreground">IP Address</span>
-                            <span className="text-sm font-medium font-mono">{sessions[0].ipAddress || '-'}</span>
+                            <span className="text-sm font-medium font-mono">{sessions[0].ipAddress || 'Unknown'}</span>
                           </div>
                         </div>
                       </div>
@@ -560,9 +522,9 @@ export default function AccountPage() {
                             {sessions.map((session) => (
                               <TableRow key={session.id} className="cursor-pointer hover:bg-muted/50">
                                 <TableCell onClick={() => setSessionToView(session)}>
-                                  {session.location?.city && session.location.city !== '-' 
-                                    ? session.location.city 
-                                    : '-'}
+                                  {session.location?.city && session.location.city !== 'Unknown' 
+                                    ? `${session.location.city}, ${session.location.country}` 
+                                    : 'Unknown location'}
                                 </TableCell>
                                 <TableCell onClick={() => setSessionToView(session)}>
                                   {format(new Date(session.createdAt), 'MMM dd, yyyy')}
@@ -685,89 +647,77 @@ export default function AccountPage() {
 
         {/* View Session Dialog */}
         <Dialog open={!!sessionToView} onOpenChange={() => setSessionToView(null)}>
-          <DialogContent className="max-w-3xl">
+          <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Session Details</DialogTitle>
+              <DialogDescription>
+                {sessionToView?.location?.city && sessionToView?.location?.city !== 'Unknown' 
+                  ? `${sessionToView.location.city}, ${sessionToView.location.country}`
+                  : 'Session information'}
+              </DialogDescription>
             </DialogHeader>
             {sessionToView && (
-              <div className="space-y-6">
-                {/* Map */}
-                {sessionToView.location && (
-                  <div className="h-[200px] rounded-lg overflow-hidden border">
-                    <SessionMap
-                      city={sessionToView.location.city}
-                      region={sessionToView.location.region}
-                      country={sessionToView.location.country}
-                      ipAddress={sessionToView.ipAddress || undefined}
-                    />
+              <div className="space-y-4">
+                {/* Compact Info Grid */}
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-1">Location</p>
+                    <p className="font-medium">
+                      {sessionToView.location?.city && sessionToView.location.city !== 'Unknown'
+                        ? `${sessionToView.location.city}, ${sessionToView.location.region}`
+                        : 'Unknown'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-1">Country</p>
+                    <p className="font-medium">{sessionToView.location?.country || 'Unknown'}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-1">IP Address</p>
+                    <p className="font-mono text-xs">{sessionToView.ipAddress || 'Unknown'}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-1">Browser</p>
+                    <p className="font-medium">{parseUserAgent(sessionToView.userAgent)}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-1">Created</p>
+                    <p className="font-medium">{format(new Date(sessionToView.createdAt), 'MMM dd, yyyy')}</p>
+                    <p className="text-xs text-muted-foreground">{format(new Date(sessionToView.createdAt), 'h:mm a')}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-1">Expires</p>
+                    <p className="font-medium">{format(new Date(sessionToView.expiresAt), 'MMM dd, yyyy')}</p>
+                    <p className="text-xs text-muted-foreground">{format(new Date(sessionToView.expiresAt), 'h:mm a')}</p>
+                  </div>
+                </div>
+
+                {sessionToView.userAgent && (
+                  <div className="pt-2 border-t">
+                    <p className="text-muted-foreground text-xs mb-1">User Agent</p>
+                    <p className="text-xs font-mono break-all bg-muted p-2 rounded">
+                      {sessionToView.userAgent}
+                    </p>
                   </div>
                 )}
-
-                {/* Location Details */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="grid gap-2">
-                    <Label>City</Label>
-                    <p className="text-sm">{sessionToView.location?.city || '-'}</p>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label>Region</Label>
-                    <p className="text-sm">{sessionToView.location?.region || '-'}</p>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label>Country</Label>
-                    <p className="text-sm">{sessionToView.location?.country || '-'}</p>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label>Timezone</Label>
-                    <p className="text-sm">{sessionToView.location?.timezone || '-'}</p>
-                  </div>
-                </div>
-
-                <Separator />
-
-                {/* Session Details */}
-                <div className="grid gap-4">
-                  <div className="grid gap-2">
-                    <Label>IP Address</Label>
-                    <p className="text-sm font-mono">{sessionToView.ipAddress || 'Unknown'}</p>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label>Browser</Label>
-                    <p className="text-sm">{parseUserAgent(sessionToView.userAgent)}</p>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label>Created</Label>
-                    <p className="text-sm">{format(new Date(sessionToView.createdAt), 'PPpp')}</p>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label>Expires</Label>
-                    <p className="text-sm">{format(new Date(sessionToView.expiresAt), 'PPpp')}</p>
-                  </div>
-                  {sessionToView.userAgent && (
-                    <div className="grid gap-2">
-                      <Label>User Agent</Label>
-                      <p className="text-xs font-mono break-all bg-muted p-2 rounded">
-                        {sessionToView.userAgent}
-                      </p>
-                    </div>
-                  )}
-                </div>
               </div>
             )}
-            <DialogFooter className="gap-2">
+            <DialogFooter className="gap-2 sm:gap-0">
               {sessionToView && sessionToView.id !== sessions[0]?.id && (
                 <Button
                   variant="destructive"
+                  size="sm"
                   onClick={() => {
                     setSessionToView(null);
                     setSelectedSessionId(sessionToView.id);
                     setDeleteDialogOpen(true);
                   }}
                 >
-                  Delete session
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Delete
                 </Button>
               )}
-              <Button variant="outline" onClick={() => setSessionToView(null)}>
+              <Button variant="outline" size="sm" onClick={() => setSessionToView(null)}>
                 Close
               </Button>
             </DialogFooter>
