@@ -20,7 +20,7 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
             {/* Logo */}
             <Section style={logoSection}>
               <Img 
-                src="https://scira-jade-one.vercel.app/icon.png" 
+                src="https://chat.ajcompany.me/icon.png" 
                 alt="AJ AI" 
                 width="48"
                 height="48"
@@ -63,15 +63,15 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
           <Section style={section}>
             <Text style={paragraph}>
               If this was you, you can ignore this alert. If you noticed any suspicious activity on your account, please{' '}
-              <Link href="https://scira-jade-one.vercel.app/settings" style={link}>
+              <Link href="https://chat.ajcompany.me/settings/account" style={link}>
                 change your password
               </Link>
               {' '}and{' '}
-              <Link href="https://scira-jade-one.vercel.app/settings" style={link}>
+              <Link href="https://chat.ajcompany.me/settings/account" style={link}>
                 enable two-factor authentication
               </Link>
               {' '}on your{' '}
-              <Link href="https://scira-jade-one.vercel.app/settings" style={link}>
+              <Link href="https://chat.ajcompany.me/settings/account" style={link}>
                 account page.
               </Link>
             </Text>
