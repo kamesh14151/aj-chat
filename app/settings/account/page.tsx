@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useUser } from '@/contexts/user-context';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { SessionMap } from '@/components/session-map';
+
+// Dynamically import SessionMap to avoid SSR issues with Leaflet
+const SessionMap = dynamic(() => import('@/components/session-map').then(mod => mod.SessionMap), {
+  ssr: false,
+  loading: () => <div className="h-[300px] bg-muted animate-pulse rounded-lg" />,
+});
 
 interface Session {
   id: string;
