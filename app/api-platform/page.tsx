@@ -6,9 +6,10 @@ import { Button } from '@/components/ui/button';
 import { SidebarLayout } from '@/components/sidebar-layout';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { ThemeSwitcher } from '@/components/theme-switcher';
-import { Code2, Zap, Server, Globe, Rocket, MapPin, Copy, CheckCircle2 } from 'lucide-react';
+import { Code2, Zap, Server, Globe, Rocket, MapPin, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
 
 export default function ApiPlatformPage() {
   const [copiedEndpoint, setCopiedEndpoint] = useState<string | null>(null);
@@ -158,7 +159,7 @@ export default function ApiPlatformPage() {
                     onClick={() => copyToClipboard('/api/byte', 'byte')}
                   >
                     {copiedEndpoint === 'byte' ? (
-                      <CheckCircle2 className="h-4 w-4 text-green-500" />
+                      <Check className="h-4 w-4 text-green-500" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -179,7 +180,7 @@ export default function ApiPlatformPage() {
                     onClick={() => copyToClipboard('/api/health', 'health')}
                   >
                     {copiedEndpoint === 'health' ? (
-                      <CheckCircle2 className="h-4 w-4 text-green-500" />
+                      <Check className="h-4 w-4 text-green-500" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -205,12 +206,12 @@ export default function ApiPlatformPage() {
                   <p className="font-semibold">BYTE Mini</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Base Model</p>
-                  <p className="font-semibold">Llama 3.3 70B Versatile</p>
+                  <p className="text-sm text-muted-foreground">Architecture</p>
+                  <p className="font-semibold">Transformer-based Neural Network</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Provider</p>
-                  <p className="font-semibold">Groq Cloud</p>
+                  <p className="text-sm text-muted-foreground">Parameters</p>
+                  <p className="font-semibold">70 Billion</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">Developer</p>
@@ -238,24 +239,28 @@ export default function ApiPlatformPage() {
               <CardDescription>Try it out with cURL</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="relative">
-                <pre className="p-4 rounded-lg bg-muted/50 border overflow-x-auto">
-                  <code className="text-sm font-mono">
-                    {curlExample}
-                  </code>
-                </pre>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="absolute top-2 right-2"
-                  onClick={() => copyToClipboard(curlExample, 'curl')}
-                >
-                  {copiedEndpoint === 'curl' ? (
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
-                  ) : (
-                    <Copy className="h-4 w-4" />
-                  )}
-                </Button>
+              <div className="group relative my-2 rounded-md border border-border bg-accent overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-2 bg-accent border-b border-border">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">bash</span>
+                    <span className="text-xs text-muted-foreground">{curlExample.split('\n').length} lines</span>
+                  </div>
+                  <button
+                    onClick={() => copyToClipboard(curlExample, 'curl')}
+                    className={cn(
+                      'p-1 rounded border border-border bg-background shadow-sm transition-colors touch-manipulation',
+                      copiedEndpoint === 'curl' ? 'text-primary' : 'text-muted-foreground hover:text-foreground active:text-foreground',
+                    )}
+                    title={copiedEndpoint === 'curl' ? 'Copied!' : 'Copy code'}
+                  >
+                    {copiedEndpoint === 'curl' ? <Check size={12} /> : <Copy size={12} />}
+                  </button>
+                </div>
+                <div className="relative">
+                  <pre className="font-mono text-sm leading-relaxed p-4 whitespace-pre overflow-x-auto">
+                    <code>{curlExample}</code>
+                  </pre>
+                </div>
               </div>
 
               <div className="flex items-center gap-2">
@@ -282,10 +287,10 @@ export default function ApiPlatformPage() {
                 <Rocket className="h-4 w-4 text-primary" />
               </div>
               <div className="flex-1 space-y-1">
-                <p className="font-medium">First Custom Model by AJ STUDIOZ</p>
+                <p className="font-medium">Proprietary AI Model by AJ STUDIOZ</p>
                 <p className="text-sm text-muted-foreground">
-                  BYTE Mini is our first custom-hosted AI model, optimized for performance and powered by Llama 3.3 70B Versatile.
-                  Hosted in South India for optimal latency across the region.
+                  BYTE Mini is our proprietary large language model with 70 billion parameters, designed for high-performance conversational AI.
+                  Hosted in South India for optimal latency and reliability across the region.
                 </p>
               </div>
             </div>
