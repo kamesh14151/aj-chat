@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { sessionId: string } }
+  { params }: { params: Promise<{ sessionId: string }> }
 ) {
   try {
     const requestHeaders = await headers();
@@ -24,7 +24,7 @@ export async function DELETE(
       );
     }
 
-    const sessionId = params.sessionId;
+    const { sessionId } = await params;
 
     // Don't allow deleting current session
     if (sessionId === currentSession.session.id) {
