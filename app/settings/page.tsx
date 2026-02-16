@@ -11,7 +11,7 @@ import {
 } from '@/components/settings-dialog';
 import { cn } from '@/lib/utils';
 import { HugeiconsIcon } from '@/components/ui/hugeicons';
-import { Analytics01Icon, Settings02Icon, Crown02Icon, ConnectIcon, Brain02Icon } from '@hugeicons/core-free-icons';
+import { Analytics01Icon, Settings02Icon, Crown02Icon, ConnectIcon, Brain02Icon, UserIcon } from '@hugeicons/core-free-icons';
 import { useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -29,6 +29,7 @@ import { Button } from '@/components/ui/button';
 import { LogoutIcon } from '@hugeicons/core-free-icons';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 function SettingsContent() {
   const { user, isProUser, isLoading, subscriptionData } = useUser();
@@ -43,6 +44,7 @@ function SettingsContent() {
   const [blurPersonalInfo, setBlurPersonalInfo] = useSyncedPreferences<boolean>('scira-blur-personal-info', false);
 
   const tabs = [
+    { value: 'account', label: 'Account', icon: UserIcon, href: '/settings/account' },
     { value: 'usage', label: 'Usage', icon: Analytics01Icon },
     { value: 'subscription', label: 'Subscription', icon: Crown02Icon },
     { value: 'preferences', label: 'Preferences', icon: Settings02Icon },
@@ -144,7 +146,14 @@ function SettingsContent() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col lg:flex-row gap-6">
           {/* Mobile Dropdown */}
           <div className="lg:hidden">
-            <Select value={activeTab} onValueChange={setActiveTab}>
+            <Select value={activeTab} onValueChange={(value) => {
+              const tab = tabs.find((t) => t.value === value);
+              if (tab?.href) {
+                router.push(tab.href);
+              } else {
+                setActiveTab(value);
+              }
+            }}>
               <SelectTrigger className="w-full">
                 <SelectValue>
                   {tabs.find((t) => t.value === activeTab) && (
@@ -250,19 +259,40 @@ function SettingsContent() {
             {/* Tabs */}
             <Card className="p-2 shadow-none">
               <TabsList className="flex flex-col h-auto w-full bg-transparent gap-1">
-                {tabs.map((tab) => (
-                  <TabsTrigger
-                    key={tab.value}
-                    value={tab.value}
-                    className={cn(
-                      'w-full justify-start gap-3 px-4 py-3 data-[state=active]:bg-accent data-[state=active]:text-accent-foreground',
-                      'hover:bg-accent/50 transition-colors shadow-none!',
-                    )}
-                  >
-                    <HugeiconsIcon icon={tab.icon} size={18} strokeWidth={1.5} />
-                    <span className="font-medium">{tab.label}</span>
-                  </TabsTrigger>
-                ))}
+                {tabs.map((tab) => {
+                  // If tab has href, render as Link
+                  if (tab.href) {
+                    return (
+                      <Link key={tab.value} href={tab.href} className="w-full">
+                        <div
+                          className={cn(
+                            'w-full justify-start gap-3 px-4 py-3 rounded-md flex items-center cursor-pointer',
+                            'hover:bg-accent/50 transition-colors',
+                            activeTab === tab.value && 'bg-accent text-accent-foreground',
+                          )}
+                        >
+                          <HugeiconsIcon icon={tab.icon} size={18} strokeWidth={1.5} />
+                          <span className="font-medium">{tab.label}</span>
+                        </div>
+                      </Link>
+                    );
+                  }
+                  
+                  // Otherwise, render as TabsTrigger
+                  return (
+                    <TabsTrigger
+                      key={tab.value}
+                      value={tab.value}
+                      className={cn(
+                        'w-full justify-start gap-3 px-4 py-3 data-[state=active]:bg-accent data-[state=active]:text-accent-foreground',
+                        'hover:bg-accent/50 transition-colors shadow-none!',
+                      )}
+                    >
+                      <HugeiconsIcon icon={tab.icon} size={18} strokeWidth={1.5} />
+                      <span className="font-medium">{tab.label}</span>
+                    </TabsTrigger>
+                  );
+                })}
               </TabsList>
             </Card>
           </aside>
