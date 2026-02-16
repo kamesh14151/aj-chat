@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Check } from 'lucide-react';
 
 /**
  * Post-OAuth success page that triggers email notification
@@ -41,11 +41,38 @@ export default function AuthSuccessPage() {
   }, [router]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen">
-      <div className="text-center space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin mx-auto text-primary" />
-        <h2 className="text-xl font-medium">Completing sign in...</h2>
-        <p className="text-sm text-muted-foreground">You'll be redirected shortly</p>
+    <div className="fixed inset-0 w-full h-full bg-background flex items-center justify-center p-4">
+      <div className="max-w-md w-full">
+        <div className="text-center space-y-6">
+          {/* Animated loader */}
+          <div className="relative mx-auto w-16 h-16">
+            <div className="absolute inset-0 rounded-full border-4 border-muted"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary animate-spin"></div>
+            <Loader2 className="absolute inset-0 m-auto w-8 h-8 text-primary animate-pulse" />
+          </div>
+
+          {/* Heading */}
+          <div className="space-y-2">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              Completing sign in...
+            </h1>
+            <p className="text-muted-foreground">
+              You'll be redirected shortly
+            </p>
+          </div>
+
+          {/* Progress indicators */}
+          <div className="space-y-3 pt-4">
+            <div className="flex items-center gap-3 text-sm">
+              <Check className="w-4 h-4 text-green-500" />
+              <span className="text-muted-foreground">Authentication successful</span>
+            </div>
+            <div className="flex items-center gap-3 text-sm">
+              <Loader2 className="w-4 h-4 animate-spin text-primary" />
+              <span className="text-muted-foreground">Setting up your account...</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
