@@ -564,23 +564,25 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
             </SidebarMenuButton>
           </SidebarMenuItem>
 
-          {/* API */}
+          {/* API Platform */}
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              tooltip="API"
-              className="hover:bg-primary/10 transition-all duration-200"
+              tooltip="API Platform"
+              className={cn(
+                'hover:bg-primary/10 transition-all duration-200',
+                pathname === '/api-platform' ? 'bg-primary/15 text-foreground font-medium' : ''
+              )}
             >
-              <a
-                href="https://api.scira.ai/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                prefetch={true}
+                href="/api-platform"
                 onClick={closeMobileSidebar}
                 className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-full"
               >
                 <CodeIcon size={18} weight="regular" />
-                <span className="group-data-[collapsible=icon]:hidden">API</span>
-              </a>
+                <span className="group-data-[collapsible=icon]:hidden">API Platform</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
