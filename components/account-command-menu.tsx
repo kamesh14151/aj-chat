@@ -11,7 +11,7 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command';
-import { User, Settings, Shield, Monitor, Download, LogOut, Home, Mail, Key } from 'lucide-react';
+import { User, Settings, Shield, Monitor, Download, LogOut, Home, Mail, Key, Search } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { toast } from 'sonner';
 
@@ -40,11 +40,13 @@ export function AccountCommandMenu() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="text-sm text-muted-foreground hover:text-foreground transition-colors hidden md:flex items-center gap-2"
+        className="inline-flex items-center gap-2 h-8 px-3 rounded-md border border-input bg-transparent hover:bg-accent hover:text-accent-foreground transition-colors"
+        aria-label="Open command menu"
       >
-        Press{' '}
-        <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-          <span className="text-xs">⌘</span>K
+        <Search className="h-3.5 w-3.5 text-muted-foreground" />
+        <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+          <span className="text-xs">⌘</span>
+          <span className="text-xs">K</span>
         </kbd>
       </button>
 

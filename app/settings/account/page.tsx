@@ -25,6 +25,15 @@ import { SidebarLayout } from '@/components/sidebar-layout';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import { AccountCommandMenu } from '@/components/account-command-menu';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { SessionMap } from '@/components/session-map';
 
 interface Session {
   id: string;
@@ -37,6 +46,15 @@ interface Session {
   updatedAt: Date;
 }
 
+interface SessionWithLocation extends Session {
+  location?: {
+    city: string;
+    region: string;
+    country: string;
+    timezone: string;
+  };
+}
+
 interface Account {
   id: string;
   accountId: string;
@@ -47,14 +65,14 @@ interface Account {
 
 export default function AccountPage() {
   const { user, isLoading } = useUser();
-  const [sessions, setSessions] = useState<Session[]>([]);
+  const [sessions, setSessions] = useState<SessionWithLocation[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
   const [loadingAccounts, setLoadingAccounts] = useState(true);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
-  const [sessionToView, setSessionToView] = useState<Session | null>(null);
+  const [sessionToView, setSessionToView] = useState<SessionWithLocation | null>(null);
 
   // Fetch sessions
   useEffect(() => {
@@ -69,7 +87,46 @@ export default function AccountPage() {
       const response = await fetch('/api/account/sessions');
       if (!response.ok) throw new Error('Failed to fetch sessions');
       const data = await response.json();
-      setSessions(data.sessions || []);
+      
+      // Fetch location data for each session
+      const sessionsWithLocation = await Promise.all(
+        (data.sessions || []).map(async (session: Session) => {
+          if (session.ipAddress) {
+            try {
+              const locationResponse = await fetch(
+                `http://ip-api.com/json/${session.ipAddress}?fields=status,city,regionName,country,timezone`
+              );
+              const locationData = await locationResponse.json();
+              
+              if (locationData.status === 'success') {
+                return {
+                  ...session,
+                  location: {
+                    city: locationData.city || 'Unknown',
+                    region: locationData.regionName || 'Unknown',
+                    country: locationData.country || 'Unknown',
+                    timezone: locationData.timezone || 'Unknown',
+                  },
+                };
+              }
+            } catch (error) {
+              console.error('Error fetching location:', error);
+            }
+          }
+          
+          return {
+            ...session,
+            location: {
+              city: '-',
+              region: '-',
+              country: '-',
+              timezone: '-',
+            },
+          };
+        })
+      );
+      
+      setSessions(sessionsWithLocation);
     } catch (error) {
       console.error('Error fetching sessions:', error);
       toast.error('Failed to load sessions');
@@ -428,7 +485,7 @@ export default function AccountPage() {
               </CardTitle>
               <CardDescription>Manage your active sessions below.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               {loadingSessions ? (
                 <div className="flex items-center justify-center py-8">
                   <Loader2 className="h-6 w-6 animate-spin" />
@@ -436,76 +493,108 @@ export default function AccountPage() {
               ) : sessions.length === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-8">No active sessions</p>
               ) : (
-                <div className="space-y-3">
-                  {sessions.map((session, index) => (
-                    <div
-                      key={session.id}
-                      className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                    >
-                      <div className="flex items-center gap-3 flex-1 min-w-0">
-                        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center shrink-0">
-                          <Monitor className="h-5 w-5" />
+                <>
+                  {/* Current Session */}
+                  {sessions[0] && (
+                    <div>
+                      <h3 className="font-semibold mb-4">Current session</h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Map */}
+                        <div className="h-[250px] rounded-lg overflow-hidden border">
+                          <SessionMap
+                            city={sessions[0].location?.city}
+                            region={sessions[0].location?.region}
+                            country={sessions[0].location?.country}
+                            ipAddress={sessions[0].ipAddress || undefined}
+                          />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="font-medium truncate">{parseUserAgent(session.userAgent)}</p>
-                            {index === 0 && (
-                              <Badge variant="secondary" className="text-xs">
-                                Current
-                              </Badge>
-                            )}
+
+                        {/* Session Details */}
+                        <div className="space-y-3">
+                          <div className="flex justify-between py-2 border-b">
+                            <span className="text-sm text-muted-foreground">City</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.city || '-'}</span>
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <MapPin className="h-3 w-3" />
-                              {session.ipAddress || 'Unknown'}
-                            </span>
-                            <span>Created {format(new Date(session.createdAt), 'MMM dd, yyyy')}</span>
+                          <div className="flex justify-between py-2 border-b">
+                            <span className="text-sm text-muted-foreground">Region</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.region || '-'}</span>
                           </div>
-                          <p className="text-xs text-muted-foreground">
-                            Expires {format(new Date(session.expiresAt), 'MMM dd, yyyy')}
-                          </p>
+                          <div className="flex justify-between py-2 border-b">
+                            <span className="text-sm text-muted-foreground">Country</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.country || '-'}</span>
+                          </div>
+                          <div className="flex justify-between py-2 border-b">
+                            <span className="text-sm text-muted-foreground">Timezone</span>
+                            <span className="text-sm font-medium">{sessions[0].location?.timezone || '-'}</span>
+                          </div>
+                          <div className="flex justify-between py-2">
+                            <span className="text-sm text-muted-foreground">IP Address</span>
+                            <span className="text-sm font-medium font-mono">{sessions[0].ipAddress || '-'}</span>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex gap-2 shrink-0">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setSessionToView(session)}
-                        >
-                          View
-                        </Button>
-                        {index !== 0 && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              setSelectedSessionId(session.id);
-                              setDeleteDialogOpen(true);
-                            }}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        )}
                       </div>
                     </div>
-                  ))}
-                </div>
-              )}
+                  )}
 
-              {sessions.length > 1 && (
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => {
-                    if (confirm('Sign out of all devices except this one?')) {
-                      // TODO: Implement sign out of all devices
-                      toast.info('This feature will be available soon');
-                    }
-                  }}
-                >
-                  Sign out of all devices
-                </Button>
+                  {/* Active Sessions Table */}
+                  {sessions.length > 0 && (
+                    <div className="space-y-4">
+                      <h3 className="font-semibold">Active sessions</h3>
+                      <div className="border rounded-lg">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Location</TableHead>
+                              <TableHead>Created on</TableHead>
+                              <TableHead>Expires on</TableHead>
+                              <TableHead className="w-[50px]"></TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {sessions.map((session) => (
+                              <TableRow key={session.id} className="cursor-pointer hover:bg-muted/50">
+                                <TableCell onClick={() => setSessionToView(session)}>
+                                  {session.location?.city && session.location.city !== '-' 
+                                    ? session.location.city 
+                                    : '-'}
+                                </TableCell>
+                                <TableCell onClick={() => setSessionToView(session)}>
+                                  {format(new Date(session.createdAt), 'MMM dd, yyyy')}
+                                </TableCell>
+                                <TableCell onClick={() => setSessionToView(session)}>
+                                  {format(new Date(session.expiresAt), 'MMM dd, yyyy')}
+                                </TableCell>
+                                <TableCell>
+                                  <button
+                                    className="text-muted-foreground hover:text-foreground"
+                                    onClick={() => setSessionToView(session)}
+                                  >
+                                    →
+                                  </button>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </div>
+
+                      {/* Sign out of all devices */}
+                      {sessions.length > 1 && (
+                        <Button
+                          variant="outline"
+                          className="w-full"
+                          onClick={() => {
+                            if (confirm('Sign out of all devices except this one?')) {
+                              toast.info('This feature will be available soon');
+                            }
+                          }}
+                        >
+                          Sign out of all devices
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
             </CardContent>
           </Card>
@@ -590,39 +679,88 @@ export default function AccountPage() {
 
         {/* View Session Dialog */}
         <Dialog open={!!sessionToView} onOpenChange={() => setSessionToView(null)}>
-          <DialogContent>
+          <DialogContent className="max-w-3xl">
             <DialogHeader>
               <DialogTitle>Session Details</DialogTitle>
             </DialogHeader>
             {sessionToView && (
-              <div className="space-y-4">
-                <div className="grid gap-2">
-                  <Label>Browser</Label>
-                  <p className="text-sm">{parseUserAgent(sessionToView.userAgent)}</p>
-                </div>
-                <div className="grid gap-2">
-                  <Label>IP Address</Label>
-                  <p className="text-sm font-mono">{sessionToView.ipAddress || 'Unknown'}</p>
-                </div>
-                <div className="grid gap-2">
-                  <Label>Created</Label>
-                  <p className="text-sm">{format(new Date(sessionToView.createdAt), 'PPpp')}</p>
-                </div>
-                <div className="grid gap-2">
-                  <Label>Expires</Label>
-                  <p className="text-sm">{format(new Date(sessionToView.expiresAt), 'PPpp')}</p>
-                </div>
-                {sessionToView.userAgent && (
-                  <div className="grid gap-2">
-                    <Label>User Agent</Label>
-                    <p className="text-xs font-mono break-all bg-muted p-2 rounded">
-                      {sessionToView.userAgent}
-                    </p>
+              <div className="space-y-6">
+                {/* Map */}
+                {sessionToView.location && (
+                  <div className="h-[200px] rounded-lg overflow-hidden border">
+                    <SessionMap
+                      city={sessionToView.location.city}
+                      region={sessionToView.location.region}
+                      country={sessionToView.location.country}
+                      ipAddress={sessionToView.ipAddress || undefined}
+                    />
                   </div>
                 )}
+
+                {/* Location Details */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2">
+                    <Label>City</Label>
+                    <p className="text-sm">{sessionToView.location?.city || '-'}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Region</Label>
+                    <p className="text-sm">{sessionToView.location?.region || '-'}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Country</Label>
+                    <p className="text-sm">{sessionToView.location?.country || '-'}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Timezone</Label>
+                    <p className="text-sm">{sessionToView.location?.timezone || '-'}</p>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Session Details */}
+                <div className="grid gap-4">
+                  <div className="grid gap-2">
+                    <Label>IP Address</Label>
+                    <p className="text-sm font-mono">{sessionToView.ipAddress || 'Unknown'}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Browser</Label>
+                    <p className="text-sm">{parseUserAgent(sessionToView.userAgent)}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Created</Label>
+                    <p className="text-sm">{format(new Date(sessionToView.createdAt), 'PPpp')}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Expires</Label>
+                    <p className="text-sm">{format(new Date(sessionToView.expiresAt), 'PPpp')}</p>
+                  </div>
+                  {sessionToView.userAgent && (
+                    <div className="grid gap-2">
+                      <Label>User Agent</Label>
+                      <p className="text-xs font-mono break-all bg-muted p-2 rounded">
+                        {sessionToView.userAgent}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
-            <DialogFooter>
+            <DialogFooter className="gap-2">
+              {sessionToView && sessionToView.id !== sessions[0]?.id && (
+                <Button
+                  variant="destructive"
+                  onClick={() => {
+                    setSessionToView(null);
+                    setSelectedSessionId(sessionToView.id);
+                    setDeleteDialogOpen(true);
+                  }}
+                >
+                  Delete session
+                </Button>
+              )}
               <Button variant="outline" onClick={() => setSessionToView(null)}>
                 Close
               </Button>
