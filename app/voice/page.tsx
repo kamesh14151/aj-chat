@@ -472,10 +472,10 @@ Then: Continue the conversation naturally
 
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-10 p-6">
         <div className="flex w-full flex-col items-center gap-5">
-          <div className="inline-flex items-center gap-2">
+          <div className="inline-flex items-center justify-center gap-2.5">
             <SciraLogo className="shrink-0 size-10" />
-            <span className="lowercase tracking-tighter text-3xl font-be-vietnam-pro font-light text-foreground">
-              Scira Voice
+            <span className="lowercase tracking-tight text-3xl font-be-vietnam-pro font-light text-foreground">
+              AJ Voice
             </span>
           </div>
 

@@ -103,7 +103,7 @@ function XQLPageContent() {
           <div className="md:hidden absolute left-0">
             <SidebarTrigger />
           </div>
-          <span className="text-foreground">Scira</span>
+          <span className="text-foreground">AJ</span>
           <div className="flex items-center relative">
             <XLogoIcon className="size-6 sm:size-8 md:size-12 text-foreground -mr-1 sm:-mr-2 font-medium" />
             <h1 className="text-foreground">QL</h1>

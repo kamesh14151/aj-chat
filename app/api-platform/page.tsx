@@ -3,15 +3,17 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { SidebarLayout } from '@/components/sidebar-layout';
-import { SidebarTrigger } from '@/components/ui/sidebar';
-import { ThemeSwitcher } from '@/components/theme-switcher';
-import { Code2, Zap, Server, Globe, Rocket, MapPin, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
+import { Code2, Zap, Server, Globe, Rocket, MapPin, Copy, Check, ArrowLeft } from 'lucide-react';
+import { useState, useMemo } from 'react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { ColorPanels } from '@paper-design/shaders-react';
+import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { highlight } from 'sugar-high';
 
 export default function ApiPlatformPage() {
+  const router = useRouter();
   const [copiedEndpoint, setCopiedEndpoint] = useState<string | null>(null);
 
   const copyToClipboard = (text: string, endpoint: string) => {
@@ -30,50 +32,77 @@ export default function ApiPlatformPage() {
     "model": "byte-mini"
   }'`;
 
-  return (
-    <SidebarLayout>
-      <div className="w-full min-h-screen bg-background">
-        {/* Header */}
-        <header className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 border-b">
-          <div className="flex h-14 items-center justify-between px-4">
-            <div className="flex items-center gap-3">
-              <div className="md:hidden">
-                <SidebarTrigger />
-              </div>
-              <h1 className="text-lg font-semibold">API Platform</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <ThemeSwitcher />
-            </div>
-          </div>
-        </header>
+  const highlightedCurl = useMemo(() => highlight(curlExample), [curlExample]);
 
-        {/* Main Content */}
-        <main className="max-w-5xl mx-auto p-4 md:p-6 space-y-6">
-          {/* Hero Section */}
+  return (
+    <div className="relative min-h-screen w-full bg-background overflow-x-hidden">
+      {/* Shader Background */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <ColorPanels
+          style={{ width: '100%', height: '100%' }}
+          colors={['#3b82f6', '#8b5cf6', '#ec4899', '#6366f1']}
+          colorBack="#00000000"
+          density={1.8}
+          angle1={0.4}
+          angle2={0.4}
+          length={1.2}
+          edges
+          blur={0.3}
+          fadeIn={0.9}
+          fadeOut={0.4}
+          gradient={0}
+          speed={0.5}
+          rotation={135}
+        />
+        {/* Overlay to improve text readability */}
+        <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px]" />
+      </div>
+
+      {/* Back Button */}
+      <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => router.back()}
+          className="gap-2"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back
+        </Button>
+      </div>
+
+      {/* Main Content */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative z-10 max-w-5xl mx-auto px-4 md:px-6 py-16 md:py-20 space-y-8"
+      >
+        {/* Hero Section */}
+        <div className="text-center space-y-4">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <h2 className="text-3xl font-bold">BYTE AI Backend</h2>
-              <Badge variant="secondary" className="text-xs">v1.0</Badge>
+            <div className="flex items-center justify-center gap-3">
+              <h1 className="text-4xl md:text-5xl font-bold font-be-vietnam-pro tracking-tight">BYTE AI Backend</h1>
+              <Badge variant="secondary" className="text-sm">v1.0</Badge>
             </div>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto">
               Simplified AI API Platform - Direct access to advanced LLM models
             </p>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>Developed by</span>
-              <span className="font-semibold text-foreground">AJ STUDIOZ</span>
-            </div>
           </div>
+          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+            <span>Developed by</span>
+            <span className="font-semibold text-foreground">AJ STUDIOZ</span>
+          </div>
+        </div>
 
-          {/* Key Features */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Zap className="h-5 w-5" />
-                Key Features
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-2">
+        {/* Key Features */}
+        <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Zap className="h-5 w-5" />
+              Key Features
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 md:grid-cols-2">
               <div className="flex gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border">
                   <Rocket className="h-5 w-5" />
@@ -137,7 +166,7 @@ export default function ApiPlatformPage() {
           </Card>
 
           {/* API Endpoints */}
-          <Card>
+          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Server className="h-5 w-5" />
@@ -191,7 +220,7 @@ export default function ApiPlatformPage() {
           </Card>
 
           {/* Model Details */}
-          <Card>
+          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Rocket className="h-5 w-5" />
@@ -230,7 +259,7 @@ export default function ApiPlatformPage() {
           </Card>
 
           {/* Usage Example */}
-          <Card>
+          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Code2 className="h-5 w-5" />
@@ -257,9 +286,10 @@ export default function ApiPlatformPage() {
                   </button>
                 </div>
                 <div className="relative">
-                  <pre className="font-mono text-sm leading-relaxed p-4 whitespace-pre overflow-x-auto">
-                    <code>{curlExample}</code>
-                  </pre>
+                  <pre 
+                    className="font-mono text-sm leading-relaxed p-4 whitespace-pre overflow-x-auto"
+                    dangerouslySetInnerHTML={{ __html: highlightedCurl }}
+                  />
                 </div>
               </div>
 
@@ -295,8 +325,7 @@ export default function ApiPlatformPage() {
               </div>
             </div>
           </div>
-        </main>
+        </motion.div>
       </div>
-    </SidebarLayout>
   );
 }
