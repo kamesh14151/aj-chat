@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { PanelLeft } from 'lucide-react';
+import { SimPanelLeft } from '@/components/ui/sim-panel-left';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
 const SIDEBAR_WIDTH = '16rem';
@@ -271,7 +271,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       }}
       {...props}
     >
-      <PanelLeft className='h-[17.5px] w-[17.5px]' />
+      <SimPanelLeft className='h-[17.5px] w-[17.5px]' />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
