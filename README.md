@@ -125,6 +125,42 @@ A minimalistic AI-powered search engine that helps you find information on the i
 - [Drizzle ORM](https://orm.drizzle.team/) - Database management
 - [Novita AI](https://novita.ai) - AI Inference
 
+## Sidebar Icon
+
+The sidebar toggle uses a custom **SimPanelLeft** icon, published as a standalone npm package.
+
+**Install as a dependency:**
+```bash
+npm install @kameshravichandran/sim-icons
+# or
+pnpm add @kameshravichandran/sim-icons
+```
+
+```tsx
+import { SimPanelLeft } from '@kameshravichandran/sim-icons'
+
+<SimPanelLeft className="h-4 w-4" />
+```
+
+**Or scaffold the file directly into your project (no runtime dep):**
+```bash
+npx @kameshravichandran/sim-icons
+# → copies sim-panel-left.tsx to ./components/ui/sim-panel-left.tsx
+
+npx @kameshravichandran/sim-icons src/icons
+# → copies to ./src/icons/sim-panel-left.tsx
+```
+
+**With open/close rotation (Tailwind):**
+```tsx
+<SimPanelLeft
+  className={cn(
+    'h-4 w-4 transition-transform duration-200',
+    isOpen ? 'rotate-180' : 'rotate-0'
+  )}
+/>
+```
+
 ### Deploy your own
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzaidmukaddam%2Fscira&env=XAI_API_KEY,OPENAI_API_KEY,ANTHROPIC_API_KEY,GROQ_API_KEY,GOOGLE_GENERATIVE_AI_API_KEY,DAYTONA_API_KEY,DATABASE_URL,BETTER_AUTH_SECRET,GITHUB_CLIENT_ID,GITHUB_CLIENT_SECRET,GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET,TWITTER_CLIENT_ID,TWITTER_CLIENT_SECRET,REDIS_URL,ELEVENLABS_API_KEY,TAVILY_API_KEY,EXA_API_KEY,SUPADATA_API_KEY,TMDB_API_KEY,YT_ENDPOINT,FIRECRAWL_API_KEY,OPENWEATHER_API_KEY,GOOGLE_MAPS_API_KEY,MAPBOX_ACCESS_TOKEN,AVIATION_STACK_API_KEY,CRON_SECRET,BLOB_READ_WRITE_TOKEN,MEM0_API_KEY,MEM0_ORG_ID,MEM0_PROJECT_ID,SMITHERY_API_KEY,NEXT_PUBLIC_MAPBOX_TOKEN,NEXT_PUBLIC_POSTHOG_KEY,NEXT_PUBLIC_POSTHOG_HOST,NEXT_PUBLIC_AJ_PUBLIC_API_KEY,AJ_API_KEY&envDescription=API%20keys%20and%20configuration%20required%20for%20AJ%20to%20function)
