@@ -271,7 +271,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       }}
       {...props}
     >
-      <SimPanelLeft className='h-[17.5px] w-[17.5px]' />
+      <SimPanelLeft className={cn('h-[17.5px] w-[17.5px] transition-transform duration-200', isOpen ? 'rotate-180' : 'rotate-0')} />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
