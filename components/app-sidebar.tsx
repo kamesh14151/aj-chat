@@ -32,6 +32,7 @@ import {
   Share2,
   Trash2,
   Keyboard,
+  PanelLeft,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -361,7 +362,9 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
               <div className="absolute top-2 right-2 group-data-[collapsible=icon]:hidden">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <SidebarTrigger className="size-8" />
+                    <SidebarTrigger className="size-8">
+                      <PanelLeft className="h-[17.5px] w-[17.5px]" />
+                    </SidebarTrigger>
                   </TooltipTrigger>
                   <TooltipContent side="right" align="center" hidden={state !== 'expanded' || isMobile}>
                     Close Sidebar <span className='text-xs text-secondary pl-0.5'>⌘B</span>
@@ -373,7 +376,9 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
               <div className="absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none group-data-[collapsible=icon]:group-hover:opacity-100 group-data-[collapsible=icon]:group-hover:pointer-events-auto">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <SidebarTrigger className="size-8 transition-opacity duration-200 opacity-0 group-data-[collapsible=icon]:group-hover:opacity-100" />
+                    <SidebarTrigger className="size-8 transition-opacity duration-200 opacity-0 group-data-[collapsible=icon]:group-hover:opacity-100">
+                      <PanelLeft className="h-[17.5px] w-[17.5px]" />
+                    </SidebarTrigger>
                   </TooltipTrigger>
                   <TooltipContent side="right" align="center" hidden={state !== 'collapsed' || isMobile}>
                     Open Sidebar
