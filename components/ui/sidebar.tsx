@@ -264,14 +264,14 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={cn('size-10', className, isOpen ? 'cursor-w-resize' : 'cursor-e-resize')}
+      className={cn('size-8', className, isOpen ? 'cursor-w-resize' : 'cursor-e-resize')}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
       }}
       {...props}
     >
-      <SidebarFloatingLeft className="size-8" />
+      <SidebarFloatingLeft className="size-6" />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
