@@ -271,7 +271,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       }}
       {...props}
     >
-      <SidebarFloatingLeft className="h-[24px] w-[24px]" />
+      <SidebarFloatingLeft className="h-[28px] w-[28px]" />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
