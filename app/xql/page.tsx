@@ -18,7 +18,7 @@ import { TextShimmer } from '@/components/core/text-shimmer';
 import { cn } from '@/lib/utils';
 import { type XQLMessage } from '@/app/api/xql/route';
 import { highlight } from 'sugar-high';
-import { SciraLogo } from '@/components/logos/scira-logo';
+import { AJLogo } from '@/components/logos/aj-logo';
 import { SidebarLayout } from '@/components/sidebar-layout';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { v7 as uuidv7 } from 'uuid';
@@ -186,7 +186,7 @@ function XQLPageContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {[
                 {
-                  query: '@SciraAI updates from last week',
+                  query: '@AJAI updates from last week',
                   description: 'Popular content with date range',
                 },
                 {
@@ -413,9 +413,9 @@ function XQLPageContent() {
                       <CardContent className="p-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4">
                           <div className="flex items-center gap-2 min-w-0">
-                            <SciraLogo className="size-6 text-foreground shrink-0" />
+                            <AJLogo className="size-6 text-foreground shrink-0" />
                             <span className="font-semibold text-foreground text-sm sm:text-base">
-                              Scira found {citations.length} Posts
+                              AJ found {citations.length} Posts
                             </span>
                           </div>
 

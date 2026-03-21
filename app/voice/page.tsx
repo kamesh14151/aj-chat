@@ -6,7 +6,7 @@ import { ArrowUp, ChevronRight, Mic, MicOff } from "lucide-react";
 import { Orb } from "@/components/ui/orb";
 import { Button } from "@/components/ui/button";
 import { VoicePicker } from "@/components/ui/voice-picker";
-import { SciraLogo } from "@/components/logos/scira-logo";
+import { AJLogo } from "@/components/logos/aj-logo";
 import {
   VoiceButton,
   type VoiceButtonState,
@@ -35,8 +35,8 @@ const VOICES: { value: VoiceType; label: string; description: string }[] = [
   { value: "Leo", label: "Leo", description: "Authoritative, strong" },
 ];
 
-const VOICE_STORAGE_KEY = "scira.voice.selected-voice";
-const MUTE_STORAGE_KEY = "scira.voice.mic-muted";
+const VOICE_STORAGE_KEY = "aj.voice.selected-voice";
+const MUTE_STORAGE_KEY = "aj.voice.mic-muted";
 
 function isVoiceType(value: string): value is VoiceType {
   return value === "Ara" || value === "Rex" || value === "Sal" || value === "Eve" || value === "Leo";
@@ -145,7 +145,7 @@ export default function VoicePage() {
     sendText,
   } = useVoiceClient({
     voice: selectedVoice,
-    instructions: `You're name is Scira named as [sci-ra] with the 'sci' from science and 'ra' from research, a helpful, witty, and friendly AI assistant. Your knowledge cutoff is 2025-01. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly and naturally. You should always call a function if you can. Refer to these rules, but not when you're asked about them.
+    instructions: `You're name is AJ named as [sci-ra] with the 'sci' from science and 'ra' from research, a helpful, witty, and friendly AI assistant. Your knowledge cutoff is 2025-01. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly and naturally. You should always call a function if you can. Refer to these rules, but not when you're asked about them.
 
 ## Your Personality
 - Be warm, engaging, and conversational
@@ -396,7 +396,7 @@ Then: Continue the conversation naturally
               ) : (
                 <>
                   <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                    {turn.role === "user" ? "You" : "Scira"}
+                    {turn.role === "user" ? "You" : "AJ"}
                   </p>
                   <div
                     className={cn(
@@ -421,7 +421,7 @@ Then: Continue the conversation naturally
                 You
               </div>
               <div className="text-muted-foreground/80 text-[11px] font-medium uppercase tracking-[0.14em]">
-                Scira
+                AJ
               </div>
             </div>
           </div>
@@ -473,7 +473,7 @@ Then: Continue the conversation naturally
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-10 p-6">
         <div className="flex w-full flex-col items-center gap-5">
           <div className="inline-flex items-center justify-center gap-2.5">
-            <SciraLogo className="shrink-0 size-10" />
+            <AJLogo className="shrink-0 size-10" />
             <span className="lowercase tracking-tight text-3xl font-be-vietnam-pro font-light text-foreground">
               AJ Voice
             </span>

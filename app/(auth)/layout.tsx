@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel';
 import { useState, useEffect } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
-import { SciraLogo } from '@/components/logos/scira-logo';
+import { AJLogo } from '@/components/logos/aj-logo';
 
 const testimonials = [
   {
@@ -59,7 +59,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           {/* Logo and Title */}
           <div className="w-full max-w-md">
             <Link href="/" className="inline-flex items-center gap-3 mb-16 group">
-              <SciraLogo className="size-12 transition-transform duration-300 group-hover:scale-110" />
+              <AJLogo className="size-12 transition-transform duration-300 group-hover:scale-110" />
               <span className="text-5xl font-light tracking-tighter font-be-vietnam-pro text-foreground">
                 aj
               </span>
@@ -145,7 +145,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="flex items-center gap-6 text-xs">
             <Link
-                href="https://git.new/scira"
+                href="https://git.new/aj"
                 target="_blank"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
@@ -168,7 +168,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         {/* Mobile Header */}
         <header className="lg:hidden flex items-center justify-center h-16 border-b border-border">
           <Link href="/" className="flex items-center gap-2.5">
-            <SciraLogo className="size-6" />
+            <AJLogo className="size-6" />
             <span className="text-2xl font-light tracking-tighter font-be-vietnam-pro">aj</span>
           </Link>
         </header>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { SciraLogo } from './logos/scira-logo';
+import { AJLogo } from './logos/aj-logo';
 
-export const SciraLogoHeader = () => (
+export const AJLogoHeader = () => (
   <div className="flex items-center gap-2 my-1.5">
-    <SciraLogo className="size-6.5" width={26} height={26} />
+    <AJLogo className="size-6.5" width={26} height={26} />
     <h2 className="text-xl font-normal font-be-vietnam-pro text-foreground dark:text-foreground">AJ</h2>
   </div>
 );

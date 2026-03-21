@@ -14,7 +14,7 @@ import { AuthErrorHandler } from '@/components/auth-error-handler';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://scira-jade-one.vercel.app'),
+  metadataBase: new URL('https://aj-jade-one.vercel.app'),
   title: {
     default: 'AJ - Research in speed of thought.',
     template: '%s | AJ',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description:
     'AJ is a free Agentic Research Platform that finds, analyzes, and cites information from the live web. Fast answers powered by AI.',
   openGraph: {
-    url: 'https://scira-jade-one.vercel.app',
+    url: 'https://aj-jade-one.vercel.app',
     siteName: 'AJ',
   },
   keywords: [
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     'AJ.AI',
     'aj github',
     'ai search engine',
-    'Scira',
-    'scira',
-    'scira.app',
-    'scira ai',
-    'scira ai app',
-    'scira',
+    'AJ',
+    'aj',
+    'aj.app',
+    'aj ai',
+    'aj ai app',
+    'aj',
     'MiniPerplx',
-    'Scira AI',
+    'AJ AI',
     'Perplexity alternatives',
     'Perplexity AI alternatives',
     'open source ai search engine',
@@ -65,12 +65,12 @@ export const metadata: Metadata = {
     'ai search',
     'minimal ai search',
     'minimal ai search alternatives',
-    'Scira (Formerly MiniPerplx)',
+    'AJ (Formerly MiniPerplx)',
     'AI Search Engine',
     'mplx.run',
     'mplx ai',
     'zaid mukaddam',
-    'scira.how',
+    'aj.how',
     'search engine',
     'AI',
     'perplexity',

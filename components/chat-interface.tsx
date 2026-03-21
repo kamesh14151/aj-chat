@@ -95,7 +95,7 @@ const ChatInterface = memo(
     const [query] = useQueryState('query', parseAsString.withDefault(''));
     const [q] = useQueryState('q', parseAsString.withDefault(''));
     const [groupParam] = useQueryState('group', parseAsString.withDefault(''));
-    const [input, setInput] = useLocalStorage<string>('scira-draft-input', '');
+    const [input, setInput] = useLocalStorage<string>('aj-draft-input', '');
     const [localChatTitle, setLocalChatTitle] = useState<string>(chatTitle || (initialChatId ? 'Chat' : 'New Chat'));
     const [isEditingTitle, setIsEditingTitle] = useState(false); // legacy inline edit (to be removed)
     const [titleInput, setTitleInput] = useState(localChatTitle);
@@ -142,12 +142,12 @@ const ChatInterface = memo(
       queueMicrotask(() => measureHeaderMenuAlignment());
     }, [pathname, localChatTitle, headerMenuOpen, measureHeaderMenuAlignment]);
 
-    const [selectedModel, setSelectedModel] = useLocalStorage('scira-selected-model', 'scira-default');
+    const [selectedModel, setSelectedModel] = useLocalStorage('aj-selected-model', 'aj-default');
     const initialGroupDefault = (
       groupParam ? (groupParam as unknown as SearchGroupId) : ('web' as SearchGroupId)
     ) as SearchGroupId;
     const [selectedGroup, setSelectedGroup] = useLocalStorage<SearchGroupId>(
-      'scira-selected-group',
+      'aj-selected-group',
       initialGroupDefault,
     );
     const effectiveSelectedGroup = (
@@ -155,7 +155,7 @@ const ChatInterface = memo(
     ) as SearchGroupId;
     const [selectedConnectors, setSelectedConnectors] = useState<ConnectorProvider[]>([]);
     const [isCustomInstructionsEnabled, setIsCustomInstructionsEnabled] = useLocalStorage(
-      'scira-custom-instructions-enabled',
+      'aj-custom-instructions-enabled',
       true,
     );
 
@@ -173,24 +173,24 @@ const ChatInterface = memo(
 
     // Get persisted values for dialog states
     const [persistedHasShownUpgradeDialog, setPersitedHasShownUpgradeDialog] = useLocalStorage(
-      'scira-upgrade-prompt-shown',
+      'aj-upgrade-prompt-shown',
       false,
     );
     const [persistedHasShownSignInPrompt, setPersitedHasShownSignInPrompt] = useLocalStorage(
-      'scira-signin-prompt-shown',
+      'aj-signin-prompt-shown',
       false,
     );
     const [persistedHasShownLookoutAnnouncement, setPersitedHasShownLookoutAnnouncement] = useLocalStorage(
-      'scira-lookout-announcement-shown',
+      'aj-lookout-announcement-shown',
       false,
     );
 
     const [searchProvider, _] = useLocalStorage<'exa' | 'parallel' | 'tavily' | 'firecrawl'>(
-      'scira-search-provider',
+      'aj-search-provider',
       'firecrawl',
     );
 
-    const [extremeSearchProvider, __] = useLocalStorage<'exa' | 'parallel'>('scira-extreme-search-provider', 'exa');
+    const [extremeSearchProvider, __] = useLocalStorage<'exa' | 'parallel'>('aj-extreme-search-provider', 'exa');
 
     // Use reducer for complex state management
     const [chatState, dispatch] = useReducer(
@@ -364,9 +364,9 @@ const ChatInterface = memo(
 
       // If current model requires pro but user is not pro, switch to default
       // Also prevent infinite loops by ensuring we're not already on the default model
-      if (currentModelRequiresPro && !isUserPro && selectedModel !== 'scira-default') {
-        console.log(`Auto-switching from pro model '${selectedModel}' to 'scira-default' - user lost pro access`);
-        setSelectedModel('scira-default');
+      if (currentModelRequiresPro && !isUserPro && selectedModel !== 'aj-default') {
+        console.log(`Auto-switching from pro model '${selectedModel}' to 'aj-default' - user lost pro access`);
+        setSelectedModel('aj-default');
       }
     }, [selectedModel, isUserPro, proStatusLoading, setSelectedModel]);
 

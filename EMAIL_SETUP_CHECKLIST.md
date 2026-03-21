@@ -1,4 +1,4 @@
-# Email Setup Checklist for Scira
+# Email Setup Checklist for AJ
 
 ## ✅ Steps to Enable Email Notifications
 
@@ -20,7 +20,7 @@
 **Note:** Until the domain is verified, you can only send emails to verified recipients or use Resend's test email addresses.
 
 ### 3. **Vercel Environment Variable**
-- [ ] Go to your Vercel project: https://vercel.com/kamesh14151s-projects/scira-jade-one
+- [ ] Go to your Vercel project: https://vercel.com/kamesh14151s-projects/aj-jade-one
 - [ ] Navigate to Settings → Environment Variables
 - [ ] Add new variable:
   - **Name:** `RESEND_API_KEY`
@@ -132,12 +132,12 @@ If you can't verify the domain immediately:
 
 ## 🔍 Advanced Debugging: Same API Key Works in Other Project
 
-If emails work in **AJ-STUDIOZ-CHAT** but not in **Scira** with the same API key:
+If emails work in **AJ-STUDIOZ-CHAT** but not in **AJ** with the same API key:
 
 ### Step 1: Verify Environment Variable is Set
 ```bash
 # Check via diagnostics endpoint
-curl https://your-scira-domain.vercel.app/api/email-diagnostics
+curl https://your-aj-domain.vercel.app/api/email-diagnostics
 ```
 
 Look for:
@@ -146,7 +146,7 @@ Look for:
 - `apiKeyLength: 46` (or similar)
 
 ### Step 2: Verify the API Key in Vercel
-1. Go to Vercel Dashboard → scira project → Settings → Environment Variables
+1. Go to Vercel Dashboard → aj project → Settings → Environment Variables
 2. Find `RESEND_API_KEY`
 3. Check it matches exactly with the working project (no extra spaces, no quotes)
 4. Make sure it's enabled for **all environments** (Production, Preview, Development)
@@ -155,7 +155,7 @@ Look for:
 ### Step 3: Test Email Sending Directly
 ```bash
 # Test welcome email
-curl "https://your-scira-domain.vercel.app/api/test-email?type=welcome&email=your@email.com&name=Test"
+curl "https://your-aj-domain.vercel.app/api/test-email?type=welcome&email=your@email.com&name=Test"
 
 # Expected response:
 {
@@ -172,7 +172,7 @@ If you get an error, check the error message carefully.
 Check if auth events are actually being triggered:
 
 1. **Check Vercel Function Logs:**
-   - Go to Vercel Dashboard → scira → Deployments
+   - Go to Vercel Dashboard → aj → Deployments
    - Click latest deployment → Functions tab
    - Look for logs containing:
      - `🎯 SignUp event triggered for: [email]`
@@ -195,9 +195,9 @@ grep '"resend"' package.json
 grep '"@react-email' package.json
 ```
 
-**In Scira:**
+**In AJ:**
 ```bash
-cd scira/scira
+cd aj/aj
 grep '"better-auth"' package.json
 grep '"resend"' package.json
 grep '"@react-email' package.json
@@ -207,7 +207,7 @@ Ensure versions match or are compatible.
 
 ### Step 6: Test from Development
 ```bash
-cd scira/scira
+cd aj/aj
 
 # Make sure env variables are loaded
 echo $RESEND_API_KEY
@@ -224,7 +224,7 @@ pnpm dev
 2. Filter by:
    - Date: Today
    - From: `@ajstudioz.co.in`
-3. Check if there are **any** recent sends from scira
+3. Check if there are **any** recent sends from aj
 4. If you see sends failing, click to see error details
 
 ### Common Issues Found:
@@ -280,14 +280,14 @@ export const auth = betterAuth({
 #### Issue 5: Different Deployment Region
 **Symptom:** Works locally but not in production
 **Solution:**
-- Check if scira is deployed to a different region than AJ-STUDIOZ-CHAT
+- Check if aj is deployed to a different region than AJ-STUDIOZ-CHAT
 - Some regions might have restrictions
 - Verify Resend API is accessible from deployment region
 
 ### Step 8: Side-by-Side Comparison
 Create a comparison checklist:
 
-| Check | AJ-STUDIOZ-CHAT | Scira | Match? |
+| Check | AJ-STUDIOZ-CHAT | AJ | Match? |
 |-------|----------------|-------|--------|
 | Resend API Key | `re_***` | `re_***` | ✓/✗ |
 | Better-auth package | `better-auth` | `better-auth` or `better-auth/minimal`? | ✓/✗ |
@@ -302,16 +302,16 @@ Create a comparison checklist:
 
 ```bash
 # 1. Check diagnostics
-curl https://scira-jade-one.vercel.app/api/email-diagnostics
+curl https://aj-jade-one.vercel.app/api/email-diagnostics
 
 # 2. Send test welcome email
-curl "https://scira-jade-one.vercel.app/api/test-email?type=welcome&email=test@example.com&name=Test"
+curl "https://aj-jade-one.vercel.app/api/test-email?type=welcome&email=test@example.com&name=Test"
 
 # 3. Send test login email  
-curl "https://scira-jade-one.vercel.app/api/test-email?type=login&email=test@example.com&name=Test"
+curl "https://aj-jade-one.vercel.app/api/test-email?type=login&email=test@example.com&name=Test"
 
 # 4. Check Vercel logs
-# Visit: https://vercel.com/kamesh14151s-projects/scira-jade-one/deployments
+# Visit: https://vercel.com/kamesh14151s-projects/aj-jade-one/deployments
 ```
 
 ---
@@ -340,6 +340,6 @@ If ALL checkboxes are ticked and emails still don't work, there may be a platfor
 ---
 
 **Need more help?** 
-- Check Vercel logs: https://vercel.com/kamesh14151s-projects/scira-jade-one
+- Check Vercel logs: https://vercel.com/kamesh14151s-projects/aj-jade-one
 - Check Resend logs: https://resend.com/logs
 - Compare with working project: TOMO_CHAT

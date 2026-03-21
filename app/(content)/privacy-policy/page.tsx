@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { SciraLogo } from '@/components/logos/scira-logo';
+import { AJLogo } from '@/components/logos/aj-logo';
 
 export default function PrivacyPage() {
   return (
@@ -10,7 +10,7 @@ export default function PrivacyPage() {
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between h-14 px-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <SciraLogo className="size-5 transition-transform duration-300 group-hover:scale-110" />
+              <AJLogo className="size-5 transition-transform duration-300 group-hover:scale-110" />
               <span className="text-lg font-light tracking-tighter font-be-vietnam-pro">aj</span>
             </Link>
             <Link
@@ -155,7 +155,7 @@ export default function PrivacyPage() {
           <h2>Contact Us</h2>
           <p>If you have any questions about this Privacy Policy, please contact us at:</p>
           <p>
-            <a href="mailto:zaid@scira.ai">zaid@scira.ai</a>
+            <a href="mailto:zaid@aj.ai">zaid@aj.ai</a>
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export default function PrivacyPage() {
         <div className="max-w-3xl mx-auto px-6">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
-              <SciraLogo className="size-4" />
+              <AJLogo className="size-4" />
               <span className="text-xs text-muted-foreground">
                 © {new Date().getFullYear()} AJ
               </span>

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-export function SciraLogo({
+export function AJLogo({
   className,
   width,
   height,

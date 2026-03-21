@@ -14,7 +14,7 @@ const cache = new RedisDrizzleCache({
   redis,
   defaultTtl: 20,
   strategy: 'explicit',
-  namespace: 'scira:drizzle',
+  namespace: 'aj:drizzle',
 });
 
 export const maindb = drizzle({

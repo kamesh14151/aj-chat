@@ -306,7 +306,7 @@ export async function POST(req: NextRequest) {
       const capHeight = titleSize * 0.7;
       const baselineAdjust = 25; // nudge downward for visual alignment
       const logoTop = y + capHeight + baselineAdjust;
-      const logoHeight = drawSciraLogo(margin, logoTop, logoWidth, logoColor);
+      const logoHeight = drawAJLogo(margin, logoTop, logoWidth, logoColor);
       const textX = margin + logoWidth + 8;
       const headerText = title ?? 'AJ';
       drawTextWithFallback(headerText, textX, y, titleSize, fontBold, rgb(0, 0, 0));
@@ -805,7 +805,7 @@ export async function POST(req: NextRequest) {
 
     // Draw the AJ logo (PNG image) at the specified position and width
     // Positions the logo with its top-left at (x, yTop). Width controls overall size.
-    function drawSciraLogo(x: number, yTop: number, width: number, color = rgb(0, 0, 0)) {
+    function drawAJLogo(x: number, yTop: number, width: number, color = rgb(0, 0, 0)) {
       // Get the logo dimensions to maintain aspect ratio
       const logoDims = logoImage.scale(1);
       const aspectRatio = logoDims.height / logoDims.width;

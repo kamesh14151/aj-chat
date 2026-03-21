@@ -1,6 +1,6 @@
-# Scira - API Keys & Environment Variables Setup Guide
+# AJ - API Keys & Environment Variables Setup Guide
 
-This document lists all required API keys for Scira's features and how to obtain them.
+This document lists all required API keys for AJ's features and how to obtain them.
 
 ## 🎯 Quick Setup Priority
 
@@ -374,8 +374,8 @@ POLAR_WEBHOOK_SECRET=***
 
 ### 1. Clone and Install
 ```bash
-git clone https://github.com/kamesh14151/scira.git
-cd scira/scira
+git clone https://github.com/kamesh14151/aj.git
+cd aj/aj
 pnpm install
 ```
 
@@ -519,7 +519,7 @@ vercel
 - **Main Documentation:** [Coming Soon]
 - **API Documentation:** [Coming Soon]
 - **Community Discord:** [Coming Soon]
-- **GitHub Issues:** https://github.com/kamesh14151/scira/issues
+- **GitHub Issues:** https://github.com/kamesh14151/aj/issues
 - **Contributing Guide:** [CONTRIBUTING.md]
 
 ---

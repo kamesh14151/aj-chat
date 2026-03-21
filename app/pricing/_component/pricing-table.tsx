@@ -14,7 +14,7 @@ import { useLocation } from '@/hooks/use-location';
 import { ComprehensiveUserData } from '@/lib/user-data-server';
 import { StudentDomainRequestButton } from '@/components/student-domain-request-button';
 import { SupportedDomainsList } from '@/components/supported-domains-list';
-import { SciraLogo } from '@/components/logos/scira-logo';
+import { AJLogo } from '@/components/logos/aj-logo';
 
 type SubscriptionDetails = {
   id: string;
@@ -122,7 +122,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           'afterpay_clearpay',
         ],
         referenceId: `order_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`,
-        ...(hasStudentDiscount() && discountConfig.dodoDiscountId && { discount_code: 'SCIRASTUD' }),
+        ...(hasStudentDiscount() && discountConfig.dodoDiscountId && { discount_code: 'AJSTUD' }),
       });
 
       if (error) {
@@ -214,7 +214,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between h-14 px-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <SciraLogo className="size-5 transition-transform duration-300 group-hover:scale-110" />
+              <AJLogo className="size-5 transition-transform duration-300 group-hover:scale-110" />
               <span className="text-lg font-light tracking-tighter font-be-vietnam-pro">aj</span>
             </Link>
             <Link
@@ -491,8 +491,8 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           </p>
           <p className="text-xs text-muted-foreground">
             Questions?{' '}
-            <a href="mailto:zaid@scira.ai" className="text-foreground hover:underline">
-              zaid@scira.ai
+            <a href="mailto:zaid@aj.ai" className="text-foreground hover:underline">
+              zaid@aj.ai
             </a>
           </p>
         </div>
@@ -503,7 +503,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
-              <SciraLogo className="size-4" />
+              <AJLogo className="size-4" />
               <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} AJ</span>
             </div>
             <div className="flex items-center gap-6">

@@ -71,15 +71,15 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-grok-3-mini` | Grok 3 Mini | Free | ❌ | ✅ | ❌ | 16,000 | Small, Fast |
-| `scira-grok-3` | Grok 3 | Free | ❌ | ❌ | ✅ | 16,000 | Smart, Auth Required |
-| `scira-grok-4` | Grok 4 | Pro | ✅ | ✅ | ✅ | 16,000 | Most Intelligent |
-| `scira-default` | Grok 4.1 Fast | Free | ✅ | ❌ | ❌ | 30,000 | 🆕 Default, Extreme, Fast |
-| `scira-grok4.1-fast-thinking` | Grok 4.1 Fast Thinking | Free | ✅ | ✅ | ❌ | 30,000 | 🆕 Reasoning, Extreme, Fast |
-| `scira-grok-4-fast` | Grok 4 Fast | Free | ✅ | ❌ | ❌ | 30,000 | 🆕 Extreme, Fast |
-| `scira-grok-4-fast-think` | Grok 4 Fast Thinking | Free | ✅ | ✅ | ❌ | 30,000 | 🆕 Reasoning, Extreme, Fast |
-| `scira-code` | Grok Code | Free | ❌ | ✅ | ✅ | 16,000 | Advanced Coding |
-| `scira-follow-up` | Grok Follow-up (EU) | Internal | ✅ | ❌ | ❌ | 30,000 | EU Region |
+| `aj-grok-3-mini` | Grok 3 Mini | Free | ❌ | ✅ | ❌ | 16,000 | Small, Fast |
+| `aj-grok-3` | Grok 3 | Free | ❌ | ❌ | ✅ | 16,000 | Smart, Auth Required |
+| `aj-grok-4` | Grok 4 | Pro | ✅ | ✅ | ✅ | 16,000 | Most Intelligent |
+| `aj-default` | Grok 4.1 Fast | Free | ✅ | ❌ | ❌ | 30,000 | 🆕 Default, Extreme, Fast |
+| `aj-grok4.1-fast-thinking` | Grok 4.1 Fast Thinking | Free | ✅ | ✅ | ❌ | 30,000 | 🆕 Reasoning, Extreme, Fast |
+| `aj-grok-4-fast` | Grok 4 Fast | Free | ✅ | ❌ | ❌ | 30,000 | 🆕 Extreme, Fast |
+| `aj-grok-4-fast-think` | Grok 4 Fast Thinking | Free | ✅ | ✅ | ❌ | 30,000 | 🆕 Reasoning, Extreme, Fast |
+| `aj-code` | Grok Code | Free | ❌ | ✅ | ✅ | 16,000 | Advanced Coding |
+| `aj-follow-up` | Grok Follow-up (EU) | Internal | ✅ | ❌ | ❌ | 30,000 | EU Region |
 
 **Total xAI Models:** 9
 
@@ -93,25 +93,25 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-gpt-oss-20` | GPT OSS 20B | Free | ❌ | ❌ | ❌ | 16,000 | Open Source, Fast |
-| `scira-gpt-oss-120` | GPT OSS 120B | Pro | ❌ | ❌ | ✅ | 16,000 | Advanced OSS, Fast |
-| `scira-gpt5-nano` | GPT 5 Nano | Pro | ✅ | ❌ | ✅ | 16,000 | 📄 Extreme, Fast, PDF |
-| `scira-gpt-4.1-nano` | GPT 4.1 Nano | Free | ✅ | ❌ | ❌ | 16,000 | 📄 Extreme, Fast, PDF |
-| `scira-gpt-4.1-mini` | GPT 4.1 Mini | Pro | ✅ | ❌ | ✅ | 16,000 | 📄 Extreme, Fast, PDF |
-| `scira-gpt-4.1` | GPT 4.1 | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
-| `scira-gpt-5.1` | GPT 5.1 Instant | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
-| `scira-gpt-5.1-thinking` | GPT 5.1 Thinking | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Reasoning, PDF |
-| `scira-gpt-5.2` | GPT 5.2 Instant | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
-| `scira-gpt-5.2-thinking` | GPT 5.2 Thinking | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Reasoning, PDF |
-| `scira-gpt5-mini` | GPT 5 Mini | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
-| `scira-gpt5` | GPT 5 | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, Flagship, PDF |
-| `scira-gpt5-medium` | GPT 5 Medium | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Reasoning, PDF |
-| `scira-o3` | o3 | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Advanced Reasoning, PDF |
-| `scira-o4-mini` | o4 mini | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Mini Reasoning, PDF |
-| `scira-gpt-5.1-codex` | GPT 5.1 Codex | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
-| `scira-gpt-5.1-codex-mini` | GPT 5.1 Codex Mini | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
-| `scira-gpt-5.1-codex-max` | GPT 5.1 Codex Max | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
-| `scira-gpt5-codex` | GPT 5 Codex | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
+| `aj-gpt-oss-20` | GPT OSS 20B | Free | ❌ | ❌ | ❌ | 16,000 | Open Source, Fast |
+| `aj-gpt-oss-120` | GPT OSS 120B | Pro | ❌ | ❌ | ✅ | 16,000 | Advanced OSS, Fast |
+| `aj-gpt5-nano` | GPT 5 Nano | Pro | ✅ | ❌ | ✅ | 16,000 | 📄 Extreme, Fast, PDF |
+| `aj-gpt-4.1-nano` | GPT 4.1 Nano | Free | ✅ | ❌ | ❌ | 16,000 | 📄 Extreme, Fast, PDF |
+| `aj-gpt-4.1-mini` | GPT 4.1 Mini | Pro | ✅ | ❌ | ✅ | 16,000 | 📄 Extreme, Fast, PDF |
+| `aj-gpt-4.1` | GPT 4.1 | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
+| `aj-gpt-5.1` | GPT 5.1 Instant | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
+| `aj-gpt-5.1-thinking` | GPT 5.1 Thinking | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Reasoning, PDF |
+| `aj-gpt-5.2` | GPT 5.2 Instant | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
+| `aj-gpt-5.2-thinking` | GPT 5.2 Thinking | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Reasoning, PDF |
+| `aj-gpt5-mini` | GPT 5 Mini | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, PDF |
+| `aj-gpt5` | GPT 5 | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Extreme, Flagship, PDF |
+| `aj-gpt5-medium` | GPT 5 Medium | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Reasoning, PDF |
+| `aj-o3` | o3 | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Advanced Reasoning, PDF |
+| `aj-o4-mini` | o4 mini | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Mini Reasoning, PDF |
+| `aj-gpt-5.1-codex` | GPT 5.1 Codex | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
+| `aj-gpt-5.1-codex-mini` | GPT 5.1 Codex Mini | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
+| `aj-gpt-5.1-codex-max` | GPT 5.1 Codex Max | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
+| `aj-gpt5-codex` | GPT 5 Codex | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Extreme, Coding, PDF |
 
 **Total OpenAI Models:** 19
 
@@ -129,25 +129,25 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-qwen-4b` | Qwen 3 4B | Free | ❌ | ❌ | ❌ | 16,000 | Small, Fast |
-| `scira-qwen-4b-thinking` | Qwen 3 4B Thinking | Free | ❌ | ✅ | ❌ | 16,000 | Small Reasoning |
-| `scira-qwen-32b` | Qwen 3 32B | Free | ❌ | ❌ | ❌ | 40,960 | Base, Fast |
-| `scira-qwen-32b-thinking` | Qwen 3 32B Thinking | Free | ❌ | ✅ | ❌ | 40,960 | Base Reasoning, Fast |
-| `scira-qwen-30` | Qwen 3 30B A3B | Pro | ❌ | ❌ | ✅ | 100,000 | Large Context |
-| `scira-qwen-30-think` | Qwen 3 30B A3B Thinking | Pro | ❌ | ✅ | ✅ | 100,000 | Large Context Reasoning |
-| `scira-qwen-3-next` | Qwen 3 Next 80B A3B Instruct | Pro | ❌ | ❌ | ✅ | 100,000 | 🆕 Advanced, Fast |
-| `scira-qwen-3-next-think` | Qwen 3 Next 80B A3B Thinking | Pro | ❌ | ✅ | ✅ | 100,000 | 🆕 Advanced Reasoning |
-| `scira-qwen-235` | Qwen 3 235B A22B | Pro | ❌ | ❌ | ✅ | 100,000 | Massive Model |
-| `scira-qwen-235-think` | Qwen 3 235B A22B Thinking | Pro | ❌ | ✅ | ✅ | 100,000 | Massive Reasoning |
-| `scira-qwen-3-max` | Qwen 3 Max | Pro | ❌ | ❌ | ✅ | 10,000 | 🆕 Max Performance |
-| `scira-qwen-3-max-preview` | Qwen 3 Max Preview | Pro | ❌ | ❌ | ✅ | 10,000 | 🆕 Preview Version |
-| `scira-qwen-coder-small` | Qwen 3 Coder 30B A3B | Pro | ❌ | ❌ | ✅ | 10,000 | 🆕 Coding |
-| `scira-qwen-coder` | Qwen 3 Coder | Pro | ❌ | ❌ | ✅ | 130,000 | Advanced Coding, Fast |
-| `scira-qwen-coder-plus` | Qwen 3 Coder Plus | Pro | ❌ | ❌ | ✅ | 130,000 | Extreme Coding |
-| `scira-qwen-3-vl-30b` | Qwen 3 VL 30B | Pro | ✅ | ❌ | ✅ | 130,000 | Vision, Fast |
-| `scira-qwen-3-vl-30b-thinking` | Qwen 3 VL 30B Thinking | Pro | ✅ | ✅ | ✅ | 130,000 | 🆕 Vision Reasoning, Fast |
-| `scira-qwen-3-vl` | Qwen 3 VL 235B A22B | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 Vision Reasoning |
-| `scira-qwen-3-vl-thinking` | Qwen 3 VL 235B A22B Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 Vision Reasoning |
+| `aj-qwen-4b` | Qwen 3 4B | Free | ❌ | ❌ | ❌ | 16,000 | Small, Fast |
+| `aj-qwen-4b-thinking` | Qwen 3 4B Thinking | Free | ❌ | ✅ | ❌ | 16,000 | Small Reasoning |
+| `aj-qwen-32b` | Qwen 3 32B | Free | ❌ | ❌ | ❌ | 40,960 | Base, Fast |
+| `aj-qwen-32b-thinking` | Qwen 3 32B Thinking | Free | ❌ | ✅ | ❌ | 40,960 | Base Reasoning, Fast |
+| `aj-qwen-30` | Qwen 3 30B A3B | Pro | ❌ | ❌ | ✅ | 100,000 | Large Context |
+| `aj-qwen-30-think` | Qwen 3 30B A3B Thinking | Pro | ❌ | ✅ | ✅ | 100,000 | Large Context Reasoning |
+| `aj-qwen-3-next` | Qwen 3 Next 80B A3B Instruct | Pro | ❌ | ❌ | ✅ | 100,000 | 🆕 Advanced, Fast |
+| `aj-qwen-3-next-think` | Qwen 3 Next 80B A3B Thinking | Pro | ❌ | ✅ | ✅ | 100,000 | 🆕 Advanced Reasoning |
+| `aj-qwen-235` | Qwen 3 235B A22B | Pro | ❌ | ❌ | ✅ | 100,000 | Massive Model |
+| `aj-qwen-235-think` | Qwen 3 235B A22B Thinking | Pro | ❌ | ✅ | ✅ | 100,000 | Massive Reasoning |
+| `aj-qwen-3-max` | Qwen 3 Max | Pro | ❌ | ❌ | ✅ | 10,000 | 🆕 Max Performance |
+| `aj-qwen-3-max-preview` | Qwen 3 Max Preview | Pro | ❌ | ❌ | ✅ | 10,000 | 🆕 Preview Version |
+| `aj-qwen-coder-small` | Qwen 3 Coder 30B A3B | Pro | ❌ | ❌ | ✅ | 10,000 | 🆕 Coding |
+| `aj-qwen-coder` | Qwen 3 Coder | Pro | ❌ | ❌ | ✅ | 130,000 | Advanced Coding, Fast |
+| `aj-qwen-coder-plus` | Qwen 3 Coder Plus | Pro | ❌ | ❌ | ✅ | 130,000 | Extreme Coding |
+| `aj-qwen-3-vl-30b` | Qwen 3 VL 30B | Pro | ✅ | ❌ | ✅ | 130,000 | Vision, Fast |
+| `aj-qwen-3-vl-30b-thinking` | Qwen 3 VL 30B Thinking | Pro | ✅ | ✅ | ✅ | 130,000 | 🆕 Vision Reasoning, Fast |
+| `aj-qwen-3-vl` | Qwen 3 VL 235B A22B | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 Vision Reasoning |
+| `aj-qwen-3-vl-thinking` | Qwen 3 VL 235B A22B Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 Vision Reasoning |
 
 **Total Qwen Models:** 19
 
@@ -163,14 +163,14 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-deepseek-v3` | DeepSeek v3 | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Previous Version |
-| `scira-deepseek-v3.1-terminus` | DeepSeek v3.1 Terminus | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Advanced |
-| `scira-deepseek-chat` | DeepSeek v3.2 | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Latest Chat |
-| `scira-deepseek-chat-think` | DeepSeek v3.2 Thinking | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Latest Reasoning |
-| `scira-deepseek-chat-exp` | DeepSeek v3.2 Exp | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Experimental |
-| `scira-deepseek-chat-think-exp` | DeepSeek v3.2 Exp Thinking | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Experimental Reasoning |
-| `scira-deepseek-r1` | DeepSeek R1 | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Advanced Reasoning |
-| `scira-deepseek-r1-0528` | DeepSeek R1 0528 | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Advanced Reasoning |
+| `aj-deepseek-v3` | DeepSeek v3 | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Previous Version |
+| `aj-deepseek-v3.1-terminus` | DeepSeek v3.1 Terminus | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Advanced |
+| `aj-deepseek-chat` | DeepSeek v3.2 | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Latest Chat |
+| `aj-deepseek-chat-think` | DeepSeek v3.2 Thinking | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Latest Reasoning |
+| `aj-deepseek-chat-exp` | DeepSeek v3.2 Exp | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Experimental |
+| `aj-deepseek-chat-think-exp` | DeepSeek v3.2 Exp Thinking | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Experimental Reasoning |
+| `aj-deepseek-r1` | DeepSeek R1 | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Advanced Reasoning |
+| `aj-deepseek-r1-0528` | DeepSeek R1 0528 | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Advanced Reasoning |
 
 **Total DeepSeek Models:** 8
 
@@ -184,15 +184,15 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-google-lite` | Gemini 2.5 Flash Lite | Free | ✅ | ❌ | ❌ | 10,000 | 🆕 📄 Extreme, Small, PDF |
-| `scira-google` | Gemini 2.5 Flash | Pro | ✅ | ❌ | ✅ | 10,000 | 🆕 📄 Extreme, Advanced, PDF |
-| `scira-google-think` | Gemini 2.5 Flash Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, Reasoning, PDF |
-| `scira-google-pro` | Gemini 2.5 Pro | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, Advanced, PDF |
-| `scira-google-pro-think` | Gemini 2.5 Pro Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, Reasoning, PDF |
-| `scira-gemini-3-flash` | Gemini 3 Flash | Pro | ✅ | ❌ | ✅ | 10,000 | 🆕 📄 Extreme, SOTA, PDF |
-| `scira-gemini-3-flash-think` | Gemini 3 Flash Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, SOTA Reasoning, PDF |
-| `scira-gemini-3-pro` | Gemini 3 Pro | Pro | ✅ | ❌ | ✅ | 10,000 | 🆕 📄 Extreme, Latest SOTA, PDF |
-| `scira-name` | Gemini 2.5 Flash Lite Preview | Internal | ✅ | ❌ | ❌ | 10,000 | Name Generation |
+| `aj-google-lite` | Gemini 2.5 Flash Lite | Free | ✅ | ❌ | ❌ | 10,000 | 🆕 📄 Extreme, Small, PDF |
+| `aj-google` | Gemini 2.5 Flash | Pro | ✅ | ❌ | ✅ | 10,000 | 🆕 📄 Extreme, Advanced, PDF |
+| `aj-google-think` | Gemini 2.5 Flash Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, Reasoning, PDF |
+| `aj-google-pro` | Gemini 2.5 Pro | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, Advanced, PDF |
+| `aj-google-pro-think` | Gemini 2.5 Pro Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, Reasoning, PDF |
+| `aj-gemini-3-flash` | Gemini 3 Flash | Pro | ✅ | ❌ | ✅ | 10,000 | 🆕 📄 Extreme, SOTA, PDF |
+| `aj-gemini-3-flash-think` | Gemini 3 Flash Thinking | Pro | ✅ | ✅ | ✅ | 10,000 | 🆕 📄 Extreme, SOTA Reasoning, PDF |
+| `aj-gemini-3-pro` | Gemini 3 Pro | Pro | ✅ | ❌ | ✅ | 10,000 | 🆕 📄 Extreme, Latest SOTA, PDF |
+| `aj-name` | Gemini 2.5 Flash Lite Preview | Internal | ✅ | ❌ | ❌ | 10,000 | Name Generation |
 
 **Total Google Models:** 9
 
@@ -206,12 +206,12 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-haiku` | Claude 3.5 Haiku | Pro | ❌ | ❌ | ✅ | 8,000 | Via Anannas |
-| `scira-anthropic-small` | Claude Haiku 4.5 | Pro | ✅ | ❌ | ✅ | 8,000 | 🆕 📄 Fast, Efficient, PDF |
-| `scira-anthropic` | Claude Sonnet 4.5 | Pro | ✅ | ❌ | ✅ | 8,000 | 📄 Latest, Greatest, PDF |
-| `scira-anthropic-think` | Claude Sonnet 4.5 Thinking | Pro | ✅ | ✅ | ✅ | 8,000 | 📄 Latest Reasoning, PDF |
-| `scira-anthropic-opus` | Claude 4.5 Opus | Pro | ✅ | ❌ | ✅ | 8,000 | 🆕 📄 Latest, Greatest, PDF |
-| `scira-anthropic-opus-think` | Claude 4.5 Opus Thinking | Pro | ✅ | ✅ | ✅ | 8,000 | 🆕 📄 Latest Reasoning, PDF |
+| `aj-haiku` | Claude 3.5 Haiku | Pro | ❌ | ❌ | ✅ | 8,000 | Via Anannas |
+| `aj-anthropic-small` | Claude Haiku 4.5 | Pro | ✅ | ❌ | ✅ | 8,000 | 🆕 📄 Fast, Efficient, PDF |
+| `aj-anthropic` | Claude Sonnet 4.5 | Pro | ✅ | ❌ | ✅ | 8,000 | 📄 Latest, Greatest, PDF |
+| `aj-anthropic-think` | Claude Sonnet 4.5 Thinking | Pro | ✅ | ✅ | ✅ | 8,000 | 📄 Latest Reasoning, PDF |
+| `aj-anthropic-opus` | Claude 4.5 Opus | Pro | ✅ | ❌ | ✅ | 8,000 | 🆕 📄 Latest, Greatest, PDF |
+| `aj-anthropic-opus-think` | Claude 4.5 Opus Thinking | Pro | ✅ | ✅ | ✅ | 8,000 | 🆕 📄 Latest Reasoning, PDF |
 
 **Total Anthropic Models:** 6
 
@@ -225,15 +225,15 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-ministral-3b` | Ministral 3 3B | Free | ✅ | ❌ | ❌ | 16,000 | 🆕 📄 Mini Multi-modal, PDF |
-| `scira-ministral-8b` | Ministral 3 8B | Free | ✅ | ❌ | ❌ | 16,000 | 🆕 📄 Mini Multi-modal, PDF |
-| `scira-ministral-14b` | Ministral 3 14B | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Mini Multi-modal, PDF |
-| `scira-devstral` | Devstral 2 | Free | ❌ | ❌ | ❌ | 16,000 | 🆕 📄 Coding, PDF |
-| `scira-devstral-small` | Devstral Small 2 | Free | ❌ | ❌ | ❌ | 16,000 | 🆕 📄 Small Coding, PDF |
-| `scira-mistral-large` | Mistral Large 3 | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Latest Large, PDF |
-| `scira-mistral-medium` | Mistral Medium | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Medium Multi-modal, PDF |
-| `scira-magistral-small` | Magistral Small | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Small Reasoning, PDF |
-| `scira-magistral-medium` | Magistral Medium | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Medium Reasoning, PDF |
+| `aj-ministral-3b` | Ministral 3 3B | Free | ✅ | ❌ | ❌ | 16,000 | 🆕 📄 Mini Multi-modal, PDF |
+| `aj-ministral-8b` | Ministral 3 8B | Free | ✅ | ❌ | ❌ | 16,000 | 🆕 📄 Mini Multi-modal, PDF |
+| `aj-ministral-14b` | Ministral 3 14B | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Mini Multi-modal, PDF |
+| `aj-devstral` | Devstral 2 | Free | ❌ | ❌ | ❌ | 16,000 | 🆕 📄 Coding, PDF |
+| `aj-devstral-small` | Devstral Small 2 | Free | ❌ | ❌ | ❌ | 16,000 | 🆕 📄 Small Coding, PDF |
+| `aj-mistral-large` | Mistral Large 3 | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Latest Large, PDF |
+| `aj-mistral-medium` | Mistral Medium | Pro | ✅ | ❌ | ✅ | 16,000 | 🆕 📄 Medium Multi-modal, PDF |
+| `aj-magistral-small` | Magistral Small | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Small Reasoning, PDF |
+| `aj-magistral-medium` | Magistral Medium | Pro | ✅ | ✅ | ✅ | 16,000 | 🆕 📄 Medium Reasoning, PDF |
 
 **Total Mistral Models:** 9
 
@@ -247,8 +247,8 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-cmd-a` | Command A | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Advanced Command |
-| `scira-cmd-a-think` | Command A Thinking | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Advanced Reasoning |
+| `aj-cmd-a` | Command A | Pro | ❌ | ❌ | ✅ | 16,000 | 🆕 Advanced Command |
+| `aj-cmd-a-think` | Command A Thinking | Pro | ❌ | ✅ | ✅ | 16,000 | 🆕 Advanced Reasoning |
 
 **Total Cohere Models:** 2
 
@@ -263,12 +263,12 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-glm-air` | GLM 4.5 Air | Pro | ❌ | ❌ | ✅ | 130,000 | Efficient, Large Context |
-| `scira-glm` | GLM 4.5 | Pro | ❌ | ❌ | ✅ | 13,000 | Previous Advanced |
-| `scira-glm-4.6` | GLM 4.6 | Pro | ❌ | ❌ | ✅ | 20,000 | 🆕 Advanced, Fast |
-| `scira-glm-4.6v-flash` | GLM 4.6V Flash | Free | ✅ | ✅ | ❌ | 20,000 | 🆕 Fast Vision Reasoning |
-| `scira-glm-4.6v` | GLM 4.6V | Pro | ✅ | ✅ | ✅ | 20,000 | 🆕 Advanced Vision Reasoning |
-| `scira-glm-4.7` | GLM 4.7 | Pro | ❌ | ✅ | ✅ | 20,000 | 🆕 Latest Advanced, Fast |
+| `aj-glm-air` | GLM 4.5 Air | Pro | ❌ | ❌ | ✅ | 130,000 | Efficient, Large Context |
+| `aj-glm` | GLM 4.5 | Pro | ❌ | ❌ | ✅ | 13,000 | Previous Advanced |
+| `aj-glm-4.6` | GLM 4.6 | Pro | ❌ | ❌ | ✅ | 20,000 | 🆕 Advanced, Fast |
+| `aj-glm-4.6v-flash` | GLM 4.6V Flash | Free | ✅ | ✅ | ❌ | 20,000 | 🆕 Fast Vision Reasoning |
+| `aj-glm-4.6v` | GLM 4.6V | Pro | ✅ | ✅ | ✅ | 20,000 | 🆕 Advanced Vision Reasoning |
+| `aj-glm-4.7` | GLM 4.7 | Pro | ❌ | ✅ | ✅ | 20,000 | 🆕 Latest Advanced, Fast |
 
 **Total GLM Models:** 6
 
@@ -282,9 +282,9 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-enhance` | Kimi K2 Instruct | Internal | ❌ | ❌ | ❌ | 10,000 | Enhancement Model |
-| `scira-kimi-k2-v2` | Kimi K2 Latest | Pro | ❌ | ❌ | ✅ | 10,000 | Advanced Base, Fast |
-| `scira-kimi-k2-v2-thinking` | Kimi K2 Thinking | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Advanced Reasoning, Fast |
+| `aj-enhance` | Kimi K2 Instruct | Internal | ❌ | ❌ | ❌ | 10,000 | Enhancement Model |
+| `aj-kimi-k2-v2` | Kimi K2 Latest | Pro | ❌ | ❌ | ✅ | 10,000 | Advanced Base, Fast |
+| `aj-kimi-k2-v2-thinking` | Kimi K2 Thinking | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Advanced Reasoning, Fast |
 
 **Total Kimi Models:** 3
 
@@ -299,10 +299,10 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Pro | Max Tokens | Features |
 |----------|-------|----------|--------|-----------|-----|------------|----------|
-| `scira-minimax` | Minimax M1 80K | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Advanced Reasoning |
-| `scira-minimax-m2` | Minimax M2 | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Advanced Reasoning |
-| `scira-minimax-m2.1` | Minimax M2.1 | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Latest Advanced Reasoning |
-| `scira-minimax-m2.1-lightning` | Minimax M2.1 Lightning | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Fast Advanced Reasoning |
+| `aj-minimax` | Minimax M1 80K | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Advanced Reasoning |
+| `aj-minimax-m2` | Minimax M2 | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Advanced Reasoning |
+| `aj-minimax-m2.1` | Minimax M2.1 | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Latest Advanced Reasoning |
+| `aj-minimax-m2.1-lightning` | Minimax M2.1 Lightning | Pro | ❌ | ✅ | ✅ | 10,000 | 🆕 Fast Advanced Reasoning |
 
 **Total Minimax Models:** 4
 
@@ -312,12 +312,12 @@ This comprehensive guide documents all available language models in the AJ Chat 
 
 | Model ID | Label | Category | Vision | Reasoning | Provider | API Key | Features |
 |----------|-------|----------|--------|-----------|----------|---------|----------|
-| `scira-kat-coder` | KAT-Coder-Pro V1 | Pro | ❌ | ❌ | Kwaipilot | `NOVITA_API_KEY` | 🆕 Advanced Coding |
-| `scira-trinity-mini` | Trinity Mini | Pro | ❌ | ✅ | Arcee AI | Gateway | 🆕 Small Reasoning |
-| `scira-mimo-v2-flash` | Mimo V2 Flash | Pro | ❌ | ❌ | Xiaomi | `NOVITA_API_KEY` | 🆕 Fast Model |
-| `scira-nova-2-lite` | Nova 2 Lite | Pro | ❌ | ❌ | Amazon | Gateway | 🆕 Latest Small |
-| `scira-v0-10` | Vercel v0 1.0 | Pro | ✅ | ❌ | Vercel | Gateway | 🆕 v0 Design |
-| `scira-v0-15` | Vercel v0 1.5 | Pro | ✅ | ❌ | Vercel | Gateway | 🆕 v0 Design Latest |
+| `aj-kat-coder` | KAT-Coder-Pro V1 | Pro | ❌ | ❌ | Kwaipilot | `NOVITA_API_KEY` | 🆕 Advanced Coding |
+| `aj-trinity-mini` | Trinity Mini | Pro | ❌ | ✅ | Arcee AI | Gateway | 🆕 Small Reasoning |
+| `aj-mimo-v2-flash` | Mimo V2 Flash | Pro | ❌ | ❌ | Xiaomi | `NOVITA_API_KEY` | 🆕 Fast Model |
+| `aj-nova-2-lite` | Nova 2 Lite | Pro | ❌ | ❌ | Amazon | Gateway | 🆕 Latest Small |
+| `aj-v0-10` | Vercel v0 1.0 | Pro | ✅ | ❌ | Vercel | Gateway | 🆕 v0 Design |
+| `aj-v0-15` | Vercel v0 1.5 | Pro | ✅ | ❌ | Vercel | Gateway | 🆕 v0 Design Latest |
 
 **Total Other Models:** 6
 
@@ -440,15 +440,15 @@ Some models are restricted in certain regions:
 ### Basic Model Usage
 
 ```typescript
-import { scira } from '@/ai/providers';
+import { aj } from '@/ai/providers';
 
 // Use default model
-const model = scira('scira-default');
+const model = aj('aj-default');
 
 // Use specific model
-const grokModel = scira('scira-grok-4.1-fast-thinking');
-const claudeModel = scira('scira-anthropic');
-const geminiModel = scira('scira-google-pro');
+const grokModel = aj('aj-grok-4.1-fast-thinking');
+const claudeModel = aj('aj-anthropic');
+const geminiModel = aj('aj-google-pro');
 ```
 
 ### Check Model Capabilities
@@ -461,7 +461,7 @@ import {
   getMaxOutputTokens 
 } from '@/ai/providers';
 
-const modelId = 'scira-grok-4.1-fast-thinking';
+const modelId = 'aj-grok-4.1-fast-thinking';
 
 console.log('Vision:', hasVisionSupport(modelId));        // true
 console.log('Reasoning:', hasReasoningSupport(modelId));  // true
@@ -506,29 +506,29 @@ No models currently have unlimited free usage.
 ## 💡 Recommendations
 
 ### For Chat
-- **Free:** Grok 4.1 Fast (`scira-default`)
-- **Pro:** Claude Sonnet 4.5 (`scira-anthropic`)
-- **Reasoning:** GPT 5.1 Thinking (`scira-gpt-5.1-thinking`)
+- **Free:** Grok 4.1 Fast (`aj-default`)
+- **Pro:** Claude Sonnet 4.5 (`aj-anthropic`)
+- **Reasoning:** GPT 5.1 Thinking (`aj-gpt-5.1-thinking`)
 
 ### For Coding
-- **Free:** Devstral 2 (`scira-devstral`)
-- **Pro:** GPT 5.1 Codex Max (`scira-gpt-5.1-codex-max`)
-- **Large:** Qwen 3 Coder Plus (`scira-qwen-coder-plus`)
+- **Free:** Devstral 2 (`aj-devstral`)
+- **Pro:** GPT 5.1 Codex Max (`aj-gpt-5.1-codex-max`)
+- **Large:** Qwen 3 Coder Plus (`aj-qwen-coder-plus`)
 
 ### For Vision Tasks
-- **Free:** Gemini 2.5 Flash Lite (`scira-google-lite`)
-- **Pro:** Claude Opus 4.5 (`scira-anthropic-opus`)
-- **Fast:** Grok 4.1 Fast (`scira-default`)
+- **Free:** Gemini 2.5 Flash Lite (`aj-google-lite`)
+- **Pro:** Claude Opus 4.5 (`aj-anthropic-opus`)
+- **Fast:** Grok 4.1 Fast (`aj-default`)
 
 ### For Reasoning
-- **Free:** Grok 4.1 Fast Thinking (`scira-grok4.1-fast-thinking`)
-- **Pro:** DeepSeek R1 (`scira-deepseek-r1`)
-- **Advanced:** Claude Opus 4.5 Thinking (`scira-anthropic-opus-think`)
+- **Free:** Grok 4.1 Fast Thinking (`aj-grok4.1-fast-thinking`)
+- **Pro:** DeepSeek R1 (`aj-deepseek-r1`)
+- **Advanced:** Claude Opus 4.5 Thinking (`aj-anthropic-opus-think`)
 
 ### For PDF Processing
-- **Free:** Gemini 2.5 Flash Lite (`scira-google-lite`)
-- **Pro:** Claude Sonnet 4.5 (`scira-anthropic`)
-- **Fast:** GPT 4.1 Nano (`scira-gpt-4.1-nano`)
+- **Free:** Gemini 2.5 Flash Lite (`aj-google-lite`)
+- **Pro:** Claude Sonnet 4.5 (`aj-anthropic`)
+- **Fast:** GPT 4.1 Nano (`aj-gpt-4.1-nano`)
 
 ---
 

@@ -60,7 +60,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ComprehensiveUserData } from '@/lib/user-data-server';
-import { SciraLogo } from '@/components/logos/scira-logo';
+import { AJLogo } from '@/components/logos/aj-logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import { useTheme } from 'next-themes';
@@ -153,7 +153,7 @@ const groupChatsByDate = (chats: any[]) => {
 
 export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarProps) => {
   const { theme, setTheme } = useTheme();
-  const [blurPersonalInfo] = useSyncedPreferences<boolean>('scira-blur-personal-info', false);
+  const [blurPersonalInfo] = useSyncedPreferences<boolean>('aj-blur-personal-info', false);
   const { state, isMobile, setOpenMobile } = useSidebar();
   const [keyboardShortcutsOpen, setKeyboardShortcutsOpen] = React.useState(false);
 
@@ -343,7 +343,7 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
             <div className="relative flex items-center w-full h-12 px-2 overflow-visible">
               <div className="flex items-center gap-1 w-full group-data-[collapsible=icon]:justify-center">
                 <div className="flex items-center justify-center size-8 transition-opacity duration-200 group-data-[collapsible=icon]:group-hover:opacity-0">
-                  <SciraLogo width={26} height={26} />
+                  <AJLogo width={26} height={26} />
                 </div>
                 <div className="flex flex-row items-center gap-2 leading-none group-data-[collapsible=icon]:hidden">
                   <span className="font-be-vietnam-pro font-light tracking-tighter text-xl">aj</span>
@@ -921,32 +921,32 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                       </DropdownMenuSubTrigger>
                       <DropdownMenuSubContent sideOffset={8} alignOffset={-20} collisionPadding={{ bottom: 20 }} className="bg-background border shadow-lg">
                         <DropdownMenuItem asChild>
-                          <a href="https://git.new/scira" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
+                          <a href="https://git.new/aj" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                             <GithubLogoIcon size={16} weight="regular" className="mr-2" />
                             <span>GitHub</span>
                           </a>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
-                          <a href="https://x.com/sciraai" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
+                          <a href="https://x.com/ajai" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                             <XLogoIcon size={16} weight="regular" className="mr-2" />
                             <span>X.com</span>
                           </a>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
-                          <a href="https://www.instagram.com/scira.ai" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
+                          <a href="https://www.instagram.com/aj.ai" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                             <InstagramLogoIcon size={16} weight="regular" className="mr-2" />
                             <span>Instagram</span>
                           </a>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
-                          <a href="https://scira.userjot.com" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
+                          <a href="https://aj.userjot.com" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                             <BugIcon size={16} weight="regular" className="mr-2" />
                             <span>Feedback</span>
                           </a>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
                           <a
-                            href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzaidmukaddam%2Fscira"
+                            href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzaidmukaddam%2Faj"
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={closeMobileSidebar}
@@ -1022,7 +1022,7 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <a href="https://git.new/scira" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
+                      <a href="https://git.new/aj" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                         <GithubLogoIcon size={16} weight="regular" className="mr-2" />
                         <span>GitHub</span>
                       </a>

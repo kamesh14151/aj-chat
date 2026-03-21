@@ -669,11 +669,11 @@ export const auth = betterAuth({
   trustedOrigins: [
     'http://localhost:3000',
     'https://chat.ajcompany.me',
-    'https://scira-jade-one.vercel.app'
+    'https://aj-jade-one.vercel.app'
   ],
   allowedOrigins: [
     'http://localhost:3000',
     'https://chat.ajcompany.me',
-    'https://scira-jade-one.vercel.app'
+    'https://aj-jade-one.vercel.app'
   ],
 });

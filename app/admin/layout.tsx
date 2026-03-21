@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { SidebarLayout } from '@/components/sidebar-layout';
 
 export const metadata = {
-  title: 'Admin Dashboard - Scira',
+  title: 'Admin Dashboard - AJ',
   description: 'Admin dashboard for managing users and system settings',
 };
 

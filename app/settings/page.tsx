@@ -38,10 +38,10 @@ function SettingsContent() {
   const defaultTab = searchParams.get('tab') || 'usage';
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [isCustomInstructionsEnabled, setIsCustomInstructionsEnabled] = useSyncedPreferences<boolean>(
-    'scira-custom-instructions-enabled',
+    'aj-custom-instructions-enabled',
     true,
   );
-  const [blurPersonalInfo, setBlurPersonalInfo] = useSyncedPreferences<boolean>('scira-blur-personal-info', false);
+  const [blurPersonalInfo, setBlurPersonalInfo] = useSyncedPreferences<boolean>('aj-blur-personal-info', false);
 
   const tabs = [
     { value: 'account', label: 'Account', icon: UserIcon, href: '/settings/account' },

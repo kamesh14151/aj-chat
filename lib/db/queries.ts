@@ -628,13 +628,13 @@ export async function upsertUserPreferences({
 }: {
   userId: string;
   preferences: Partial<{
-    'scira-search-provider'?: 'exa' | 'parallel' | 'tavily' | 'firecrawl';
-    'scira-extreme-search-provider'?: 'exa' | 'parallel';
-    'scira-group-order'?: string[];
-    'scira-model-order-global'?: string[];
-    'scira-blur-personal-info'?: boolean;
-    'scira-custom-instructions-enabled'?: boolean;
-    'scira-location-metadata-enabled'?: boolean;
+    'aj-search-provider'?: 'exa' | 'parallel' | 'tavily' | 'firecrawl';
+    'aj-extreme-search-provider'?: 'exa' | 'parallel';
+    'aj-group-order'?: string[];
+    'aj-model-order-global'?: string[];
+    'aj-blur-personal-info'?: boolean;
+    'aj-custom-instructions-enabled'?: boolean;
+    'aj-location-metadata-enabled'?: boolean;
   }>;
 }) {
   try {

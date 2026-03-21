@@ -23,7 +23,7 @@ import { ElevenLabsLogo } from '@/components/logos/elevenlabs-logo';
 import { PRICING, SEARCH_LIMITS } from '@/lib/constants';
 
 import { ThemeSwitcher } from '@/components/theme-switcher';
-import { SciraLogo } from '@/components/logos/scira-logo';
+import { AJLogo } from '@/components/logos/aj-logo';
 import { getSearchGroups } from '@/lib/utils';
 
 export default function AboutPage() {
@@ -61,13 +61,13 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between h-14 px-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <SciraLogo className="size-6 transition-transform duration-300 group-hover:scale-110" />
+              <AJLogo className="size-6 transition-transform duration-300 group-hover:scale-110" />
               <span className="text-xl font-light tracking-tighter font-be-vietnam-pro">aj</span>
             </Link>
 
             <div className="flex items-center gap-4">
               <Link
-                href="https://git.new/scira"
+                href="https://git.new/aj"
                 className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 target="_blank"
               >
@@ -174,7 +174,7 @@ export default function AboutPage() {
             {/* Quick Links */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="https://git.new/scira"
+                href="https://git.new/aj"
                 className="inline-flex items-center gap-2 text-sm text-foreground hover:text-foreground/70 transition-colors group"
                 target="_blank"
               >
@@ -300,15 +300,15 @@ export default function AboutPage() {
             </div>
 
             <a
-              href="https://openalternative.co/scira?utm_source=openalternative&utm_medium=badge&utm_campaign=embed&utm_content=tool-scira"
+              href="https://openalternative.co/aj?utm_source=openalternative&utm_medium=badge&utm_campaign=embed&utm_content=tool-aj"
               target="_blank"
               className="opacity-60 hover:opacity-100 transition-opacity"
             >
               <Image
-                src="https://openalternative.co/scira/badge.svg?theme=dark&width=200&height=50"
+                src="https://openalternative.co/aj/badge.svg?theme=dark&width=200&height=50"
                 width={150}
                 height={38}
-                alt="Scira badge"
+                alt="AJ badge"
               />
             </a>
           </div>
@@ -779,8 +779,8 @@ export default function AboutPage() {
               <p className="text-sm font-medium text-foreground">Have more questions?</p>
               <p className="text-xs text-muted-foreground">
                 Reach out at{' '}
-                <a href="mailto:zaid@scira.ai" className="text-foreground hover:underline">
-                  zaid@scira.ai
+                <a href="mailto:zaid@aj.ai" className="text-foreground hover:underline">
+                  zaid@aj.ai
                 </a>
               </p>
             </div>
@@ -802,7 +802,7 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
-              <SciraLogo className="size-4" />
+              <AJLogo className="size-4" />
               <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} AJ</span>
             </div>
             <div className="flex items-center gap-6">
@@ -814,14 +814,14 @@ export default function AboutPage() {
               </Link>
               <span className="w-px h-4 bg-border" />
               <Link
-                href="https://x.com/sciraai"
+                href="https://x.com/ajai"
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 target="_blank"
               >
                 <XLogoIcon className="h-4 w-4" />
               </Link>
               <Link
-                href="https://git.new/scira"
+                href="https://git.new/aj"
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 target="_blank"
               >
