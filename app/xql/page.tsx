@@ -220,7 +220,7 @@ function XQLPageContent() {
                       <div className="p-1 rounded bg-secondary shrink-0">
                         <XLogoIcon className="h-3 w-3 text-foreground" />
                       </div>
-                      <div className="opacity-0 group-hover:opacity-100 ml-auto transition-opacity">
+                      <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 ml-auto transition-opacity">
                         <Play className="h-3 w-3 text-primary" />
                       </div>
                     </div>

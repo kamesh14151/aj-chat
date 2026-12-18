@@ -886,7 +886,7 @@ export const EditableAttachmentsBadge = ({
                 variant="ghost"
                 size="icon"
                 onClick={() => onRemoveAttachment(i)}
-                className="h-4 w-4 p-0 text-muted-foreground hover:text-destructive dark:hover:text-destructive opacity-0 group-hover:opacity-100 transition-all"
+                className="h-4 w-4 p-0 text-muted-foreground hover:text-destructive dark:hover:text-destructive opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all"
                 title="Remove attachment"
               >
                 <X className="h-3 w-3" />
