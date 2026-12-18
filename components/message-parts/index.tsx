@@ -14,6 +14,8 @@ import { Wave } from '@foobar404/wave';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { ShareButton } from '@/components/share';
 import { HugeiconsIcon } from '@/components/ui/hugeicons';
 import { RepeatIcon, Copy01Icon, CpuIcon, SplitIcon } from '@hugeicons/core-free-icons';
@@ -163,6 +165,53 @@ interface MessagePartRendererProps {
   annotations?: DataUIPart<CustomUIDataTypes>[];
 }
 
+// Response-info (i) icon: hover card on laptop/desktop, tap popover on
+// mobile (hover does not exist on touch devices).
+function ResponseInfoCard({
+  isMobile,
+  trigger,
+  children,
+}: {
+  isMobile: boolean;
+  trigger: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  if (isMobile) {
+    return (
+      <Popover>
+        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+        <PopoverContent
+          className="w-72 max-w-[calc(100vw-2rem)]"
+          side="top"
+          align="end"
+          sideOffset={8}
+          alignOffset={-8}
+          avoidCollisions={true}
+          collisionPadding={16}
+        >
+          {children}
+        </PopoverContent>
+      </Popover>
+    );
+  }
+  return (
+    <HoverCard openDelay={100} closeDelay={100}>
+      <HoverCardTrigger asChild>{trigger}</HoverCardTrigger>
+      <HoverCardContent
+        className="w-72"
+        side="top"
+        align="end"
+        sideOffset={8}
+        alignOffset={-8}
+        avoidCollisions={true}
+        collisionPadding={16}
+      >
+        {children}
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
 export const MessagePartRenderer = memo<MessagePartRendererProps>(
   ({
     part,
@@ -189,6 +238,7 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
     annotations,
   }) => {
     useDataStream();
+    const isMobile = useIsMobile();
     const [isRegenerating, setIsRegenerating] = useState(false);
     const [isBranchingOut, setIsBranchingOut] = useState(false);
     const router = useRouter();
@@ -595,11 +645,9 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
 
               {/* Right side - Message metadata */}
               {meta && (
-                /* Popover (tap/click) instead of a hover card: hover does
-                   not exist on touch devices, so the info icon did
-                   nothing when tapped on mobile. */
-                <Popover>
-                  <PopoverTrigger asChild>
+                <ResponseInfoCard
+                  isMobile={isMobile}
+                  trigger={
                     <Button
                       variant="ghost"
                       size="icon"
@@ -608,16 +656,8 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                     >
                       <Info className="h-4 w-4" />
                     </Button>
-                  </PopoverTrigger>
-                  <PopoverContent
-                    className="w-72 max-w-[calc(100vw-2rem)]"
-                    side="top"
-                    align="end"
-                    sideOffset={8}
-                    alignOffset={-8}
-                    avoidCollisions={true}
-                    collisionPadding={16}
-                  >
+                  }
+                >
                     <div className="space-y-3">
                       <div className="flex items-center gap-2">
                         <Info className="h-4 w-4" />
@@ -679,8 +719,7 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                         </div>
                       )}
                     </div>
-                  </PopoverContent>
-                </Popover>
+                </ResponseInfoCard>
               )}
             </div>
           )}
