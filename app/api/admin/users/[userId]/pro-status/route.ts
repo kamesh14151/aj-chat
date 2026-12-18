@@ -4,6 +4,8 @@ import { maindb } from '@/lib/db';
 import { user } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
+import { clearUserDataCache } from '@/lib/user-data-server';
+import { invalidateUserCaches } from '@/lib/performance-cache';
 
 export async function PATCH(
   request: NextRequest,
@@ -32,6 +34,10 @@ export async function PATCH(
         updatedAt: new Date()
       })
       .where(eq(user.id, userId));
+
+    // Clear cached pro status so the change applies immediately
+    clearUserDataCache(userId);
+    invalidateUserCaches(userId);
 
     // Revalidate the user detail page
     revalidatePath(`/admin/users/${userId}`);

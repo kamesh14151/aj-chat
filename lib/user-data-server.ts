@@ -242,6 +242,7 @@ export async function getLightweightUserAuth(): Promise<LightweightUserAuth | nu
       .select({
         userId: user.id,
         email: user.email,
+        adminGrantedPro: user.adminGrantedPro,
         subscriptionStatus: subscription.status,
         subscriptionEnd: subscription.currentPeriodEnd,
       })
@@ -253,13 +254,18 @@ export async function getLightweightUserAuth(): Promise<LightweightUserAuth | nu
       return null;
     }
 
+    // Admin-granted Pro counts everywhere, not just in the UI. This was
+    // missing here, so admin-Pro users saw the Pro badge but were still
+    // blocked from Pro models in /api/search.
+    const hasAdminGrantedPro = result.some((row) => row.adminGrantedPro);
+
     // Check for active Polar subscription (quick check)
     const hasActivePolarSub = result.some((row) => row.subscriptionStatus === 'active');
 
     // For Dodo Subscriptions, check cache first, then DB only if needed
     let isDodoActive = false;
 
-    if (!hasActivePolarSub) {
+    if (!hasAdminGrantedPro && !hasActivePolarSub) {
       // Check cache first (fast path)
       const cachedDodoStatus = getDodoProStatus(userId);
       if (cachedDodoStatus !== null) {
@@ -302,7 +308,7 @@ export async function getLightweightUserAuth(): Promise<LightweightUserAuth | nu
     const lightweightData: LightweightUserAuth = {
       userId: result[0].userId,
       email: result[0].email,
-      isProUser: hasActivePolarSub || isDodoActive,
+      isProUser: hasAdminGrantedPro || hasActivePolarSub || isDodoActive,
     };
 
     // Cache the result

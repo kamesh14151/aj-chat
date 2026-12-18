@@ -7,6 +7,9 @@ export const unauthenticatedRateLimit = new Ratelimit({
   limiter: Ratelimit.slidingWindow(3, '7 d'), // 3 requests per 1 day
   analytics: true,
   prefix: '@upstash/ratelimit:unauth',
+  // Fail open instead of erroring/hanging unauthenticated search when
+  // Redis is unreachable.
+  timeout: 2_000,
 });
 
 // Helper function to get IP address from request
