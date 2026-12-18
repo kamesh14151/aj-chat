@@ -29,6 +29,7 @@ interface UserActivityStatsProps {
 
 export function UserActivityStats({ userId, userEmail }: UserActivityStatsProps) {
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [selectedDay, setSelectedDay] = useState<{ date: string; count: number } | null>(null);
   const isMobile = useMediaQuery('(max-width: 768px)');
   const monthsWindow = isMobile ? 6 : 12;
 
@@ -272,7 +273,7 @@ export function UserActivityStats({ userId, userEmail }: UserActivityStatsProps)
                   {({ activity, dayIndex, weekIndex }) => (
                     <Tooltip key={`${weekIndex}-${dayIndex}`}>
                       <TooltipTrigger asChild>
-                        <g className="cursor-help">
+                        <g className="cursor-pointer" onClick={() => setSelectedDay({ date: activity.date, count: activity.count })}>
                           <ContributionGraphBlock
                             activity={activity}
                             dayIndex={dayIndex}
@@ -360,6 +361,11 @@ export function UserActivityStats({ userId, userEmail }: UserActivityStatsProps)
                   </ContributionGraphLegend>
                 </ContributionGraphFooter>
               </ContributionGraph>
+              <p className={cn('pt-2 text-muted-foreground', isMobile ? 'text-[11px]' : 'text-xs')} aria-live="polite">
+                {selectedDay
+                  ? `${selectedDay.count} ${selectedDay.count === 1 ? 'message' : 'messages'} on ${new Date(selectedDay.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`
+                  : 'Tap a day to see its activity'}
+              </p>
             </TooltipProvider>
           ) : (
             <div className="flex items-center justify-center py-8">
