@@ -13,7 +13,7 @@ import { toast } from 'sonner';
 import { Wave } from '@foobar404/wave';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { ShareButton } from '@/components/share';
 import { HugeiconsIcon } from '@/components/ui/hugeicons';
 import { RepeatIcon, Copy01Icon, CpuIcon, SplitIcon } from '@hugeicons/core-free-icons';
@@ -595,18 +595,21 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
 
               {/* Right side - Message metadata */}
               {meta && (
-                <HoverCard openDelay={0} closeDelay={100}>
-                  <HoverCardTrigger asChild>
+                {/* Popover (tap/click) instead of a hover card: hover does
+                    not exist on touch devices, so the info icon did
+                    nothing when tapped on mobile. */}
+                <Popover>
+                  <PopoverTrigger asChild>
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-7 w-7 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors touch-manipulation lg:pointer-events-auto"
-                      onTouchStart={() => { }}
+                      aria-label="Response info"
+                      className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors touch-manipulation"
                     >
                       <Info className="h-4 w-4" />
                     </Button>
-                  </HoverCardTrigger>
-                  <HoverCardContent
+                  </PopoverTrigger>
+                  <PopoverContent
                     className="w-72 max-w-[calc(100vw-2rem)]"
                     side="top"
                     align="end"
@@ -676,8 +679,8 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                         </div>
                       )}
                     </div>
-                  </HoverCardContent>
-                </HoverCard>
+                  </PopoverContent>
+                </Popover>
               )}
             </div>
           )}
