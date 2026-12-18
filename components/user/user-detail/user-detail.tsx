@@ -72,8 +72,8 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
   };
 
   return (
-    <div className="flex-1 w-full p-6">
-      <div className="space-y-6 max-w-7xl">
+    <div className="w-full flex-1">
+      <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6">
         <div className="flex items-center gap-4">
           <Link href="/admin/users">
             <Button variant="ghost" size="sm" className="gap-2">
@@ -84,21 +84,21 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
         </div>
 
         <div className="mb-6">
-          <h1 className="text-3xl font-bold tracking-tight">{user.name}</h1>
+          <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">{user.name}</h1>
           <p className="text-muted-foreground">Manage user information, permissions, and account settings</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
           {/* User Details Card */}
-          <Card>
-            <CardHeader>
+          <Card className="w-full">
+            <CardHeader className="px-4 sm:px-6">
               <div className="flex items-center gap-2">
                 <User className="h-5 w-5" />
                 <CardTitle>User Details</CardTitle>
               </div>
               <CardDescription>Update user information and view account details</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-5 px-4 sm:space-y-6 sm:px-6">
               <div className="flex flex-col items-center gap-4">
                 <div className="relative">
                   <Avatar className="h-24 w-24">
@@ -117,6 +117,7 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
                   <Input
+                    className="h-11 text-base"
                     id="name"
                     value={editedName}
                     onChange={(e) => setEditedName(e.target.value)}
@@ -126,6 +127,7 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
                   <Input
+                    className="h-11 text-base"
                     id="email"
                     type="email"
                     value={editedEmail}
@@ -133,34 +135,34 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                     disabled={!isEditing}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label>Joined</Label>
-                    <Input value={format(new Date(user.createdAt), "MMMM do, yyyy")} disabled />
+                    <Input className="h-11 text-base" value={format(new Date(user.createdAt), "MMMM do, yyyy")} disabled />
                   </div>
                   <div className="space-y-2">
                     <Label>Last Updated</Label>
-                    <Input value={format(new Date(user.createdAt), "MMMM do, yyyy")} disabled />
+                    <Input className="h-11 text-base" value={format(new Date(user.createdAt), "MMMM do, yyyy")} disabled />
                   </div>
                 </div>
               </div>
 
-              <Button className="w-full" disabled={!isEditing}>
+              <Button className="h-11 w-full text-base" disabled={!isEditing}>
                 Save Changes
               </Button>
             </CardContent>
           </Card>
 
           {/* Access & Account Card */}
-          <Card>
-            <CardHeader>
+          <Card className="w-full">
+            <CardHeader className="px-4 sm:px-6">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5" />
                 <CardTitle>Access & Account</CardTitle>
               </div>
               <CardDescription>Manage user permissions, account status, and security settings</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-5 px-4 sm:space-y-6 sm:px-6">
               {/* Roles Section */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -175,7 +177,7 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                 <div>
                   <Badge 
                     variant={user.role === "admin" ? "default" : "secondary"} 
-                    className="text-sm capitalize"
+                    className="px-3 py-1.5 text-sm capitalize"
                   >
                     {user.role}
                     <Edit2 className="h-3 w-3 ml-1" />
@@ -194,7 +196,7 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                 <div>
                   <Badge 
                     variant={user.banned ? "destructive" : "outline"}
-                    className={user.banned ? "text-sm" : "text-sm text-green-600 border-green-600"}
+                    className={user.banned ? "px-3 py-1.5 text-sm" : "px-3 py-1.5 text-sm text-green-600 border-green-600"}
                   >
                     {user.banned ? "Banned" : "Active"}
                     <Edit2 className="h-3 w-3 ml-1" />
@@ -210,14 +212,14 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                   <Crown className="h-4 w-4 text-muted-foreground" />
                   <Label className="text-sm font-semibold">Pro Subscription</Label>
                 </div>
-                <div className="flex items-center justify-between">
-                  <div className="space-y-1">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="min-w-0 space-y-1">
                     <p className="text-sm font-medium">Admin Grant Pro Access</p>
                     <p className="text-xs text-muted-foreground">
                       Manually grant or revoke pro subscription for this user
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2">
                     <Switch
                       checked={adminGrantedPro}
                       onCheckedChange={handleToggleProStatus}
@@ -242,7 +244,7 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                   <Label className="text-sm font-semibold">Security</Label>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="text-sm font-medium">Password Management</p>
                       <p className="text-xs text-muted-foreground">User has a password set</p>
@@ -267,7 +269,7 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
                   <div>
                     <p className="text-sm font-medium">Delete User</p>
                     <p className="text-xs text-muted-foreground mb-2">Permanently remove this user and all associated data</p>
-                    <Button variant="destructive" size="sm" className="w-full">
+                    <Button variant="destructive" className="h-11 w-full text-base">
                       <Trash2 className="h-3 w-3 mr-1" />
                       Delete User
                     </Button>
@@ -280,12 +282,12 @@ export function UserDetail({ user, currentUserId, userStatsSlot, view }: UserDet
 
         {/* Statistics Section */}
         {userStatsSlot && (
-          <Card>
-            <CardHeader>
+          <Card className="w-full">
+            <CardHeader className="px-4 sm:px-6">
               <CardTitle>Statistics</CardTitle>
               <CardDescription>User activity and usage statistics</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-4 sm:px-6">
               {userStatsSlot}
             </CardContent>
           </Card>
