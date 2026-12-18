@@ -265,6 +265,11 @@ function initializeChatAndChecks({
 export function getStreamContext() {
   if (!globalStreamContext) {
     try {
+      // resumable-stream reads REDIS_URL from process.env; point it at the
+      // AJ_-prefixed Upstash integration credentials when present.
+      if (process.env.AJ_REDIS_URL) {
+        process.env.REDIS_URL = process.env.AJ_REDIS_URL;
+      }
       globalStreamContext = createResumableStreamContext({
         waitUntil: after,
       });
@@ -321,7 +326,13 @@ export async function POST(req: Request) {
   const chatQueryPromise = getChatByIdForValidation({ id }); // Start immediately - doesn't depend on auth
   const rateLimitPromise = (async () => {
     const identifier = getClientIdentifier(req);
-    return unauthenticatedRateLimit.limit(identifier);
+    try {
+      return await unauthenticatedRateLimit.limit(identifier);
+    } catch (error) {
+      // Fail open when Redis is unreachable instead of breaking search.
+      console.error('Rate limit check failed, failing open:', error);
+      return { success: true, limit: 0, remaining: 0, reset: Date.now() };
+    }
   })();
   recordTiming('start_parallel_operations', opStart);
 
@@ -483,7 +494,7 @@ export async function POST(req: Request) {
         messages: prunedMessages,
         ...getModelParameters(model),
         stopWhen: stepCountIs(5),
-        ...(model === 'aj-qwen-32b' || model === 'aj-qwen-30'
+        ...(model === 'aj-qwen-32b' || model === 'aj-qwen-30' || model === 'aj-deepseek-chat'
           ? { reasoning: 'none' as const }
           : model === 'aj-qwen-32b-thinking'
             ? { reasoning: 'medium' as const }
@@ -902,9 +913,15 @@ export async function POST(req: Request) {
   const streamContext = getStreamContext();
 
   if (streamContext) {
-    return new Response(
-      await streamContext.resumableStream(streamId, () => stream.pipeThrough(new JsonToSseTransformStream())),
-    );
+    try {
+      return new Response(
+        await streamContext.resumableStream(streamId, () => stream.pipeThrough(new JsonToSseTransformStream())),
+      );
+    } catch (error) {
+      // Dead/unreachable Redis must not break chat for every model;
+      // fall back to a plain (non-resumable) stream.
+      console.error('Resumable stream failed, falling back to plain stream:', error);
+    }
   }
   return new Response(stream.pipeThrough(new JsonToSseTransformStream()));
 }

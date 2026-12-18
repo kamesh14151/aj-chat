@@ -6,6 +6,7 @@ import { createXai } from '@ai-sdk/xai';
 import { mistral } from '@ai-sdk/mistral';
 import { google } from '@ai-sdk/google';
 import { cohere } from '@ai-sdk/cohere';
+import { anthropic } from '@ai-sdk/anthropic';
 
 const middleware = extractReasoningMiddleware({
   tagName: 'think',
@@ -91,7 +92,7 @@ export const aj = customProvider({
     'aj-gpt5-mini': gateway('openai/gpt-5-mini'),
     'aj-gpt5-nano': gateway('openai/gpt-5-nano'),
     'aj-o3': openai('o3'),
-    'aj-o4-mini': gateway('openai/o4-mini'),
+    'aj-o4-mini': openai('o4-mini'),
     'aj-gpt5-codex': gateway('openai/gpt-5-codex'),
     'aj-qwen-32b': wrapLanguageModel({
       model: gateway('alibaba/qwen-3-32b'),
@@ -116,7 +117,7 @@ export const aj = customProvider({
     'aj-kat-coder': novita.chatModel('kat-coder'),
     'aj-deepseek-v3': baseten('deepseek-ai/DeepSeek-V3-0324'),
     'aj-deepseek-v3.1-terminus': novita.chatModel('deepseek/deepseek-v3.1-terminus'),
-    'aj-deepseek-chat': gateway('deepseek/deepseek-v3.2'),
+    'aj-deepseek-chat': gateway('deepseek/deepseek-v3.2-thinking'),
     'aj-deepseek-chat-think': gateway('deepseek/deepseek-v3.2-thinking'),
     'aj-deepseek-chat-exp': novita.chatModel('deepseek/deepseek-v3.2-exp'),
     'aj-deepseek-chat-think-exp': wrapLanguageModel({
@@ -152,7 +153,7 @@ export const aj = customProvider({
       middleware: [middlewareWithStartWithReasoning],
     }),
     'aj-qwen-3-max': novita.chatModel('qwen/qwen3-max'),
-    'aj-qwen-3-max-preview': gateway('alibaba/qwen3.7-max'),
+    'aj-qwen-3-max-preview': gateway('alibaba/qwen3.6-plus'),
     'aj-qwen-235': gateway('alibaba/qwen3-next-80b-a3b-instruct'),
     'aj-qwen-235-think': wrapLanguageModel({
       model: huggingface.chatModel('Qwen/Qwen3-235B-A22B-Thinking-2507:fireworks-ai'),
@@ -212,7 +213,7 @@ export const aj = customProvider({
     'aj-ministral-8b': gateway('mistral/ministral-8b'),
     'aj-ministral-14b': gateway('mistral/ministral-14b'),
     'aj-mistral-large': gateway('mistral/mistral-large-3'),
-    'aj-mistral-medium': mistral('mistral-medium-2508'),
+    'aj-mistral-medium': gateway('mistral/mistral-medium-3.5'),
     'aj-magistral-small': mistral('magistral-small-2509'),
     'aj-magistral-medium': mistral('magistral-medium-2509'),
     'aj-devstral': mistral('devstral-2512'),
@@ -220,20 +221,20 @@ export const aj = customProvider({
     'aj-google-lite': gateway('google/gemini-2.5-flash-lite'),
     'aj-google': gateway('google/gemini-2.5-flash'),
     'aj-google-think': gateway('google/gemini-2.5-flash'),
-    'aj-google-pro': gateway('google/gemini-2.5-pro'),
-    'aj-google-pro-think': gateway('google/gemini-2.5-pro'),
-    'aj-gemini-3-flash': gateway('google/gemini-3-flash'),
-    'aj-gemini-3-flash-think': gateway('google/gemini-3-flash'),
+    'aj-google-pro': google('gemini-2.5-pro'),
+    'aj-google-pro-think': google('gemini-2.5-pro'),
+    'aj-gemini-3-flash': google('gemini-3-flash-preview'),
+    'aj-gemini-3-flash-think': google('gemini-3-flash-preview'),
     'aj-gemini-3-pro': google('gemini-3-pro-preview'),
-    'aj-anthropic-small': gateway('anthropic/claude-haiku-4.5'),
-    'aj-anthropic': gateway('anthropic/claude-sonnet-4.5'),
-    'aj-anthropic-think': gateway('anthropic/claude-sonnet-4.5'),
+    'aj-anthropic-small': anthropic('claude-haiku-4-5'),
+    'aj-anthropic': anthropic('claude-sonnet-4-5'),
+    'aj-anthropic-think': anthropic('claude-sonnet-4-5'),
     'aj-mimo-v2-flash': wrapLanguageModel({
       model: novita.chatModel('xiaomimimo/mimo-v2-flash'),
       middleware,
     }),
-    'aj-anthropic-opus': gateway('anthropic/claude-opus-4.5'),
-    'aj-anthropic-opus-think': gateway('anthropic/claude-opus-4.5'),
+    'aj-anthropic-opus': anthropic('claude-opus-4-5'),
+    'aj-anthropic-opus-think': anthropic('claude-opus-4-5'),
     'aj-nova-2-lite': gateway('amazon/nova-2-lite'),
   },
 });
@@ -1299,7 +1300,7 @@ export const models: Model[] = [
   },
   {
     value: 'aj-qwen-3-max-preview',
-    label: 'Qwen 3.7 Max',
+    label: 'Qwen 3.6 Plus',
     description: "Qwen's advanced instruct LLM",
     vision: false,
     reasoning: false,

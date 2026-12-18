@@ -1,9 +1,9 @@
 import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
+import { upstashRedis } from '@/lib/redis';
 
 // Create a new ratelimiter that allows 3 requests per day for unauthenticated users
 export const unauthenticatedRateLimit = new Ratelimit({
-  redis: Redis.fromEnv(),
+  redis: upstashRedis,
   limiter: Ratelimit.slidingWindow(3, '7 d'), // 3 requests per 1 day
   analytics: true,
   prefix: '@upstash/ratelimit:unauth',

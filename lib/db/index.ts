@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { withReplicas } from 'drizzle-orm/pg-core';
 import { serverEnv } from '@/env/server';
+import { redisUrl } from '@/lib/redis';
 import { RedisDrizzleCache } from '@databuddy/cache';
 import Redis from 'ioredis';
 import * as schema from './schema';
@@ -15,7 +16,7 @@ import { Pool } from 'pg';
 // - retryStrategy caps reconnect attempts so a dead Redis host does not
 //   keep retrying for the whole life of a serverless instance.
 let redisErrorLogged = false;
-const redis = new Redis(serverEnv.REDIS_URL, {
+const redis = new Redis(redisUrl ?? 'redis://127.0.0.1:6379', {
   enableOfflineQueue: false,
   maxRetriesPerRequest: 1,
   connectTimeout: 5_000,

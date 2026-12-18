@@ -1,9 +1,9 @@
+import { upstashRedis } from '@/lib/redis';
 import { NextRequest, NextResponse } from 'next/server';
 import { xai } from '@ai-sdk/xai';
 import { generateText, Output, stepCountIs } from 'ai';
 import { z } from 'zod';
 import { getTweet } from 'react-tweet/api';
-import { Redis } from '@upstash/redis';
 
 interface CitationSource {
   sourceType?: string;
@@ -55,7 +55,7 @@ function clampPercent(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
 
-const redis = Redis.fromEnv();
+const redis = upstashRedis;
 const CACHE_TTL_SECONDS = 5 * 60; // 5 minutes
 
 export async function POST(req: NextRequest) {
