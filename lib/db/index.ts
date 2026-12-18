@@ -6,8 +6,27 @@ import Redis from 'ioredis';
 import * as schema from './schema';
 import { Pool } from 'pg';
 
-// Create Redis client
-const redis = new Redis(serverEnv.REDIS_URL);
+// Create Redis client.
+// - An 'error' listener is required: without one, ioredis emits unhandled
+//   error events (e.g. when the Upstash host no longer resolves) that spam
+//   runtime logs on every request.
+// - enableOfflineQueue: false makes cache commands fail fast instead of
+//   queueing/hanging while Redis is unreachable, so DB queries still run.
+// - retryStrategy caps reconnect attempts so a dead Redis host does not
+//   keep retrying for the whole life of a serverless instance.
+let redisErrorLogged = false;
+const redis = new Redis(serverEnv.REDIS_URL, {
+  enableOfflineQueue: false,
+  maxRetriesPerRequest: 1,
+  connectTimeout: 5_000,
+  retryStrategy: (times) => (times > 10 ? null : Math.min(times * 200, 2_000)),
+});
+redis.on('error', (error) => {
+  if (!redisErrorLogged) {
+    redisErrorLogged = true;
+    console.error('[redis] connection error (cache degraded, DB still works):', error.message);
+  }
+});
 
 // Create shared cache instance
 const cache = new RedisDrizzleCache({
@@ -17,29 +36,42 @@ const cache = new RedisDrizzleCache({
   namespace: 'aj:drizzle',
 });
 
-export const maindb = drizzle({
-  client: new Pool({
-    connectionString: serverEnv.DATABASE_URL,
+// `pg` warns that sslmode values like 'require'/'prefer' in the connection
+// string will change meaning in pg v9. We pass explicit ssl options below,
+// so strip ssl params from the URL to silence the warning and keep the
+// behaviour pinned to the options object.
+function poolConfig(connectionString: string | undefined) {
+  let cleaned = connectionString;
+  if (cleaned) {
+    try {
+      const url = new URL(cleaned);
+      url.searchParams.delete('sslmode');
+      url.searchParams.delete('uselibpqcompat');
+      cleaned = url.toString();
+    } catch {
+      // Not a parseable URL; pass it through unchanged.
+    }
+  }
+  return {
+    connectionString: cleaned,
     ssl: { rejectUnauthorized: false },
-  }),
+  };
+}
+
+export const maindb = drizzle({
+  client: new Pool(poolConfig(serverEnv.DATABASE_URL)),
   schema,
   cache,
 });
 
 const dbread1 = drizzle({
-  client: new Pool({
-    connectionString: process.env.READ_DB_1,
-    ssl: { rejectUnauthorized: false },
-  }),
+  client: new Pool(poolConfig(process.env.READ_DB_1)),
   schema,
   cache,
 });
 
 const dbread2 = drizzle({
-  client: new Pool({
-    connectionString: process.env.READ_DB_2,
-    ssl: { rejectUnauthorized: false },
-  }),
+  client: new Pool(poolConfig(process.env.READ_DB_2)),
   schema,
   cache,
 });

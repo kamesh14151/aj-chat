@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
 
     // Check cache
     const cacheKey = `x-wrapped:${cleanUsername}:${year}`;
-    const cached = await redis.get<XWrappedData>(cacheKey);
+    const cached = await redis.get<XWrappedData>(cacheKey).catch(() => null);
     if (cached) {
       return NextResponse.json(cached);
     }
@@ -348,7 +348,7 @@ Hard rules:
         searchSteps: [...searchSteps],
       };
       // Cache empty result too
-      await redis.set(cacheKey, wrappedData, { ex: CACHE_TTL_SECONDS });
+      await redis.set(cacheKey, wrappedData, { ex: CACHE_TTL_SECONDS }).catch(() => null);
       return NextResponse.json(wrappedData);
     }
 
@@ -424,7 +424,7 @@ Output must match the schema exactly.`,
       searchSteps: [...searchSteps],
     };
 
-    await redis.set(cacheKey, wrappedData, { ex: CACHE_TTL_SECONDS });
+    await redis.set(cacheKey, wrappedData, { ex: CACHE_TTL_SECONDS }).catch(() => null);
 
     return NextResponse.json(wrappedData);
   } catch (error) {

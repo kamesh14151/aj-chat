@@ -669,11 +669,13 @@ export const auth = betterAuth({
   trustedOrigins: [
     'http://localhost:3000',
     'https://chat.ajcompany.me',
-    'https://aj-jade-one.vercel.app'
-  ],
-  allowedOrigins: [
-    'http://localhost:3000',
-    'https://chat.ajcompany.me',
-    'https://aj-jade-one.vercel.app'
+    'https://scira-jade-one.vercel.app',
+    'https://aj-chat-scira-kamesh14151s-projects.vercel.app',
+    'https://aj-chat-scira-git-main-kamesh14151s-projects.vercel.app',
+    // Extra origins can be added without a code change via ALLOWED_ORIGINS
+    // (comma-separated), e.g. a new custom domain.
+    ...serverEnv.ALLOWED_ORIGINS.split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
   ],
 });
