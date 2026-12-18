@@ -595,9 +595,9 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
 
               {/* Right side - Message metadata */}
               {meta && (
-                {/* Popover (tap/click) instead of a hover card: hover does
-                    not exist on touch devices, so the info icon did
-                    nothing when tapped on mobile. */}
+                /* Popover (tap/click) instead of a hover card: hover does
+                   not exist on touch devices, so the info icon did
+                   nothing when tapped on mobile. */
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
