@@ -18,20 +18,75 @@ function TooltipProvider({
   )
 }
 
+// Radix tooltips only open on hover/focus, which never happens on touch
+// devices. This context lets the trigger flash the tooltip on tap so
+// mobile users get the same label desktop users see on hover.
+const TooltipTapContext = React.createContext<{
+  showOnTap: () => void
+} | null>(null)
+
 function Tooltip({
+  open: openProp,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+  const [open, setOpen] = React.useState(false)
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const handleOpenChange = React.useCallback(
+    (next: boolean) => {
+      setOpen(next)
+      onOpenChange?.(next)
+    },
+    [onOpenChange],
+  )
+
+  const showOnTap = React.useCallback(() => {
+    handleOpenChange(true)
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => handleOpenChange(false), 1600)
+  }, [handleOpenChange])
+
+  React.useEffect(
+    () => () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    },
+    [],
+  )
+
   return (
     <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+      <TooltipTapContext.Provider value={{ showOnTap }}>
+        <TooltipPrimitive.Root
+          data-slot="tooltip"
+          open={openProp ?? open}
+          onOpenChange={handleOpenChange}
+          {...props}
+        />
+      </TooltipTapContext.Provider>
     </TooltipProvider>
   )
 }
 
 function TooltipTrigger({
+  onPointerDown,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+  const tap = React.useContext(TooltipTapContext)
+  return (
+    <TooltipPrimitive.Trigger
+      data-slot="tooltip-trigger"
+      onPointerDown={(event) => {
+        // Touch has no hover: flash the tooltip on tap without
+        // blocking the trigger's own click action.
+        if (event.pointerType === "touch") {
+          tap?.showOnTap()
+        }
+        onPointerDown?.(event)
+      }}
+      {...props}
+    />
+  )
 }
 
 function TooltipContent({

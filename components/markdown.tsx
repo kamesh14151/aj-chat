@@ -1148,7 +1148,7 @@ const MarkdownTableWithActions: React.FC<{ children: React.ReactNode }> = React.
       <div
         className={cn(
           'absolute -top-3 -right-3 z-10 transition-opacity duration-200',
-          showActions ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none group-hover:opacity-100',
+          showActions || isMobile ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none group-hover:opacity-100',
         )}
       >
         <Tooltip>

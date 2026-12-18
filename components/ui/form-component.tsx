@@ -1456,8 +1456,8 @@ const AttachmentPreview: React.FC<{
           'bg-background/90 backdrop-blur-xs',
           'border border-border/80',
           'transition-all duration-200 z-20',
-          'opacity-0 group-hover:opacity-100',
-          'scale-75 group-hover:scale-100',
+          'opacity-100 md:opacity-0 md:group-hover:opacity-100',
+          'scale-100 md:scale-75 md:group-hover:scale-100',
           'hover:bg-muted/50',
           'shadow-none!',
         )}

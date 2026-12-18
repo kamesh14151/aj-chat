@@ -707,7 +707,7 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                                           <Button
                                             variant="ghost"
                                             size="icon"
-                                            className="h-7 w-7 opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 text-muted-foreground hover:text-foreground shrink-0 mr-1 transition-opacity duration-150"
+                                            className="h-7 w-7 opacity-100 md:opacity-0 md:group-hover:opacity-100 data-[state=open]:opacity-100 text-muted-foreground hover:text-foreground shrink-0 mr-1 transition-opacity duration-150"
                                             onClick={(e) => e.stopPropagation()}
                                           >
                                             <MoreHorizontal className="h-4 w-4" />

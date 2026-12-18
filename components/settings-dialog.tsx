@@ -1808,10 +1808,9 @@ export function MemoriesSection() {
                   disabled={deletingMemoryIds.has(memory.id)}
                   className={cn(
                     'absolute right-2 top-2 h-6 w-6 text-muted-foreground hover:text-destructive',
-                    'opacity-0 group-hover:opacity-100 transition-opacity',
+                    'opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity',
                     'touch-manipulation', // Better touch targets on mobile
                   )}
-                  style={{ opacity: 1 }} // Always visible on mobile
                 >
                   {deletingMemoryIds.has(memory.id) ? (
                     <Loader2 className="h-3 w-3 animate-spin" />
