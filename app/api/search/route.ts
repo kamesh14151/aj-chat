@@ -483,6 +483,11 @@ export async function POST(req: Request) {
         messages: prunedMessages,
         ...getModelParameters(model),
         stopWhen: stepCountIs(5),
+        ...(model === 'aj-qwen-32b' || model === 'aj-qwen-30'
+          ? { reasoning: 'none' as const }
+          : model === 'aj-qwen-32b-thinking'
+            ? { reasoning: 'medium' as const }
+            : {}),
         ...(model === "aj-default" || model === "aj-grok4.1-fast-thinking" || model === "aj-glm-4.6" || model === "aj-glm-4.6v-flash" || model === "aj-glm-4.6v" ? {
           maxOutputTokens: getMaxOutputTokens(model),
         } : {}),
@@ -509,7 +514,7 @@ export async function POST(req: Request) {
           } : {}),
         providerOptions: {
           gateway: {
-            only: ['openai', 'google', 'zai', 'arcee-ai', 'deepseek', 'alibaba', 'baseten', 'minimax', 'fireworks', 'bedrock', 'vercel'],
+            only: ['openai', 'azure', 'google', 'vertex', 'anthropic', 'mistral', 'cohere', 'moonshotai', 'meta', 'groq', 'zai', 'deepseek', 'alibaba', 'baseten', 'minimax', 'fireworks', 'bedrock', 'vercel'],
             ...(model === 'aj-kimi-k2-v2-thinking' || model === 'aj-kimi-k2-v2'
               ? {
                 order: ['baseten', 'fireworks'],
