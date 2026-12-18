@@ -18,9 +18,14 @@ export const serverEnv = createEnv({
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     TWITTER_CLIENT_ID: z.string().min(1),
     TWITTER_CLIENT_SECRET: z.string().min(1),
-    REDIS_URL: z.string().min(1),
-    UPSTASH_REDIS_REST_URL: z.string().min(1),
-    UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
+    // Redis: AJ_-prefixed vars come from the Vercel Upstash integration;
+    // unprefixed are the legacy names. Either set may be present.
+    REDIS_URL: z.string().min(1).optional(),
+    UPSTASH_REDIS_REST_URL: z.string().min(1).optional(),
+    UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+    AJ_REDIS_URL: z.string().min(1).optional(),
+    AJ_KV_REST_API_URL: z.string().min(1).optional(),
+    AJ_KV_REST_API_TOKEN: z.string().min(1).optional(),
     ELEVENLABS_API_KEY: z.string().min(1),
     TAVILY_API_KEY: z.string().min(1),
     EXA_API_KEY: z.string().min(1),
