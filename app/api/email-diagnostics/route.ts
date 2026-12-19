@@ -17,9 +17,9 @@ export async function GET(request: NextRequest) {
         vercelEnv: process.env.VERCEL_ENV || 'not set',
       },
       emailDomains: {
-        welcome: 'welcome@ajstudioz.co.in',
-        security: 'security@ajstudioz.co.in',
-        noreply: 'noreply@ajstudioz.co.in',
+        welcome: 'welcome@melllo.tech',
+        security: 'security@melllo.tech',
+        noreply: 'noreply@melllo.tech',
       },
       timestamp: new Date().toISOString(),
     };

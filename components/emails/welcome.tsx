@@ -93,8 +93,8 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
             <Section>
               <Text className="text-[12px] text-[#9CA3AF] m-0">
                 For questions contact{' '}
-                <a href="mailto:support@ajstudioz.co.in" className="text-[#9CA3AF] no-underline">
-                  support@ajstudioz.co.in
+                <a href="mailto:support@melllo.tech" className="text-[#9CA3AF] no-underline">
+                  support@melllo.tech
                 </a>
               </Text>
             </Section>
