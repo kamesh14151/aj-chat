@@ -37,12 +37,12 @@ export function AJLogo({
 
   return (
     <Image
-      src="/cropped_circle_image.png"
+      src="/mello-logo.svg"
       alt="Mello Logo"
       width={width || 32}
       height={height || 32}
       className={className}
-      style={{ display: 'block', borderRadius: '50%' }}
+      style={{ display: 'block' }}
     />
   );
 }

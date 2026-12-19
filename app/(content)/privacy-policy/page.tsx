@@ -155,7 +155,7 @@ export default function PrivacyPage() {
           <h2>Contact Us</h2>
           <p>If you have any questions about this Privacy Policy, please contact us at:</p>
           <p>
-            <a href="mailto:zaid@aj.ai">zaid@aj.ai</a>
+            <a href="mailto:meow@mello.ai">meow@mello.ai</a>
           </p>
         </div>
 
@@ -178,7 +178,7 @@ export default function PrivacyPage() {
             <div className="flex items-center gap-3">
               <AJLogo className="size-4" />
               <span className="text-xs text-muted-foreground">
-                © {new Date().getFullYear()} Mello by AJ STUDIOZ
+                <span className="inline-flex items-center gap-1.5">© {new Date().getFullYear()} Mello by <img src="/aj-logo.png" alt="AJ STUDIOZ" className="size-4 rounded-full" /> AJ STUDIOZ</span>
               </span>
             </div>
             <div className="flex items-center gap-6">

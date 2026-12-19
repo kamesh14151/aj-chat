@@ -491,8 +491,8 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           </p>
           <p className="text-xs text-muted-foreground">
             Questions?{' '}
-            <a href="mailto:zaid@aj.ai" className="text-foreground hover:underline">
-              zaid@aj.ai
+            <a href="mailto:meow@mello.ai" className="text-foreground hover:underline">
+              meow@mello.ai
             </a>
           </p>
         </div>

@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   description:
     'Mello is a free Agentic Research Platform that finds, analyzes, and cites information from the live web. Fast answers powered by AI.',
   icons: {
-    icon: '/cropped_circle_image.png',
-    shortcut: '/cropped_circle_image.png',
-    apple: '/cropped_circle_image.png',
+    icon: '/mello-logo.svg',
+    shortcut: '/mello-logo.svg',
+    apple: '/mello-logo.svg',
   },
   verification: {
     google: 'r4L7kP-lRjoVIqMxSby5Kk5j_473BzzI3Ok6sZLlRxY',
