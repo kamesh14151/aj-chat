@@ -17,7 +17,7 @@ function getBaseUrl() {
   }
   // Must match the domain users actually sign in on, otherwise the OAuth
   // callback lands on a domain without their session cookie.
-  return process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://scira-jade-one.vercel.app';
+  return process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://www.melllo.tech';
 }
 
 export async function createConnection(provider: ConnectorProvider, userId: string) {

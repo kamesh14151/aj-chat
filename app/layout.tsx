@@ -14,7 +14,7 @@ import { AuthErrorHandler } from '@/components/auth-error-handler';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://scira-jade-one.vercel.app'),
+  metadataBase: new URL('https://www.melllo.tech'),
   title: {
     default: 'Melllo - Research in speed of thought.',
     template: '%s | Melllo',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     google: 'r4L7kP-lRjoVIqMxSby5Kk5j_473BzzI3Ok6sZLlRxY',
   },
   openGraph: {
-    url: 'https://scira-jade-one.vercel.app',
+    url: 'https://www.melllo.tech',
     siteName: 'Melllo',
   },
   keywords: [

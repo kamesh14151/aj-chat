@@ -705,6 +705,8 @@ export const auth = betterAuth({
   trustedOrigins: [
     'http://localhost:3000',
     'https://chat.ajcompany.me',
+    'https://www.melllo.tech',
+    'https://melllo.tech',
     'https://scira-jade-one.vercel.app',
     'https://aj-chat-scira-kamesh14151s-projects.vercel.app',
     'https://aj-chat-scira-git-main-kamesh14151s-projects.vercel.app',
