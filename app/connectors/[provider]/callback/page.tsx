@@ -5,8 +5,8 @@ import { useRouter, useParams } from 'next/navigation';
 import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { CONNECTOR_CONFIGS, CONNECTOR_ICONS, type ConnectorProvider } from '@/lib/connectors';
-import { getCurrentUser } from '@/app/actions';
+import { CONNECTOR_CONFIGS, CONNECTOR_ICONS, type ConnectorProvider } from '@/lib/connector-configs';
+import { getCurrentUser, getConnectorSyncStatusAction } from '@/app/actions';
 
 export default function ConnectorCallbackPage() {
   const router = useRouter();
@@ -34,18 +34,34 @@ export default function ConnectorCallbackPage() {
           return;
         }
 
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('error')) {
+          setStatus('error');
+          setMessage(params.get('error_description') || 'Authorization was denied or failed');
+          return;
+        }
+
         setMessage(`Connecting to ${providerConfig.name}...`);
 
-        // Check if connection was successful by querying the connection status
-        // The OAuth flow should have completed by now
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+        // Verify the connection actually exists instead of assuming success.
+        let verified = false;
+        for (let attempt = 0; attempt < 5 && !verified; attempt++) {
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          const result = await getConnectorSyncStatusAction(provider);
+          verified = !!(result.success && result.status?.isConnected);
+        }
+        if (!verified) {
+          setStatus('error');
+          setMessage(`${providerConfig.name} did not finish connecting. Please try again from Settings.`);
+          return;
+        }
 
         setStatus('success');
         setMessage(`${providerConfig.name} connected successfully!`);
 
         // Redirect to settings connectors tab after a short delay
         setTimeout(() => {
-          router.push('/?tab=connectors#settings');
+          router.push('/settings?tab=connectors');
         }, 2000);
       } catch (error) {
         console.error('Callback processing error:', error);
@@ -63,7 +79,7 @@ export default function ConnectorCallbackPage() {
   }, [router, provider, providerConfig]);
 
   const handleReturnToSettings = () => {
-    router.push('/?tab=connectors#settings');
+    router.push('/settings?tab=connectors');
   };
 
   return (

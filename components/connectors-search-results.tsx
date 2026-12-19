@@ -28,7 +28,7 @@ import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { Drawer, DrawerContent } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
-import { CONNECTOR_ICONS } from '@/lib/connectors';
+import { CONNECTOR_ICONS } from '@/lib/connector-configs';
 
 interface Document {
   documentId: string;
