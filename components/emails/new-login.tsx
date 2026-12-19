@@ -20,7 +20,7 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
             {/* Logo */}
             <Section style={logoSection}>
               <Img 
-                src="https://chat.ajcompany.me/icon.png" 
+                src="https://www.melllo.tech/cropped_circle_image-3.png" 
                 alt="Melllo AI" 
                 width="48"
                 height="48"
@@ -63,15 +63,15 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
           <Section style={section}>
             <Text style={paragraph}>
               If this was you, you can ignore this alert. If you noticed any suspicious activity on your account, please{' '}
-              <Link href="https://chat.ajcompany.me/settings/account" style={link}>
+              <Link href="https://www.melllo.tech/settings/account" style={link}>
                 change your password
               </Link>
               {' '}and{' '}
-              <Link href="https://chat.ajcompany.me/settings/account" style={link}>
+              <Link href="https://www.melllo.tech/settings/account" style={link}>
                 enable two-factor authentication
               </Link>
               {' '}on your{' '}
-              <Link href="https://chat.ajcompany.me/settings/account" style={link}>
+              <Link href="https://www.melllo.tech/settings/account" style={link}>
                 account page.
               </Link>
             </Text>
