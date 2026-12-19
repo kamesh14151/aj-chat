@@ -121,7 +121,7 @@ export function ShareDialog({
   const handleNativeShare = async () => {
     try {
       await navigator.share({
-        title: 'Shared AJ Chat',
+        title: 'Shared Mello',
         url: shareUrl,
       });
     } catch (error) {

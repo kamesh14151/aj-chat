@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'AJ - AI-powered Research Platform',
-    short_name: 'AJ',
+    name: 'Mello - AI-powered Research Platform',
+    short_name: 'Mello',
     description:
       'AJ is a free Agentic Research Platform that finds, analyzes, and cites information from the live web.',
     start_url: '/',
