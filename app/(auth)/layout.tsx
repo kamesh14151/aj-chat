@@ -61,7 +61,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="inline-flex items-center gap-3 mb-16 group">
               <AJLogo className="size-12 transition-transform duration-300 group-hover:scale-110" />
               <span className="text-5xl font-light tracking-tighter font-be-vietnam-pro text-foreground">
-                aj
+                mello
               </span>
             </Link>
 
@@ -169,7 +169,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <header className="lg:hidden flex items-center justify-center h-16 border-b border-border">
           <Link href="/" className="flex items-center gap-2.5">
             <AJLogo className="size-6" />
-            <span className="text-2xl font-light tracking-tighter font-be-vietnam-pro">aj</span>
+            <span className="text-2xl font-light tracking-tighter font-be-vietnam-pro">mello</span>
           </Link>
         </header>
 

@@ -36,14 +36,23 @@ export function AJLogo({
   }
 
   return (
-    <Image
-      src="/aj-logo.png"
-      alt="Mello Logo"
-      width={width || 32}
-      height={height || 32}
+    <span
       className={className}
-      style={{ display: 'block', overflow: 'visible' }}
-    />
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: width || 32,
+        height: height || 32,
+        borderRadius: '50%',
+        background: 'currentColor',
+        fontWeight: 600,
+        lineHeight: 1,
+      }}
+      aria-label="Mello Logo"
+    >
+      <span style={{ color: 'var(--background)', fontSize: `${(width || 32) * 0.55}px` }}>m</span>
+    </span>
   );
 }
 
