@@ -2,6 +2,28 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { serverEnv } from '@/env/server';
 
+
+async function fetchCoinGecko(url: string): Promise<Response> {
+  const withKey = await fetch(url, {
+    headers: { Accept: 'application/json', 'x-cg-demo-api-key': serverEnv.COINGECKO_API_KEY },
+  });
+  if (withKey.ok || (withKey.status !== 401 && withKey.status !== 403)) return withKey;
+  console.warn(`CoinGecko key rejected (${withKey.status}), retrying without key`);
+  return fetch(url, { headers: { Accept: 'application/json' } });
+}
+
+async function resolveCoinId(coinId: string): Promise<string> {
+  const normalized = coinId.trim().toLowerCase().replace(/\s+/g, '-');
+  try {
+    const res = await fetchCoinGecko(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(coinId)}`);
+    if (!res.ok) return normalized;
+    const data = await res.json();
+    const coins = (data.coins || []) as Array<{ id: string; symbol?: string; name?: string }>;
+    const exact = coins.find((c) => c.id === normalized || c.symbol?.toLowerCase() === normalized || c.name?.toLowerCase() === coinId.trim().toLowerCase());
+    return exact?.id || coins[0]?.id || normalized;
+  } catch { return normalized; }
+}
+
 export const coinDataTool = tool({
   description: 'Get comprehensive coin data including metadata and market data by coin ID.',
   inputSchema: z.object({
@@ -39,14 +61,9 @@ export const coinDataTool = tool({
         sparkline: 'false',
       });
 
-      const url = `https://api.coingecko.com/api/v3/coins/${coinId}?${params.toString()}`;
-
-      const response = await fetch(url, {
-        headers: {
-          Accept: 'application/json',
-          'x-cg-demo-api-key': serverEnv.COINGECKO_API_KEY,
-        },
-      });
+      const resolvedId = await resolveCoinId(coinId);
+      const url = `https://api.coingecko.com/api/v3/coins/${resolvedId}?${params.toString()}`;
+      const response = await fetchCoinGecko(url);
 
       if (!response.ok) {
         throw new Error(`CoinGecko API error: ${response.status} ${response.statusText}`);
@@ -114,12 +131,7 @@ export const coinDataByContractTool = tool({
 
       const url = `https://api.coingecko.com/api/v3/coins/${platformId}/contract/${contractAddress}?${params.toString()}`;
 
-      const response = await fetch(url, {
-        headers: {
-          Accept: 'application/json',
-          'x-cg-demo-api-key': serverEnv.COINGECKO_API_KEY,
-        },
-      });
+      const response = await fetchCoinGecko(url);
 
       if (!response.ok) {
         throw new Error(`CoinGecko API error: ${response.status} ${response.statusText}`);
@@ -168,21 +180,11 @@ export const coinOhlcTool = tool({
     console.log('Days:', days);
 
     try {
+      const resolvedId = await resolveCoinId(coinId);
       const [ohlcResponse, coinDataResponse] = await Promise.all([
-        fetch(`https://api.coingecko.com/api/v3/coins/${coinId}/ohlc?vs_currency=${vsCurrency}&days=${days}`, {
-          headers: {
-            Accept: 'application/json',
-            'x-cg-demo-api-key': serverEnv.COINGECKO_API_KEY,
-          },
-        }),
-        fetch(
-          `https://api.coingecko.com/api/v3/coins/${coinId}?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false`,
-          {
-            headers: {
-              Accept: 'application/json',
-              'x-cg-demo-api-key': serverEnv.COINGECKO_API_KEY,
-            },
-          },
+        fetchCoinGecko(`https://api.coingecko.com/api/v3/coins/${resolvedId}/ohlc?vs_currency=${vsCurrency}&days=${days}`),
+        fetchCoinGecko(
+          `https://api.coingecko.com/api/v3/coins/${resolvedId}?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false`,
         ),
       ]);
 
