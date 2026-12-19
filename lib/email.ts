@@ -37,7 +37,7 @@ export async function sendLookoutCompletionEmail({
 
   try {
     const data = await resend.emails.send({
-      from: 'AJ STUDIOZ <noreply@ajstudioz.co.in>',
+      from: 'Melllo <noreply@melllo.tech>',
       to: [to],
       subject: `Lookout Complete: ${chatTitle}`,
       react: SearchCompletedEmail({
@@ -85,7 +85,7 @@ export async function sendNewLoginEmail({
 
   try {
     const data = await resend.emails.send({
-      from: 'AJ STUDIOZ Security <security@ajstudioz.co.in>',
+      from: 'Melllo Security <security@melllo.tech>',
       to: [to],
       subject: "We've noticed a new login",
       react: NewLoginEmail({
@@ -124,9 +124,9 @@ export async function sendWelcomeEmail({ to, userName }: SendWelcomeEmailParams)
 
   try {
     const data = await resend.emails.send({
-      from: 'AJ STUDIOZ <welcome@ajstudioz.co.in>',
+      from: 'Melllo <welcome@melllo.tech>',
       to: [to],
-      subject: 'Welcome to AJ STUDIOZ!',
+      subject: 'Welcome to Melllo!',
       react: WelcomeEmail({
         userName,
       }),
@@ -157,9 +157,9 @@ export async function sendMagicLinkEmail(email: string, url: string) {
 
   try {
     const data = await resend.emails.send({
-      from: 'AJ STUDIOZ <noreply@ajstudioz.co.in>',
+      from: 'Melllo <noreply@melllo.tech>',
       to: [email],
-      subject: 'Sign in to AJ STUDIOZ',
+      subject: 'Sign in to Melllo',
       html: `
         <!DOCTYPE html>
         <html>
@@ -230,13 +230,13 @@ export async function sendMagicLinkEmail(email: string, url: string) {
           <body>
             <div class="container">
               <div class="header">
-                <h1>Sign in to AJ STUDIOZ</h1>
+                <h1>Sign in to Melllo</h1>
               </div>
               <div class="content">
                 <p>Hello!</p>
-                <p>You requested to sign in to your AJ STUDIOZ account. Click the button below to continue:</p>
+                <p>You requested to sign in to your Melllo account. Click the button below to continue:</p>
                 <div style="text-align: center;">
-                  <a href="${url}" class="button">Sign In to AJ STUDIOZ</a>
+                  <a href="${url}" class="button">Sign In to Melllo</a>
                 </div>
                 <p>Or copy and paste this link into your browser:</p>
                 <p><a href="${url}" class="link">${url}</a></p>
@@ -268,7 +268,7 @@ export async function sendAuthLinkEmail({ to, subject, heading, body, url }: {
   if (!resend) return { success: false, error: 'Email service not configured' };
   try {
     const data = await resend.emails.send({
-      from: 'AJ STUDIOZ <noreply@ajstudioz.co.in>',
+      from: 'Melllo <noreply@melllo.tech>',
       to: [to],
       subject,
       html: `<div style="font-family:sans-serif;max-width:520px;margin:40px auto;padding:24px">

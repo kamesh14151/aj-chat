@@ -98,8 +98,8 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
           <Section style={section}>
             <Text style={footer}>
               For questions contact{' '}
-              <Link href="mailto:support@ajstudioz.co.in" style={footerLink}>
-                support@ajstudioz.co.in
+              <Link href="mailto:support@melllo.tech" style={footerLink}>
+                support@melllo.tech
               </Link>
             </Text>
           </Section>
