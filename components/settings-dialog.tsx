@@ -2095,7 +2095,7 @@ export function ConnectorsSection({ user }: { user: any }) {
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => connection && handleDelete(connection.id, config.name)}
+                          onClick={() => connection && handleDelete(String(connection.id), config.name)}
                           disabled={isDeleting || isSyncing || isStatusLoading}
                           className={cn(
                             'text-destructive hover:text-destructive',
