@@ -9,6 +9,7 @@ import {
   MicroscopeIcon,
   NewTwitterIcon,
   RedditIcon,
+  InstagramIcon,
   YoutubeIcon,
   ChattingIcon,
   AppleStocksIcon,
@@ -26,6 +27,7 @@ export type SearchGroupId =
   | 'academic'
   | 'youtube'
   | 'reddit'
+  | 'instagram'
   | 'stocks'
   | 'chat'
   | 'extreme'
@@ -124,6 +126,13 @@ export function getSearchGroups(searchProvider: SearchProvider = 'exa') {
       name: 'Reddit',
       description: 'Search Reddit posts powered by Parallel',
       icon: RedditIcon,
+      show: true,
+    },
+    {
+      id: 'instagram' as const,
+      name: 'Instagram',
+      description: 'Search public Instagram profiles, posts and reels',
+      icon: InstagramIcon,
       show: true,
     },
     {
