@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'X Wrapped 2025 - Your Year on X',
   description:
-    'Discover your 2025 on X! Get personalized insights about your posting activity, top topics, sentiment analysis, and more with X Wrapped powered by Mello AI.',
+    'Discover your 2025 on X! Get personalized insights about your posting activity, top topics, sentiment analysis, and more with X Wrapped powered by Melllo AI.',
   openGraph: {
     title: 'X Wrapped 2025 - Your Year on X',
     description: 'Discover your personalized year-in-review on X with AI-powered insights and beautiful visualizations.',

@@ -409,6 +409,11 @@ const ChatInterface = memo(
     // Timer for lookout announcement - show after 30 seconds for authenticated users
     useEffect(() => {
       if (user && !chatState.hasShownAnnouncementDialog) {
+        // Read persisted flag directly: reducer initial state can be stale
+        // because localStorage loads after mount (hydration-safe hook).
+        try {
+          if (window.localStorage.getItem('aj-lookout-announcement-shown') === 'true') return;
+        } catch { /* ignore */ }
         const timer = setTimeout(() => {
           dispatch({ type: 'SET_SHOW_ANNOUNCEMENT_DIALOG', payload: true });
           dispatch({ type: 'SET_HAS_SHOWN_ANNOUNCEMENT_DIALOG', payload: true });
@@ -1083,7 +1088,7 @@ const ChatInterface = memo(
                     </div>
                     <div className="inline-flex items-center gap-3">
                       <h1 className="text-4xl sm:text-5xl mb-0! text-foreground dark:text-foreground font-be-vietnam-pro! font-light tracking-tighter">
-                        mello
+                        melllo
                       </h1>
                       {isUserPro && (
                         <h1 className="text-2xl font-baumans! leading-4 inline-block px-3! pt-1! pb-2.5! rounded-xl shadow-sm m-0! mt-2! bg-linear-to-br from-secondary/25 via-primary/20 to-accent/25 text-foreground ring-1 ring-ring/35 ring-offset-1 ring-offset-background dark:bg-linear-to-br dark:from-primary dark:via-secondary dark:to-primary dark:text-foreground">

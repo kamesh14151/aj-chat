@@ -30,15 +30,15 @@ export function AJLogo({
           color: color === 'currentColor' ? 'inherit' : '#fff'
         }}
       >
-        Mello
+        Melllo
       </div>
     );
   }
 
   return (
     <Image
-      src="/mello-logo.svg"
-      alt="Mello Logo"
+      src="/melllo-logo.svg"
+      alt="Melllo Logo"
       width={width || 32}
       height={height || 32}
       className={className}

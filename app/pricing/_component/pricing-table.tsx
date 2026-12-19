@@ -215,7 +215,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           <div className="flex items-center justify-between h-14 px-6">
             <Link href="/" className="flex items-center gap-2.5 group">
               <AJLogo className="size-5 transition-transform duration-300 group-hover:scale-110" />
-              <span className="text-lg font-light tracking-tighter font-be-vietnam-pro">mello</span>
+              <span className="text-lg font-light tracking-tighter font-be-vietnam-pro">melllo</span>
             </Link>
             <Link
               href="/"
@@ -366,7 +366,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
               </li>
               <li className="flex items-start gap-3 text-sm text-foreground/80">
                 <span className="w-1 h-1 rounded-full bg-foreground mt-2 shrink-0" />
-                Mello Lookout
+                Melllo Lookout
               </li>
             </ul>
 
@@ -491,8 +491,8 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           </p>
           <p className="text-xs text-muted-foreground">
             Questions?{' '}
-            <a href="mailto:meow@mello.ai" className="text-foreground hover:underline">
-              meow@mello.ai
+            <a href="mailto:meow@melllo.ai" className="text-foreground hover:underline">
+              meow@melllo.ai
             </a>
           </p>
         </div>
@@ -504,7 +504,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
               <AJLogo className="size-4" />
-              <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Mello</span>
+              <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Melllo</span>
             </div>
             <div className="flex items-center gap-6">
               <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">

@@ -52,9 +52,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const id = (await params).id;
   const chat = await fetchChatWithBackoff(id);
   const user = await getUser();
-  // if not chat, return Mello
+  // if not chat, return Melllo
   if (!chat) {
-    return { title: 'Mello' };
+    return { title: 'Melllo' };
   }
   let title;
   // if chat is public, return title
@@ -64,21 +64,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   // if chat is private, return title
   if (chat.visibility === 'private') {
     if (!user) {
-      title = 'Mello';
+      title = 'Melllo';
     }
     if (user!.id !== chat.userId) {
-      title = 'Mello';
+      title = 'Melllo';
     }
     title = chat.title;
   }
   return {
     title: title,
-    description: 'A search in Mello',
+    description: 'A search in Melllo',
     openGraph: {
       title: title,
       url: `https://aj-jade-one.vercel.app/search/${id}`,
-      description: 'A search in Mello',
-      siteName: 'Mello',
+      description: 'A search in Melllo',
+      siteName: 'Melllo',
       images: [
         {
           url: `https://aj-jade-one.vercel.app/api/og/chat/${id}`,

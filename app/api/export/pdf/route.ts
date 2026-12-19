@@ -189,7 +189,7 @@ export async function POST(req: NextRequest) {
     const fontItalic = await pdfDoc.embedFont(readFileSync(geistItalicPath));
     const fontCode = await pdfDoc.embedFont(readFileSync(geistMonoPath));
 
-    // Embed the Mello logo PNG
+    // Embed the Melllo logo PNG
     const logoPath = path.join(process.cwd(), 'public/cropped_circle_image.png');
     const logoImageBytes = readFileSync(logoPath);
     const logoImage = await pdfDoc.embedPng(logoImageBytes);
@@ -295,7 +295,7 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    // Professional header with Mello branding and chat title
+    // Professional header with Melllo branding and chat title
     const drawProfessionalHeader = () => {
       // One-line: logo + app name/title
       const titleSize = 16;
@@ -308,7 +308,7 @@ export async function POST(req: NextRequest) {
       const logoTop = y + capHeight + baselineAdjust;
       const logoHeight = drawAJLogo(margin, logoTop, logoWidth, logoColor);
       const textX = margin + logoWidth + 8;
-      const headerText = title ?? 'Mello';
+      const headerText = title ?? 'Melllo';
       drawTextWithFallback(headerText, textX, y, titleSize, fontBold, rgb(0, 0, 0));
       y -= Math.max(titleSize, logoHeight) + 12;
 
@@ -803,7 +803,7 @@ export async function POST(req: NextRequest) {
       return out;
     };
 
-    // Draw the Mello logo (PNG image) at the specified position and width
+    // Draw the Melllo logo (PNG image) at the specified position and width
     // Positions the logo with its top-left at (x, yTop). Width controls overall size.
     function drawAJLogo(x: number, yTop: number, width: number, color = rgb(0, 0, 0)) {
       // Get the logo dimensions to maintain aspect ratio
