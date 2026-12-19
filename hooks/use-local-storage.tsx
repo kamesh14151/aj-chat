@@ -20,8 +20,13 @@ function getStoredValue<T>(key: string, defaultValue: T): T {
 }
 
 export function useLocalStorage<T>(key: string, defaultValue: T): [T, (value: T | ((val: T) => T)) => void] {
-  // Initialize with the stored value immediately
-  const [storedValue, setStoredValue] = useState<T>(() => getStoredValue(key, defaultValue));
+  // Start with the default so SSR and first client render match (React #418
+  // hydration mismatch otherwise), then load the stored value after mount.
+  const [storedValue, setStoredValue] = useState<T>(defaultValue);
+  useEffect(() => {
+    setStoredValue(getStoredValue(key, defaultValue));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   // Listen for storage changes from other components/tabs
   useEffect(() => {
