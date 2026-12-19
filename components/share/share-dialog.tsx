@@ -42,7 +42,7 @@ export function ShareDialog({
   const [choice, setChoice] = useState<'public' | 'private'>(selectedVisibilityType);
   const [isShared, setIsShared] = useState<boolean>(selectedVisibilityType === 'public');
 
-  const shareUrl = chatId ? `https://aj-jade-one.vercel.app/search/${chatId}` : '';
+  const shareUrl = chatId ? `${typeof window !== 'undefined' ? window.location.origin : 'https://www.melllo.tech'}/search/${chatId}` : '';
 
   useEffect(() => {
     if (!isOpen) {

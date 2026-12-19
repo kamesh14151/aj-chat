@@ -27,7 +27,7 @@ export function ShareIconDialog({
   const [copied, setCopied] = useState(false);
 
   // Generate the share URL
-  const shareUrl = chatId ? `https://aj-jade-one.vercel.app/search/${chatId}` : '';
+  const shareUrl = chatId ? `${typeof window !== 'undefined' ? window.location.origin : 'https://www.melllo.tech'}/search/${chatId}` : '';
 
   const handleMakePublic = async () => {
     if (currentVisibility === 'public') return;

@@ -92,7 +92,7 @@ const NavigationMenu = memo(() => {
         )}
 
         <DropdownMenuItem className="cursor-pointer" asChild>
-          <a href={'https://aj-jade-one.vercel.app/api'} target="_blank" className="w-full flex items-center gap-2">
+          <a href={'https://www.melllo.tech/api'} target="_blank" className="w-full flex items-center gap-2">
             <CodeIcon size={16} />
             <span>API</span>
           </a>
