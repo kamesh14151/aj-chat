@@ -60,8 +60,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="w-full max-w-md">
             <Link href="/" className="inline-flex items-center gap-3 mb-16 group">
               <AJLogo className="size-12 transition-transform duration-300 group-hover:scale-110" />
-              <span className="text-5xl font-light tracking-tighter font-be-vietnam-pro text-foreground">
-                mello
+              <span className="flex flex-col">
+                <span className="text-5xl font-light tracking-tighter font-be-vietnam-pro text-foreground leading-none">
+                  mello
+                </span>
+                <span className="text-xs text-muted-foreground mt-1">by AJ STUDIOZ</span>
               </span>
             </Link>
 

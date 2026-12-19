@@ -91,7 +91,7 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
 
           <Section style={section}>
             <Text style={footer}>
-              © {new Date().getFullYear()} Mello AI
+              © {new Date().getFullYear()} Mello by AJ STUDIOZ by AJ STUDIOZ
             </Text>
           </Section>
 

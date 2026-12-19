@@ -36,23 +36,14 @@ export function AJLogo({
   }
 
   return (
-    <span
+    <Image
+      src="/cropped_circle_image.png"
+      alt="Mello Logo"
+      width={width || 32}
+      height={height || 32}
       className={className}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: width || 32,
-        height: height || 32,
-        borderRadius: '50%',
-        background: 'currentColor',
-        fontWeight: 600,
-        lineHeight: 1,
-      }}
-      aria-label="Mello Logo"
-    >
-      <span style={{ color: 'var(--background)', fontSize: `${(width || 32) * 0.55}px` }}>m</span>
-    </span>
+      style={{ display: 'block', borderRadius: '50%' }}
+    />
   );
 }
 
