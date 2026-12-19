@@ -84,9 +84,9 @@ export const PostMessageUpgradeDialog = React.memo(({ open, onOpenChange }: Post
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 overflow-hidden gap-0 bg-background sm:max-w-[420px]" showCloseButton={false}>
+      <DialogContent className="p-0 overflow-hidden gap-0 bg-background sm:max-w-[420px]" showCloseButton={true}>
         <DialogHeader className="p-0">
-          <div className="relative h-80 overflow-hidden rounded-t-lg">
+          <div className="relative h-56 overflow-hidden rounded-t-lg">
             <Image
               src="/placeholder.png"
               alt="AJ Pro"
@@ -172,7 +172,7 @@ export const PostMessageUpgradeDialog = React.memo(({ open, onOpenChange }: Post
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Advanced AI Models</p>
               <p className="text-xs text-muted-foreground">
-                Access to all AI models including Grok 4, Claude 4 Sonnet and GPT-5
+                Access to all AI models including Claude, GPT, Grok and Gemini Pro
               </p>
             </div>
           </div>

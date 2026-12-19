@@ -488,25 +488,35 @@ const ChatInterface = memo(
           queryClient.refetchQueries({ queryKey: ['recent-chats', user.id] });
         }
 
-        // Check if this is the first message completion and user is not Pro
-        const isFirstMessage = messages.length <= 1;
+        // Pro upsell: at most once every 14 days, and only after the user has
+        // completed a few chats. Read localStorage directly here — the
+        // reducer/localStorage state captured in this closure can be stale
+        // across chat remounts, which made the popup reappear every chat.
+        if (!isUserPro && !proStatusLoading && user && typeof window !== 'undefined') {
+          try {
+            const completed = Number(localStorage.getItem('aj-completed-chats') ?? '0') + 1;
+            localStorage.setItem('aj-completed-chats', String(completed));
 
-        console.log('Upgrade dialog check:', {
-          isFirstMessage,
-          isProUser: isUserPro,
-          hasShownUpgradeDialog: chatState.hasShownUpgradeDialog,
-          user: !!user,
-          messagesLength: messages.length,
-        });
+            const lastShownRaw = localStorage.getItem('aj-upgrade-prompt-last-shown');
+            let lastShown = lastShownRaw ? Number(lastShownRaw) : 0;
+            if (!lastShown && localStorage.getItem('aj-upgrade-prompt-shown') === 'true') {
+              // Migrate the old boolean flag: they have already seen it.
+              lastShown = Date.now();
+              localStorage.setItem('aj-upgrade-prompt-last-shown', String(lastShown));
+            }
 
-        // Show upgrade dialog after first message if user is not Pro and hasn't seen it before
-        if (isFirstMessage && !isUserPro && !proStatusLoading && !chatState.hasShownUpgradeDialog && user) {
-          console.log('Showing upgrade dialog...');
-          setTimeout(() => {
-            dispatch({ type: 'SET_SHOW_UPGRADE_DIALOG', payload: true });
-            dispatch({ type: 'SET_HAS_SHOWN_UPGRADE_DIALOG', payload: true });
-            setPersitedHasShownUpgradeDialog(true);
-          }, 1000);
+            const FOURTEEN_DAYS = 14 * 24 * 60 * 60 * 1000;
+            if (completed >= 3 && Date.now() - lastShown >= FOURTEEN_DAYS) {
+              localStorage.setItem('aj-upgrade-prompt-last-shown', String(Date.now()));
+              setTimeout(() => {
+                dispatch({ type: 'SET_SHOW_UPGRADE_DIALOG', payload: true });
+                dispatch({ type: 'SET_HAS_SHOWN_UPGRADE_DIALOG', payload: true });
+                setPersitedHasShownUpgradeDialog(true);
+              }, 1500);
+            }
+          } catch {
+            // localStorage unavailable (private mode etc.) — skip the upsell.
+          }
         }
 
         // Only generate suggested questions if authenticated user or private chat
