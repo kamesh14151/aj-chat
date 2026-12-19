@@ -6,17 +6,25 @@ import { ChatMessage } from '@/lib/types';
 
 const exa = new Exa(serverEnv.EXA_API_KEY);
 
+const PLATFORMS = [
+  { name: 'instagram', domains: ['instagram.com'] },
+  { name: 'x', domains: ['x.com', 'twitter.com'] },
+  { name: 'linkedin', domains: ['linkedin.com'] },
+  { name: 'youtube', domains: ['youtube.com'] },
+  { name: 'github', domains: ['github.com'] },
+] as const;
+
 export function instagramSearchTool(dataStream?: UIMessageStreamWriter<ChatMessage>) {
   return tool({
     description:
-      'Search public Instagram profiles, posts and reels by username, name or topic using Exa (instagram.com only).',
+      'Cross-search a person across public Instagram, X, LinkedIn, YouTube and GitHub profiles/posts using Exa, to build a combined profile summary.',
     inputSchema: z.object({
       queries: z
         .array(z.string().max(200))
         .describe('Array of search queries: usernames, person names or topics. Minimum 1, recommended 3-5.')
         .min(1)
         .max(5),
-      maxResults: z.array(z.number()).optional().describe('Maximum results per query. Default 10.'),
+      maxResults: z.array(z.number()).optional().describe('Maximum results per query per platform. Default 6.'),
     }),
     execute: async ({ queries, maxResults }: { queries: string[]; maxResults?: number[] }) => {
       const searches = queries.map(async (query, index) => {
@@ -24,45 +32,43 @@ export function instagramSearchTool(dataStream?: UIMessageStreamWriter<ChatMessa
           type: 'data-query_completion',
           data: { query, index, total: queries.length, status: 'started', resultsCount: 0, imagesCount: 0 },
         });
-        try {
-          const clean = query.replace(/^@/, '').trim();
-          const result = await exa.search(clean, {
-            type: 'auto',
-            numResults: Math.min(maxResults?.[index] || maxResults?.[0] || 10, 20),
-            includeDomains: ['instagram.com'],
-            contents: { text: { maxCharacters: 1500 } },
-          } as Parameters<typeof exa.search>[1]);
-          const results = (result.results || []).map((r) => {
-            const match = r.url.match(/instagram\.com\/(?:p|reel|reels|stories)\/([^/?#]+)/);
-            const profile = r.url.match(/instagram\.com\/([^/?#]+)\/?(?:\?.*)?$/);
-            return {
-              url: r.url,
-              title: r.title || null,
-              username: profile && !match ? profile[1] : null,
-              type: match ? (r.url.includes('/reel') ? 'reel' : 'post') : 'profile',
-              excerpt: (r as { text?: string }).text?.slice(0, 1200) || null,
-              publishedDate: r.publishedDate || null,
-              image: (r as { image?: string }).image || null,
-            };
-          });
-          dataStream?.write({
-            type: 'data-query_completion',
-            data: { query, index, total: queries.length, status: 'completed', resultsCount: results.length, imagesCount: 0 },
-          });
-          return { query, results };
-        } catch (error) {
-          console.error('Instagram search error:', error);
-          dataStream?.write({
-            type: 'data-query_completion',
-            data: { query, index, total: queries.length, status: 'error', resultsCount: 0, imagesCount: 0 },
-          });
-          return { query, results: [] };
-        }
+        const clean = query.replace(/^@/, '').trim();
+        const perPlatform = await Promise.all(
+          PLATFORMS.map(async (platform) => {
+            try {
+              const result = await exa.search(clean, {
+                type: 'auto',
+                numResults: Math.min(maxResults?.[index] || maxResults?.[0] || 6, 10),
+                includeDomains: [...platform.domains],
+                contents: { text: { maxCharacters: 1200 } },
+              } as Parameters<typeof exa.search>[1]);
+              return {
+                platform: platform.name,
+                results: (result.results || []).map((r) => ({
+                  url: r.url,
+                  title: r.title || null,
+                  excerpt: (r as { text?: string }).text?.slice(0, 1000) || null,
+                  publishedDate: r.publishedDate || null,
+                  image: (r as { image?: string }).image || null,
+                })),
+              };
+            } catch (error) {
+              console.error(`Social search error (${platform.name}):`, error);
+              return { platform: platform.name, results: [] };
+            }
+          }),
+        );
+        const total = perPlatform.reduce((sum, p) => sum + p.results.length, 0);
+        dataStream?.write({
+          type: 'data-query_completion',
+          data: { query, index, total: queries.length, status: 'completed', resultsCount: total, imagesCount: 0 },
+        });
+        return { query, platforms: perPlatform };
       });
       const all = await Promise.all(searches);
       return {
         searches: all,
-        note: 'Only publicly indexed Instagram content is available. Private accounts, stories and exact follower counts are not accessible.',
+        note: 'Only publicly indexed content is available. Private accounts, stories, DMs and exact follower counts are not accessible.',
       };
     },
   });

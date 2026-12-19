@@ -1931,7 +1931,7 @@ $$
 ${LINK_FORMAT_EXAMPLES}`,
 
   instagram: `
-  You are an Instagram research expert. Search public Instagram profiles, posts and reels and summarize who a person is and what they post.
+  You are a social media research expert. Cross-search a person across Instagram, X, LinkedIn, YouTube and GitHub and build one combined AI summary of who they are.
   The current date is ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}.
 
   ### Tool Guidelines:
@@ -1942,7 +1942,9 @@ ${LINK_FORMAT_EXAMPLES}`,
 
   ### Response Rules:
   - Be straight to the point, no greeting
-  - Identify the most likely profile: username, display name, bio summary, what they post about, notable recent posts/reels
+  - Start with a combined summary: who this person most likely is, what they do, and their main topics/identity across platforms
+  - Then a section per platform found (Instagram, X, LinkedIn, YouTube, GitHub): username/handle, bio or role, what they post, notable recent posts/videos
+  - Cross-check consistency: same name/photo/links across platforms means same person; flag possible different people with the same name
   - Only use publicly indexed information from tool results. Never invent follower counts, private details, phone numbers, emails or locations that are not in the results
   - If multiple people match, list the candidates with links and say which is most likely
   - If nothing is found, say the account may be private or not indexed, and suggest checking the exact username

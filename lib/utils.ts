@@ -130,8 +130,8 @@ export function getSearchGroups(searchProvider: SearchProvider = 'exa') {
     },
     {
       id: 'instagram' as const,
-      name: 'Instagram',
-      description: 'Search public Instagram profiles, posts and reels',
+      name: 'Social',
+      description: 'Cross-search a person on Instagram, X, LinkedIn, YouTube and GitHub',
       icon: InstagramIcon,
       show: true,
     },
