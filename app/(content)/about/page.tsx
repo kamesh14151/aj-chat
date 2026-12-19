@@ -8,14 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { useRouter } from 'next/navigation';
-import { GithubLogoIcon, XLogoIcon } from '@phosphor-icons/react';
+import { XLogoIcon } from '@phosphor-icons/react';
 import {
   ProAccordion,
   ProAccordionItem,
   ProAccordionTrigger,
   ProAccordionContent,
 } from '@/components/ui/pro-accordion';
-import { useGitHubStars } from '@/hooks/use-github-stars';
 import { models } from '@/ai/providers';
 import { VercelLogo } from '@/components/logos/vercel-logo';
 import { ExaLogo } from '@/components/logos/exa-logo';
@@ -33,7 +32,6 @@ export default function AboutPage() {
   const [openCategory, setOpenCategory] = useState(false);
   const [openCapabilities, setOpenCapabilities] = useState(false);
   const [showAllModels, setShowAllModels] = useState(false);
-  const { data: githubStars, isLoading: isLoadingStars } = useGitHubStars();
   // Marketing hero: simple group selector (exclude Extreme)
   const visibleGroups = useMemo(
     () =>
@@ -66,18 +64,6 @@ export default function AboutPage() {
             </Link>
 
             <div className="flex items-center gap-4">
-              <Link
-                href="https://git.new/aj"
-                className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                target="_blank"
-              >
-                <GithubLogoIcon className="h-4 w-4" />
-                {!isLoadingStars && githubStars && (
-                  <span className="text-xs tabular-nums">
-                    {githubStars > 1000 ? `${(githubStars / 1000).toFixed(1)}k` : githubStars}
-                  </span>
-                )}
-              </Link>
 
               <ThemeSwitcher />
 
@@ -173,19 +159,6 @@ export default function AboutPage() {
 
             {/* Quick Links */}
             <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="https://git.new/aj"
-                className="inline-flex items-center gap-2 text-sm text-foreground hover:text-foreground/70 transition-colors group"
-                target="_blank"
-              >
-                <GithubLogoIcon className="h-4 w-4" />
-                <span>Star on GitHub</span>
-                {!isLoadingStars && githubStars && (
-                  <span className="text-xs text-muted-foreground">
-                    {githubStars > 1000 ? `${(githubStars / 1000).toFixed(1)}k` : githubStars}
-                  </span>
-                )}
-              </Link>
               <span className="w-px h-4 bg-border" />
               <Link
                 href="/"
@@ -207,12 +180,6 @@ export default function AboutPage() {
               <div>
                 <div className="text-3xl lg:text-4xl font-light tracking-tight text-foreground font-be-vietnam-pro">100K+</div>
                 <div className="text-xs text-muted-foreground mt-1">Users</div>
-              </div>
-              <div>
-                <div className="text-3xl lg:text-4xl font-light tracking-tight text-foreground font-be-vietnam-pro">
-                  {isLoadingStars ? '...' : `${githubStars && githubStars > 1000 ? `${(githubStars / 1000).toFixed(1)}k` : githubStars || '11k'}+`}
-                </div>
-                <div className="text-xs text-muted-foreground mt-1">Stars</div>
               </div>
             </div>
           </div>
@@ -333,37 +300,6 @@ export default function AboutPage() {
                 <ElevenLabsLogo />
                 <span className="text-sm text-muted-foreground">ElevenLabs</span>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured on Vercel */}
-      <section className="border-t border-border">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2">
-            <div className="px-6 py-16 lg:py-24 lg:pr-16">
-              <p className="text-xs text-muted-foreground tracking-wide mb-3">Press</p>
-              <h2 className="text-2xl font-light tracking-tight font-be-vietnam-pro mb-4">Featured on Vercel</h2>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                Recognized for innovative use of AI technology and contribution to the developer community through the Vercel AI SDK.
-              </p>
-              <Link
-                href="https://vercel.com/blog/ai-sdk-4-1"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-foreground/70 transition-colors group"
-                target="_blank"
-              >
-                Read the feature
-                <ArrowUpRight className="h-3 w-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </Link>
-            </div>
-            <div className="relative aspect-video lg:aspect-auto lg:h-full border-t lg:border-t-0 lg:border-l border-border overflow-hidden">
-              <Image
-                src="/vercel-featured.png"
-                alt="Featured on Vercel Blog"
-                fill
-                className="object-cover"
-              />
             </div>
           </div>
         </div>
@@ -819,13 +755,6 @@ export default function AboutPage() {
                 target="_blank"
               >
                 <XLogoIcon className="h-4 w-4" />
-              </Link>
-              <Link
-                href="https://git.new/aj"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                target="_blank"
-              >
-                <GithubLogoIcon className="h-4 w-4" />
               </Link>
             </div>
           </div>
