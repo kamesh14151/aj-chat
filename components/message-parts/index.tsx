@@ -80,6 +80,7 @@ import TrendingResults from '@/components/trending-tv-movies-results';
 import AcademicPapersCard from '@/components/academic-papers';
 import WeatherChart from '@/components/weather-chart';
 import RedditSearch from '@/components/reddit-search';
+import { SocialSearchResults } from '@/components/social-search-results';
 import XSearch from '@/components/x-search';
 import { ExtremeSearch } from '@/components/extreme-search';
 import { CoinData as CryptoCoinsData } from '@/components/crypto-coin-data';
@@ -1559,6 +1560,28 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                     result={redditSearchOutput || null}
                     args={redditSearchInput ? redditSearchInput : {}}
                     annotations={annotations as DataQueryCompletionPart[]}
+                  />
+                );
+            }
+            break;
+
+          case 'tool-instagram_search':
+            switch (part.state) {
+              case 'input-streaming':
+              case 'input-available':
+                return (
+                  <SearchLoadingState
+                    key={`${messageIndex}-${partIndex}-tool`}
+                    icon={Globe}
+                    text="Cross-searching social profiles..."
+                    color="blue"
+                  />
+                );
+              case 'output-available':
+                return (
+                  <SocialSearchResults
+                    key={`${messageIndex}-${partIndex}-tool`}
+                    result={(part as any).output || null}
                   />
                 );
             }
