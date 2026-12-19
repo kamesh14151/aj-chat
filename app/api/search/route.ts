@@ -65,6 +65,7 @@ import {
   greetingTool,
   // mcpSearchTool,
   redditSearchTool,
+  instagramSearchTool,
   extremeSearchTool,
   createConnectorsSearchTool,
   codeContextTool,
@@ -732,6 +733,7 @@ export async function POST(req: Request) {
             academic_search: academicSearchTool(dataStream),
             youtube_search: youtubeSearchTool,
             reddit_search: redditSearchTool(dataStream),
+            instagram_search: instagramSearchTool(dataStream),
             retrieve: retrieveTool,
 
             movie_or_tv_search: movieTvSearchTool,
