@@ -9,7 +9,6 @@ import {
   CodeIcon,
   SignIn,
   XLogoIcon,
-  GithubLogoIcon,
   InstagramLogoIcon,
   InfoIcon,
   BookIcon,
@@ -921,12 +920,6 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                       </DropdownMenuSubTrigger>
                       <DropdownMenuSubContent sideOffset={8} alignOffset={-20} collisionPadding={{ bottom: 20 }} className="bg-background border shadow-lg">
                         <DropdownMenuItem asChild>
-                          <a href="https://git.new/aj" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
-                            <GithubLogoIcon size={16} weight="regular" className="mr-2" />
-                            <span>GitHub</span>
-                          </a>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
                           <a href="https://x.com/ajai" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                             <XLogoIcon size={16} weight="regular" className="mr-2" />
                             <span>X.com</span>
@@ -942,17 +935,6 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                           <a href="https://aj.userjot.com" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
                             <BugIcon size={16} weight="regular" className="mr-2" />
                             <span>Feedback</span>
-                          </a>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzaidmukaddam%2Faj"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={closeMobileSidebar}
-                          >
-                            <VercelIcon size={16} className="mr-2" />
-                            <span>Deploy</span>
                           </a>
                         </DropdownMenuItem>
                       </DropdownMenuSubContent>
@@ -1020,12 +1002,6 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                         <InfoIcon size={16} weight="regular" className="mr-2" />
                         <span>About</span>
                       </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <a href="https://git.new/aj" target="_blank" rel="noopener noreferrer" onClick={closeMobileSidebar}>
-                        <GithubLogoIcon size={16} weight="regular" className="mr-2" />
-                        <span>GitHub</span>
-                      </a>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

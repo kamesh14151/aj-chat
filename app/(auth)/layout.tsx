@@ -133,34 +133,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
 
-        {/* Bottom Stats & Links */}
-        <div className="px-12 xl:px-20 pb-12">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8 text-xs text-muted-foreground">
-              <span>5M+ searches</span>
-              <span className="w-px h-3 bg-border" />
-              <span>100K+ users</span>
-              <span className="w-px h-3 bg-border" />
-              <span>11K+ stars</span>
-            </div>
-            <div className="flex items-center gap-6 text-xs">
-            <Link
-                href="https://git.new/aj"
-                target="_blank"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                GitHub
-              </Link>
-              <Link
-                href="https://vercel.com/blog/ai-sdk-4-1"
-                target="_blank"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Featured on Vercel
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Right Panel - Auth Form */}
