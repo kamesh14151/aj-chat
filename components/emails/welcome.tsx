@@ -18,7 +18,7 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
             <Section className="text-center mb-[32px]">
               <Img 
                 src="https://chat.ajcompany.me/icon.png" 
-                alt="AJ AI" 
+                alt="Mello AI" 
                 className="w-[64px] h-[64px] mx-auto rounded"
               />
             </Section>
@@ -26,7 +26,7 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
             {/* Title */}
             <Section className="text-center mb-[32px]">
               <Text className="text-[32px] font-bold text-[#020304] m-0 mb-[16px]">
-                Welcome to AJ AI
+                Welcome to Mello AI
               </Text>
               <Text className="text-[18px] text-[#374151] m-0">
                 Hi {userName}!
@@ -36,7 +36,7 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
             {/* Welcome Message */}
             <Section className="mb-[32px]">
               <Text className="text-[16px] text-[#374151] leading-[24px] m-0 mb-[16px]">
-                Thank you for creating an account with AJ AI. We're excited to have you on board!
+                Thank you for creating an account with Mello AI. We're excited to have you on board!
               </Text>
               <Text className="text-[16px] text-[#374151] leading-[24px] m-0">
                 Get started by exploring our AI-powered search and research tools designed to help you find information faster and smarter.
@@ -80,13 +80,13 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
                 Questions? We're here to help!
               </Text>
               <Text className="text-[16px] text-[#020304] font-semibold m-0">
-                The AJ AI Team
+                The Mello AI Team
               </Text>
             </Section>
 
             <Section className="mb-[32px]">
               <Text className="text-[12px] text-[#9CA3AF] m-0">
-                © {new Date().getFullYear()} AJ AI
+                © {new Date().getFullYear()} Mello AI
               </Text>
             </Section>
 

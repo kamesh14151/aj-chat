@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         {/* Content */}
         <div className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-be-vietnam-pro prose-headings:font-light prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-12 prose-h2:mb-4 prose-p:text-muted-foreground prose-p:leading-relaxed prose-li:text-muted-foreground prose-a:text-foreground prose-a:font-medium prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-strong:font-medium">
           <p className="text-base text-foreground/80 leading-relaxed">
-            At AJ, we respect your privacy and are committed to protecting your personal data. This Privacy Policy
+            At Mello, we respect your privacy and are committed to protecting your personal data. This Privacy Policy
             explains how we collect, use, and safeguard your information when you use our AI-powered search engine.
           </p>
 
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            <strong>Important Note on Payment Data:</strong> AJ does not collect, store, or process any payment
+            <strong>Important Note on Payment Data:</strong> Mello does not collect, store, or process any payment
             card details, bank information, UPI details, or other sensitive payment data. All payment information is
             handled directly by our payment processors (Polar and DodoPayments) and is subject to their respective
             privacy policies and security standards.
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
         {/* Agreement Note */}
         <div className="mt-16 pt-8 border-t border-border">
           <p className="text-sm text-muted-foreground">
-            By using AJ, you agree to our Privacy Policy and our{' '}
+            By using Mello, you agree to our Privacy Policy and our{' '}
             <Link href="/terms" className="text-foreground hover:underline">
               Terms of Service
             </Link>
@@ -178,7 +178,7 @@ export default function PrivacyPage() {
             <div className="flex items-center gap-3">
               <AJLogo className="size-4" />
               <span className="text-xs text-muted-foreground">
-                © {new Date().getFullYear()} AJ
+                © {new Date().getFullYear()} Mello
               </span>
             </div>
             <div className="flex items-center gap-6">

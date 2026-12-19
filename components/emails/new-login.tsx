@@ -21,7 +21,7 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
             <Section style={logoSection}>
               <Img 
                 src="https://chat.ajcompany.me/icon.png" 
-                alt="AJ AI" 
+                alt="Mello AI" 
                 width="48"
                 height="48"
                 style={logo}
@@ -39,7 +39,7 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
             </Text>
             
             <Text style={paragraph}>
-              This is a routine security alert. Someone logged into your AJ AI account from a new IP address:
+              This is a routine security alert. Someone logged into your Mello AI account from a new IP address:
             </Text>
           </Section>
 
@@ -85,13 +85,13 @@ const NewLoginEmail = (props: NewLoginEmailProps) => {
               Best regards,
             </Text>
             <Text style={signatureName}>
-              The AJ AI Team
+              The Mello AI Team
             </Text>
           </Section>
 
           <Section style={section}>
             <Text style={footer}>
-              © {new Date().getFullYear()} AJ AI
+              © {new Date().getFullYear()} Mello AI
             </Text>
           </Section>
 

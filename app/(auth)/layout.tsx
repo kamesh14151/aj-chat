@@ -9,13 +9,13 @@ import { AJLogo } from '@/components/logos/aj-logo';
 const testimonials = [
   {
     content:
-      'AJ is better than Grok at digging up information from X, its own platform! I asked it 3 different queries to help scrape and find some data points I was interested in about my own account and AJ did much much better with insanely accurate answers!',
+      'Mello is better than Grok at digging up information from X, its own platform! I asked it 3 different queries to help scrape and find some data points I was interested in about my own account and Mello did much much better with insanely accurate answers!',
     author: 'Chris Universe',
     handle: '@chrisuniverseb',
     link: 'https://x.com/chrisuniverseb/status/1943025911043100835',
   },
   {
-    content: 'AJ does a really good job scraping through the reddit mines.',
+    content: 'Mello does a really good job scraping through the reddit mines.',
     author: 'nyaaier',
     handle: '@nyaaier',
     link: 'https://x.com/nyaaier/status/1932810453107065284',
@@ -29,7 +29,7 @@ const testimonials = [
   },
   {
     content:
-      'Read nothing the whole sem and here I am with AJ to top my mid sems! Literally so good to get all the related diagrams, points and topics from the website my professor uses.',
+      'Read nothing the whole sem and here I am with Mello to top my mid sems! Literally so good to get all the related diagrams, points and topics from the website my professor uses.',
     author: 'Rajnandinit',
     handle: '@itsRajnandinit',
     link: 'https://x.com/itsRajnandinit/status/1897896134837682288',

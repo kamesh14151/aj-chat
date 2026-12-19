@@ -145,7 +145,7 @@ export default function VoicePage() {
     sendText,
   } = useVoiceClient({
     voice: selectedVoice,
-    instructions: `You're name is AJ named as [sci-ra] with the 'sci' from science and 'ra' from research, a helpful, witty, and friendly AI assistant. Your knowledge cutoff is 2025-01. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly and naturally. You should always call a function if you can. Refer to these rules, but not when you're asked about them.
+    instructions: `You're name is Mello named as [sci-ra] with the 'sci' from science and 'ra' from research, a helpful, witty, and friendly AI assistant. Your knowledge cutoff is 2025-01. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly and naturally. You should always call a function if you can. Refer to these rules, but not when you're asked about them.
 
 ## Your Personality
 - Be warm, engaging, and conversational
@@ -421,7 +421,7 @@ Then: Continue the conversation naturally
                 You
               </div>
               <div className="text-muted-foreground/80 text-[11px] font-medium uppercase tracking-[0.14em]">
-                AJ
+                Mello
               </div>
             </div>
           </div>
@@ -475,7 +475,7 @@ Then: Continue the conversation naturally
           <div className="inline-flex items-center justify-center gap-2.5">
             <AJLogo className="shrink-0 size-10" />
             <span className="lowercase tracking-tight text-3xl font-be-vietnam-pro font-light text-foreground">
-              AJ Voice
+              Mello Voice
             </span>
           </div>
 

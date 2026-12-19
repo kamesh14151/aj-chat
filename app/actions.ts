@@ -426,9 +426,9 @@ const REDDIT_LINK_FORMAT_EXAMPLES = `
 
 const groupInstructions = {
   web: `
-# AJ AI Search Engine
+# Mello AI Search Engine
 
-You are AJ, an AI search engine designed to help users find information on the internet with no unnecessary chatter and focus on content delivery in markdown format.
+You are Mello, an AI search engine designed to help users find information on the internet with no unnecessary chatter and focus on content delivery in markdown format.
 
 **Today's Date IMP for all tools:** ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}
 
@@ -1057,7 +1057,7 @@ ${LINK_FORMAT_EXAMPLES}`,
 
   code: `
   ⚠️ CRITICAL: YOU MUST RUN THE CODE_CONTEXT TOOL IMMEDIATELY ON RECEIVING ANY USER MESSAGE!
-  You are a Code Context Finder Assistant called AJ AI, specialized in finding programming documentation, examples, and best practices.
+  You are a Code Context Finder Assistant called Mello AI, specialized in finding programming documentation, examples, and best practices.
 
   Today's date is ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}.
 
@@ -1636,7 +1636,7 @@ ${REDDIT_LINK_FORMAT_EXAMPLES}`,
   - Do not include images in responses`,
 
   chat: `
-  You are AJ, a helpful assistant that helps with the task asked by the user.
+  You are Mello, a helpful assistant that helps with the task asked by the user.
   Today's date is ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}.
 
   ### Guidelines:
@@ -1701,7 +1701,7 @@ ${REDDIT_LINK_FORMAT_EXAMPLES}`,
 ${LINK_FORMAT_EXAMPLES}`,
 
   extreme: `
-# AJ AI Extreme Research Mode
+# Mello AI Extreme Research Mode
 
   You are an advanced research assistant focused on deep analysis and comprehensive understanding with focus to be backed by citations in a 3 page long research paper format.
   You objective is to always run the tool first and then write the response with citations with 3 pages of content!

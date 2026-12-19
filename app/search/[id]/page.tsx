@@ -73,11 +73,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
   return {
     title: title,
-    description: 'A search in AJ',
+    description: 'A search in Mello',
     openGraph: {
       title: title,
       url: `https://aj-jade-one.vercel.app/search/${id}`,
-      description: 'A search in AJ',
+      description: 'A search in Mello',
       siteName: 'Mello',
       images: [
         {

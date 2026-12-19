@@ -16,7 +16,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
     const bgImageData = await fs.promises.readFile(bgImagePath);
     const bgImageBase64 = `data:image/png;base64,${bgImageData.toString('base64')}`;
 
-    // Read the AJ logo
+    // Read the Mello logo
     const logoPath = path.join(process.cwd(), 'public', 'aj-logo.png');
     const logoData = await fs.promises.readFile(logoPath);
     const logoBase64 = `data:image/png;base64,${logoData.toString('base64')}`;
@@ -69,7 +69,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
                 textAlign: 'center',
               }}
             >
-              <img src={logoBase64} width={120} height={120} alt="AJ Logo" style={{ marginBottom: 24 }} />
+              <img src={logoBase64} width={120} height={120} alt="Mello Logo" style={{ marginBottom: 24 }} />
               <div
                 style={{
                   fontSize: 56,
@@ -81,7 +81,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
                   textShadow: '0 3px 10px rgba(0,0,0,0.45)',
                 }}
               >
-                AJ
+                Mello
               </div>
               <div
                 style={{
@@ -199,10 +199,10 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
             >
               {/* Left: brand and tagline */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <img src={logoBase64} width={28} height={28} alt="AJ Logo" />
+                <img src={logoBase64} width={28} height={28} alt="Mello Logo" />
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div style={{ fontSize: 18, color: '#ffffff', fontFamily: 'BeVietnamPro', fontWeight: 800 }}>
-                    AJ
+                    Mello
                   </div>
                   <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.5)' }} />
                   <div style={{ fontSize: 16, color: '#e5e7eb', fontFamily: 'Inter', fontWeight: 600 }}>
