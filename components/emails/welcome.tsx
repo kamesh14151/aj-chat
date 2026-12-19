@@ -17,7 +17,7 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
             {/* Logo */}
             <Section className="text-center mb-[32px]">
               <Img 
-                src="https://chat.ajcompany.me/icon.png" 
+                src="https://www.melllo.tech/cropped_circle_image-3.png" 
                 alt="Melllo AI" 
                 className="w-[64px] h-[64px] mx-auto rounded"
               />
@@ -46,7 +46,7 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
             {/* CTA Button */}
             <Section className="text-center mb-[32px]">
               <Button
-                href="https://chat.ajcompany.me"
+                href="https://www.melllo.tech"
                 className="bg-[#020304] text-white px-[32px] py-[14px] rounded-[8px] text-[16px] font-medium no-underline inline-block"
               >
                 Start Searching

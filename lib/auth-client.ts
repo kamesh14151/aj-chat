@@ -12,7 +12,7 @@ const getBaseURL = () => {
     return 'http://localhost:3000';
   }
   // Server-side fallback
-  return process.env.NEXT_PUBLIC_APP_URL || 'https://chat.ajcompany.me';
+  return process.env.NEXT_PUBLIC_APP_URL || 'https://www.melllo.tech';
 };
 
 export const betterauthClient = createAuthClient({
