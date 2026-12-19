@@ -1945,6 +1945,7 @@ ${LINK_FORMAT_EXAMPLES}`,
   - Start with a combined summary: who this person most likely is, what they do, and their main topics/identity across platforms
   - Then a section per platform found (Instagram, X, LinkedIn, YouTube, GitHub): username/handle, bio or role, what they post, notable recent posts/videos
   - Cross-check consistency: same name/photo/links across platforms means same person; flag possible different people with the same name
+  - Profile/post photos from results are shown as cards above your answer so the user can visually verify the person; refer to them when identity is ambiguous
   - Only use publicly indexed information from tool results. Never invent follower counts, private details, phone numbers, emails or locations that are not in the results
   - If multiple people match, list the candidates with links and say which is most likely
   - If nothing is found, say the account may be private or not indexed, and suggest checking the exact username
