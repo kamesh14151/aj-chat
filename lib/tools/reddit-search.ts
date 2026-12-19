@@ -53,7 +53,7 @@ export function redditSearchTool(dataStream?: UIMessageStreamWriter<ChatMessage>
           },
         });
 
-        let data: { results: Array<{ url: string; title?: string; excerpts?: unknown; publish_date?: string }> };
+        let data: { results: Array<{ url: string; title?: string | null; excerpts?: unknown; publish_date?: string | null }> };
         try {
           data = await client.beta.search({
           objective: query,
