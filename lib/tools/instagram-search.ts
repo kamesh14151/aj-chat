@@ -14,6 +14,32 @@ const PLATFORMS = [
   { name: 'github', domains: ['github.com'] },
 ] as const;
 
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Exa allows 10 requests/second; cap concurrency and retry once on 429.
+let activeRequests = 0;
+const waiters: Array<() => void> = [];
+async function withExaSlot<T>(fn: () => Promise<T>): Promise<T> {
+  if (activeRequests >= 5) {
+    await new Promise<void>((resolve) => waiters.push(resolve));
+  }
+  activeRequests++;
+  try {
+    try {
+      return await fn();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (!/rate limit|429/i.test(message)) throw error;
+      await sleep(1200);
+      return await fn();
+    }
+  } finally {
+    activeRequests--;
+    waiters.shift()?.();
+  }
+}
+
 export function instagramSearchTool(dataStream?: UIMessageStreamWriter<ChatMessage>) {
   return tool({
     description:
@@ -36,12 +62,12 @@ export function instagramSearchTool(dataStream?: UIMessageStreamWriter<ChatMessa
         const perPlatform = await Promise.all(
           PLATFORMS.map(async (platform) => {
             try {
-              const result = await exa.search(clean, {
+              const result = await withExaSlot(() => exa.search(clean, {
                 type: 'auto',
                 numResults: Math.min(maxResults?.[index] || maxResults?.[0] || 6, 10),
                 includeDomains: [...platform.domains],
                 contents: { text: { maxCharacters: 1200 } },
-              } as Parameters<typeof exa.search>[1]);
+              } as Parameters<typeof exa.search>[1]));
               return {
                 platform: platform.name,
                 results: (result.results || []).map((r) => ({
