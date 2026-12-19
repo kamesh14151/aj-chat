@@ -504,7 +504,7 @@ export default function PricingTable({ subscriptionDetails, user }: PricingTable
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
               <AJLogo className="size-4" />
-              <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Mello by AJ STUDIOZ</span>
+              <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Mello</span>
             </div>
             <div className="flex items-center gap-6">
               <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">

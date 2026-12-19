@@ -86,7 +86,7 @@ const WelcomeEmail = (props: WelcomeEmailProps) => {
 
             <Section className="mb-[32px]">
               <Text className="text-[12px] text-[#9CA3AF] m-0">
-                © {new Date().getFullYear()} Mello by AJ STUDIOZ by AJ STUDIOZ
+                © {new Date().getFullYear()} Mello by AJ STUDIOZ
               </Text>
             </Section>
 
