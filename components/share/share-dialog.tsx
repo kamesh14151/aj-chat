@@ -121,7 +121,7 @@ export function ShareDialog({
   const handleNativeShare = async () => {
     try {
       await navigator.share({
-        title: 'Shared Mello',
+        title: 'Shared Melllo',
         url: shareUrl,
       });
     } catch (error) {

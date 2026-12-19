@@ -539,7 +539,7 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                             }
 
                             const payload = {
-                              title: 'Mello',
+                              title: 'Melllo',
                               content,
                               meta: {
                                 modelLabel: modelLabel || null,

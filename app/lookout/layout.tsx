@@ -3,19 +3,19 @@ import type { Metadata } from 'next';
 import { SidebarLayout } from '@/components/sidebar-layout';
 
 export const metadata: Metadata = {
-  title: 'Mello Lookout - Automated Search Monitoring',
+  title: 'Melllo Lookout - Automated Search Monitoring',
   description:
     'Schedule automated searches and get notified when they complete. Monitor trends, track developments, and stay informed with intelligent lookouts.',
   keywords: 'automated search, monitoring, scheduled queries, AI lookouts, search automation, trend tracking',
   openGraph: {
-    title: 'Mello Lookout - Automated Search Monitoring',
+    title: 'Melllo Lookout - Automated Search Monitoring',
     description:
       'Schedule automated searches and get notified when they complete. Monitor trends, track developments, and stay informed with intelligent lookouts.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mello Lookout - Automated Search Monitoring',
+    title: 'Melllo Lookout - Automated Search Monitoring',
     description:
       'Schedule automated searches and get notified when they complete. Monitor trends, track developments, and stay informed with intelligent lookouts.',
   },

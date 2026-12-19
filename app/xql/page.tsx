@@ -103,7 +103,7 @@ function XQLPageContent() {
           <div className="md:hidden absolute left-0">
             <SidebarTrigger />
           </div>
-          <span className="text-foreground">Mello</span>
+          <span className="text-foreground">Melllo</span>
           <div className="flex items-center relative">
             <XLogoIcon className="size-6 sm:size-8 md:size-12 text-foreground -mr-1 sm:-mr-2 font-medium" />
             <h1 className="text-foreground">QL</h1>
@@ -415,7 +415,7 @@ function XQLPageContent() {
                           <div className="flex items-center gap-2 min-w-0">
                             <AJLogo className="size-6 text-foreground shrink-0" />
                             <span className="font-semibold text-foreground text-sm sm:text-base">
-                              Mello found {citations.length} Posts
+                              Melllo found {citations.length} Posts
                             </span>
                           </div>
 

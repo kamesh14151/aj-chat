@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { SidebarLayout } from '@/components/sidebar-layout';
 
 export const metadata = {
-  title: 'Admin Dashboard - Mello',
+  title: 'Admin Dashboard - Melllo',
   description: 'Admin dashboard for managing users and system settings',
 };
 

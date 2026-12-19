@@ -293,9 +293,9 @@ export const auth = betterAuth({
     sendVerificationEmail: async ({ user, url }: { user: { email: string }; url: string }) => {
       await sendAuthLinkEmail({
         to: user.email,
-        subject: 'Verify your Mello email',
+        subject: 'Verify your Melllo email',
         heading: 'Verify email',
-        body: 'Click below to verify this email address for your Mello account.',
+        body: 'Click below to verify this email address for your Melllo account.',
         url,
       });
     },
@@ -306,9 +306,9 @@ export const auth = betterAuth({
       sendChangeEmailConfirmation: async ({ user, newEmail, url }: { user: { email: string }; newEmail: string; url: string }) => {
         await sendAuthLinkEmail({
           to: user.email,
-          subject: 'Confirm your Mello email change',
+          subject: 'Confirm your Melllo email change',
           heading: 'Confirm email change',
-          body: `You asked to change your Mello account email to ${newEmail}. Click below to confirm.`,
+          body: `You asked to change your Melllo account email to ${newEmail}. Click below to confirm.`,
           url,
         });
       },
