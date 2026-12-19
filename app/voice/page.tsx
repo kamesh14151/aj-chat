@@ -396,7 +396,7 @@ Then: Continue the conversation naturally
               ) : (
                 <>
                   <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                    {turn.role === "user" ? "You" : "AJ"}
+                    {turn.role === "user" ? "You" : "Mello"}
                   </p>
                   <div
                     className={cn(

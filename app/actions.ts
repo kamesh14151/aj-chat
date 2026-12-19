@@ -48,14 +48,12 @@ import { elevenlabs } from '@ai-sdk/elevenlabs';
 import { usageCountCache, createMessageCountKey, createExtremeCountKey } from '@/lib/performance-cache';
 import { CronExpressionParser } from 'cron-parser';
 import { getComprehensiveUserData, getLightweightUserAuth, getCachedUserPreferencesByUserId, clearUserPreferencesCache, type ComprehensiveUserData } from '@/lib/user-data-server';
+import type { ConnectorProvider } from '@/lib/connector-configs';
 import {
-  createConnection,
-  listUserConnections,
-  deleteConnection,
-  manualSync,
-  getSyncStatus,
-  type ConnectorProvider,
-} from '@/lib/connectors';
+  listDirectConnections,
+  disconnectDirect,
+  getDirectConnectorStatus,
+} from '@/lib/direct-connectors';
 import { jsonrepair } from 'jsonrepair';
 import { headers } from 'next/headers';
 import { v7 as uuidv7 } from 'uuid';
@@ -3436,38 +3434,41 @@ export async function getUserLocation() {
   }
 }
 
-// Connector management actions
+// Connector management actions (direct Google Drive / Notion, no Supermemory)
 export async function createConnectorAction(provider: ConnectorProvider) {
   'use server';
-
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return { success: false, error: 'Authentication required' };
+    if (!user) return { success: false, error: 'Authentication required' };
+    if (provider === 'onedrive') return { success: false, error: 'OneDrive connector is coming soon' };
+    if (provider === 'google-drive') {
+      // Handled client-side via Better Auth linkSocial with Drive scope.
+      return { success: true, authLink: null, linkSocial: 'google' as const };
     }
-
-    const authLink = await createConnection(provider, user.id);
-    return { success: true, authLink };
+    // Notion OAuth
+    if (!process.env.NOTION_CLIENT_ID) {
+      return { success: false, error: 'Notion connector is not configured yet. Admin must create a Notion integration and set NOTION_CLIENT_ID / NOTION_CLIENT_SECRET.' };
+    }
+    const base = process.env.BETTER_AUTH_URL || 'https://scira-jade-one.vercel.app';
+    const params = new URLSearchParams({
+      client_id: process.env.NOTION_CLIENT_ID,
+      response_type: 'code',
+      owner: 'user',
+      redirect_uri: `${base}/api/connectors/notion/callback`,
+    });
+    return { success: true, authLink: `https://api.notion.com/v1/oauth/authorize?${params}` };
   } catch (error) {
     console.error('Error creating connector:', error);
-    const message = error instanceof Error ? error.message : '';
-    if (/Pro plan|403/.test(message)) {
-      return { success: false, error: 'Connectors need a Supermemory Pro plan on the server account. Please contact the admin.' };
-    }
     return { success: false, error: 'Failed to create connector' };
   }
 }
 
 export async function listUserConnectorsAction() {
   'use server';
-
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return { success: false, error: 'Authentication required', connections: [] };
-    }
-
-    const connections = await listUserConnections(user.id);
+    if (!user) return { success: false, error: 'Authentication required', connections: [] };
+    const connections = await listDirectConnections(user.id);
     return { success: true, connections };
   } catch (error) {
     console.error('Error listing connectors:', error);
@@ -3477,19 +3478,11 @@ export async function listUserConnectorsAction() {
 
 export async function deleteConnectorAction(connectionId: string) {
   'use server';
-
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return { success: false, error: 'Authentication required' };
-    }
-
-    const result = await deleteConnection(connectionId);
-    if (result) {
-      return { success: true };
-    } else {
-      return { success: false, error: 'Failed to delete connector' };
-    }
+    if (!user) return { success: false, error: 'Authentication required' };
+    await disconnectDirect(user.id, connectionId);
+    return { success: true };
   } catch (error) {
     console.error('Error deleting connector:', error);
     return { success: false, error: 'Failed to delete connector' };
@@ -3498,19 +3491,11 @@ export async function deleteConnectorAction(connectionId: string) {
 
 export async function manualSyncConnectorAction(provider: ConnectorProvider) {
   'use server';
-
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return { success: false, error: 'Authentication required' };
-    }
-
-    const result = await manualSync(provider, user.id);
-    if (result) {
-      return { success: true };
-    } else {
-      return { success: false, error: 'Failed to start sync' };
-    }
+    if (!user) return { success: false, error: 'Authentication required' };
+    const status = await getDirectConnectorStatus(user.id, provider);
+    return status ? { success: true } : { success: false, error: 'Not connected' };
   } catch (error) {
     console.error('Error syncing connector:', error);
     return { success: false, error: 'Failed to start sync' };
@@ -3519,14 +3504,10 @@ export async function manualSyncConnectorAction(provider: ConnectorProvider) {
 
 export async function getConnectorSyncStatusAction(provider: ConnectorProvider) {
   'use server';
-
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return { success: false, error: 'Authentication required', status: null };
-    }
-
-    const status = await getSyncStatus(provider, user.id);
+    if (!user) return { success: false, error: 'Authentication required', status: null };
+    const status = await getDirectConnectorStatus(user.id, provider);
     return { success: true, status };
   } catch (error) {
     console.error('Error getting sync status:', error);

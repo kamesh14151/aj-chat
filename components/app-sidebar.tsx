@@ -849,7 +849,7 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                             {user.name || 'User'}
                           </span>
                           <span className="text-xs text-sidebar-foreground/70 truncate text-left w-full">
-                            {isProUser ? 'AJ Pro' : 'AJ Free'}
+                            {isProUser ? 'Mello Pro' : 'Mello Free'}
                           </span>
                         </div>
                       </div>
@@ -989,7 +989,7 @@ export const AppSidebar = memo(({ user, onHistoryClick, isProUser }: AppSidebarP
                     {/* User info header */}
                     <div className="px-2 py-1.5">
                       <p className="text-sm font-semibold">{user.name || 'User'}</p>
-                      <p className="text-xs text-muted-foreground">{isProUser ? 'AJ Pro' : 'AJ Free'}</p>
+                      <p className="text-xs text-muted-foreground">{isProUser ? 'Mello Pro' : 'Mello Free'}</p>
                     </div>
 
                     <DropdownMenuSeparator />
