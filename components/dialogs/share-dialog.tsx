@@ -82,7 +82,7 @@ export function ShareIconDialog({
     if (navigator.share) {
       navigator
         .share({
-          title: 'ShareIcond Chat - AJ',
+          title: 'ShareIcond Chat - Mello',
           url: shareUrl,
         })
         .then(() => {

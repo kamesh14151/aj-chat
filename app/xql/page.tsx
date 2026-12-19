@@ -415,7 +415,7 @@ function XQLPageContent() {
                           <div className="flex items-center gap-2 min-w-0">
                             <AJLogo className="size-6 text-foreground shrink-0" />
                             <span className="font-semibold text-foreground text-sm sm:text-base">
-                              AJ found {citations.length} Posts
+                              Mello found {citations.length} Posts
                             </span>
                           </div>
 

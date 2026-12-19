@@ -411,7 +411,7 @@ export default function AccountPage() {
                 Sign-in methods
               </CardTitle>
               <CardDescription>
-                Manage your ways of logging into AJ.
+                Manage your ways of logging into Mello.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">

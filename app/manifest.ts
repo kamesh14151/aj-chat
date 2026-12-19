@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Mello - AI-powered Research Platform',
     short_name: 'Mello',
     description:
-      'AJ is a free Agentic Research Platform that finds, analyzes, and cites information from the live web.',
+      'Mello is a free Agentic Research Platform that finds, analyzes, and cites information from the live web.',
     start_url: '/',
     display: 'standalone',
     categories: ['search', 'ai', 'productivity'],
