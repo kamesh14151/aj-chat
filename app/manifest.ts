@@ -12,18 +12,18 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#171717',
     icons: [
       {
-        src: '/cropped_circle_image.png',
+        src: '/mello-logo.svg',
         sizes: '1024x1024',
         type: 'image/png',
         purpose: 'maskable',
       },
       {
-        src: '/cropped_circle_image.png',
+        src: '/mello-logo.svg',
         sizes: '512x512',
         type: 'image/png',
       },
       {
-        src: '/cropped_circle_image.png',
+        src: '/mello-logo.svg',
         sizes: '180x180',
         type: 'image/png',
       },

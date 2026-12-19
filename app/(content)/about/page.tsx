@@ -779,8 +779,8 @@ export default function AboutPage() {
               <p className="text-sm font-medium text-foreground">Have more questions?</p>
               <p className="text-xs text-muted-foreground">
                 Reach out at{' '}
-                <a href="mailto:zaid@aj.ai" className="text-foreground hover:underline">
-                  zaid@aj.ai
+                <a href="mailto:meow@mello.ai" className="text-foreground hover:underline">
+                  meow@mello.ai
                 </a>
               </p>
             </div>
@@ -803,7 +803,7 @@ export default function AboutPage() {
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
               <AJLogo className="size-4" />
-              <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Mello by AJ STUDIOZ</span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">© {new Date().getFullYear()} Mello by <img src="/aj-logo.png" alt="AJ STUDIOZ" className="size-4 rounded-full" /> AJ STUDIOZ</span>
             </div>
             <div className="flex items-center gap-6">
               <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
