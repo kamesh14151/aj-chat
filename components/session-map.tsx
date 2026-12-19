@@ -49,8 +49,11 @@ export function SessionMap({ city, region, country, ipAddress }: SessionMapProps
           const latitude = parseFloat(lat);
           const longitude = parseFloat(lon);
 
-          // Set view
+          // Set view, then recalculate size: the map often mounts while
+          // its dialog is still animating, which offsets the tiles.
           mapInstanceRef.current?.setView([latitude, longitude], city ? 10 : 6);
+          requestAnimationFrame(() => mapInstanceRef.current?.invalidateSize());
+          setTimeout(() => mapInstanceRef.current?.invalidateSize(), 350);
 
           // Add marker
           const customIcon = L.divIcon({
@@ -90,7 +93,7 @@ export function SessionMap({ city, region, country, ipAddress }: SessionMapProps
   return (
     <div 
       ref={mapRef} 
-      className="w-full h-full rounded-lg overflow-hidden"
+      className="relative isolate z-0 w-full h-full rounded-lg overflow-hidden [&_.leaflet-pane]:!z-[1] [&_.leaflet-top]:!z-[2] [&_.leaflet-bottom]:!z-[2]"
       style={{ minHeight: '200px' }}
     />
   );

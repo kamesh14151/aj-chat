@@ -261,3 +261,24 @@ export async function sendMagicLinkEmail(email: string, url: string) {
     throw error;
   }
 }
+
+export async function sendAuthLinkEmail({ to, subject, heading, body, url }: {
+  to: string; subject: string; heading: string; body: string; url: string;
+}) {
+  if (!resend) return { success: false, error: 'Email service not configured' };
+  try {
+    const data = await resend.emails.send({
+      from: 'AJ STUDIOZ <noreply@ajstudioz.co.in>',
+      to: [to],
+      subject,
+      html: `<div style="font-family:sans-serif;max-width:520px;margin:40px auto;padding:24px">
+        <h2>${heading}</h2><p>${body}</p>
+        <p><a href="${url}" style="display:inline-block;padding:12px 20px;background:#111;color:#fff;border-radius:8px;text-decoration:none">${heading}</a></p>
+        <p style="color:#666;font-size:13px">If you did not request this, ignore this email.</p></div>`,
+    });
+    return { success: true, id: data.data?.id };
+  } catch (error) {
+    console.error('Failed to send auth link email:', error);
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' };
+  }
+}

@@ -21,7 +21,7 @@ import {
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { db } from '@/lib/db';
 import { serverEnv } from '@/env/server';
-import { sendNewLoginEmail, sendWelcomeEmail, sendMagicLinkEmail } from '@/lib/email';
+import { sendNewLoginEmail, sendWelcomeEmail, sendMagicLinkEmail, sendAuthLinkEmail } from '@/lib/email';
 import { checkout, polar, portal, usage, webhooks } from '@polar-sh/better-auth';
 import { Polar } from '@polar-sh/sdk';
 import {
@@ -286,6 +286,40 @@ export const auth = betterAuth({
       lookout,
     },
   }),
+  emailAndPassword: {
+    enabled: true,
+  },
+  emailVerification: {
+    sendVerificationEmail: async ({ user, url }: { user: { email: string }; url: string }) => {
+      await sendAuthLinkEmail({
+        to: user.email,
+        subject: 'Verify your AJ email',
+        heading: 'Verify email',
+        body: 'Click below to verify this email address for your AJ account.',
+        url,
+      });
+    },
+  },
+  user: {
+    changeEmail: {
+      enabled: true,
+      sendChangeEmailConfirmation: async ({ user, newEmail, url }: { user: { email: string }; newEmail: string; url: string }) => {
+        await sendAuthLinkEmail({
+          to: user.email,
+          subject: 'Confirm your AJ email change',
+          heading: 'Confirm email change',
+          body: `You asked to change your AJ account email to ${newEmail}. Click below to confirm.`,
+          url,
+        });
+      },
+    },
+  },
+  account: {
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ['google', 'github', 'twitter', 'microsoft'],
+    },
+  },
   socialProviders: {
     github: {
       clientId: serverEnv.GITHUB_CLIENT_ID,
