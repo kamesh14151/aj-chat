@@ -7,6 +7,7 @@ import type {
   coinOhlcTool,
   currencyConverterTool,
   redditSearchTool,
+  instagramSearchTool,
   retrieveTool,
   trendingMoviesTool,
   textTranslateTool,
@@ -132,6 +133,7 @@ type youtubeSearchTool = InferUITool<typeof youtubeSearchTool>;
 type coinDataByContractTool = InferUITool<typeof coinDataByContractTool>;
 type datetimeTool = InferUITool<typeof datetimeTool>;
 type createConnectorsSearchTool = InferUITool<ReturnType<typeof createConnectorsSearchTool>>;
+type instagramSearchTool = InferUITool<ReturnType<typeof instagramSearchTool>>;
 type createMemoryTools = InferUITool<SearchMemoryTool>;
 type addMemoryTools = InferUITool<AddMemoryTool>;
 type codeContextTool = InferUITool<typeof codeContextTool>;
@@ -151,6 +153,7 @@ export type ChatTools = {
   academic_search: academicSearchTool;
   youtube_search: youtubeSearchTool;
   reddit_search: redditSearchTool;
+  instagram_search: instagramSearchTool;
   retrieve: retrieveTool;
 
   // Media & Entertainment
