@@ -190,7 +190,7 @@ export async function POST(req: NextRequest) {
     const fontCode = await pdfDoc.embedFont(readFileSync(geistMonoPath));
 
     // Embed the Melllo logo PNG
-    const logoPath = path.join(process.cwd(), 'public/cropped_circle_image.png');
+    const logoPath = path.join(process.cwd(), 'public/cropped_circle_image-3.png');
     const logoImageBytes = readFileSync(logoPath);
     const logoImage = await pdfDoc.embedPng(logoImageBytes);
 

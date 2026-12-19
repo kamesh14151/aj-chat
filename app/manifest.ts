@@ -12,18 +12,18 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#171717',
     icons: [
       {
-        src: '/melllo-logo.svg',
+        src: '/cropped_circle_image-3.png',
         sizes: '1024x1024',
         type: 'image/png',
         purpose: 'maskable',
       },
       {
-        src: '/melllo-logo.svg',
+        src: '/cropped_circle_image-3.png',
         sizes: '512x512',
         type: 'image/png',
       },
       {
-        src: '/melllo-logo.svg',
+        src: '/cropped_circle_image-3.png',
         sizes: '180x180',
         type: 'image/png',
       },
