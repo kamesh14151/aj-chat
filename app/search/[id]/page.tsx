@@ -56,32 +56,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!chat) {
     return { title: 'Melllo' };
   }
-  let title;
-  // if chat is public, return title
-  if (chat.visibility === 'public') {
-    title = chat.title;
-  }
-  // if chat is private, return title
-  if (chat.visibility === 'private') {
-    if (!user) {
-      title = 'Melllo';
-    }
-    if (user!.id !== chat.userId) {
-      title = 'Melllo';
-    }
-    title = chat.title;
-  }
+  // Only expose the chat title when public or to its owner.
+  const title =
+    chat.visibility === 'public' || (user && user.id === chat.userId) ? chat.title : 'Melllo';
   return {
     title: title,
     description: 'A search in Melllo',
     openGraph: {
       title: title,
-      url: `https://aj-jade-one.vercel.app/search/${id}`,
+      url: `https://www.melllo.tech/search/${id}`,
       description: 'A search in Melllo',
       siteName: 'Melllo',
       images: [
         {
-          url: `https://aj-jade-one.vercel.app/api/og/chat/${id}`,
+          url: `https://www.melllo.tech/api/og/chat/${id}`,
           width: 1200,
           height: 630,
         },
@@ -90,20 +78,19 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     twitter: {
       card: 'summary_large_image',
       title: title,
-      url: `https://aj.ai/search/${id}`,
-      description: 'A search in aj.ai',
-      siteName: 'aj.ai',
-      creator: '@ajai',
+      url: `https://www.melllo.tech/search/${id}`,
+      description: 'A search in Melllo',
+      siteName: 'Melllo',
       images: [
         {
-          url: `https://aj.ai/api/og/chat/${id}`,
+          url: `https://www.melllo.tech/api/og/chat/${id}`,
           width: 1200,
           height: 630,
         },
       ],
     },
     alternates: {
-      canonical: `https://aj.ai/search/${id}`,
+      canonical: `https://www.melllo.tech/search/${id}`,
     },
   } as Metadata;
 }
