@@ -71,7 +71,7 @@ export const aj = customProvider({
     'aj-grok-4-fast-think': xai('grok-4-fast'),
     'aj-code': xai('grok-code-fast-1'),
     'aj-enhance': gateway('moonshotai/kimi-k2'),
-    'aj-follow-up': xaiEU('grok-4-1-fast-non-reasoning'),
+    'aj-follow-up': gateway('google/gemini-2.5-flash-lite'),
     'aj-qwen-4b': huggingface.chatModel('Qwen/Qwen3-4B-Instruct-2507:nscale'),
     'aj-qwen-4b-thinking': wrapLanguageModel({
       model: huggingface.chatModel('Qwen/Qwen3-4B-Thinking-2507:nscale'),
