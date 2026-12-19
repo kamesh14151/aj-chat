@@ -14,15 +14,18 @@ import { AuthErrorHandler } from '@/components/auth-error-handler';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://aj-jade-one.vercel.app'),
+  metadataBase: new URL('https://scira-jade-one.vercel.app'),
   title: {
     default: 'AJ - Research in speed of thought.',
     template: '%s | AJ',
   },
   description:
     'AJ is a free Agentic Research Platform that finds, analyzes, and cites information from the live web. Fast answers powered by AI.',
+  verification: {
+    google: 'r4L7kP-lRjoVIqMxSby5Kk5j_473BzzI3Ok6sZLlRxY',
+  },
   openGraph: {
-    url: 'https://aj-jade-one.vercel.app',
+    url: 'https://scira-jade-one.vercel.app',
     siteName: 'AJ',
   },
   keywords: [
