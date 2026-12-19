@@ -70,7 +70,7 @@ interface Account {
 }
 
 export default function AccountPage() {
-  const { user, isLoading } = useUser();
+  const { user, isLoading, refetch } = useUser();
   const [sessions, setSessions] = useState<SessionWithLocation[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
@@ -79,6 +79,91 @@ export default function AccountPage() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   const [sessionToView, setSessionToView] = useState<SessionWithLocation | null>(null);
+
+  const [nameInput, setNameInput] = useState('');
+  const [emailInput, setEmailInput] = useState('');
+  const [savingName, setSavingName] = useState(false);
+  const [savingEmail, setSavingEmail] = useState(false);
+  const [linkingProvider, setLinkingProvider] = useState<string | null>(null);
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
+
+  useEffect(() => { if (user?.name) setNameInput(user.name); }, [user?.name]);
+  useEffect(() => { if (user?.email) setEmailInput(user.email); }, [user?.email]);
+
+  const hasCredential = accounts.some((a) => a.providerId === 'credential');
+
+  const handleSaveName = async () => {
+    const name = nameInput.trim();
+    if (!name || name === user?.name) return;
+    setSavingName(true);
+    const { error } = await authClient.updateUser({ name });
+    setSavingName(false);
+    if (error) { toast.error(error.message || 'Failed to update name'); return; }
+    toast.success('Name updated');
+    refetch();
+  };
+
+  const handleChangeEmail = async () => {
+    const newEmail = emailInput.trim();
+    if (!newEmail || newEmail === user?.email) return;
+    setSavingEmail(true);
+    const { error } = await authClient.changeEmail({ newEmail, callbackURL: '/settings/account' });
+    setSavingEmail(false);
+    if (error) { toast.error(error.message || 'Failed to start email change'); return; }
+    toast.success('Confirmation link sent to your current email');
+  };
+
+  const handleLinkProvider = async (provider: string) => {
+    setLinkingProvider(provider);
+    const { error } = await authClient.linkSocial({
+      provider: provider as 'google' | 'github' | 'twitter' | 'microsoft',
+      callbackURL: '/settings/account',
+    });
+    if (error) { setLinkingProvider(null); toast.error(error.message || 'Failed to connect account'); }
+  };
+
+  const handleUnlinkProvider = async (providerId: string) => {
+    if (accounts.length <= 1) {
+      toast.error('This is your only sign-in method. Connect another one first.');
+      return;
+    }
+    if (!confirm(`Disconnect ${getProviderName(providerId)} from your account?`)) return;
+    const { error } = await authClient.unlinkAccount({ providerId });
+    if (error) { toast.error(error.message || 'Failed to disconnect'); return; }
+    toast.success(`${getProviderName(providerId)} disconnected`);
+    fetchAccounts();
+  };
+
+  const handleSavePassword = async () => {
+    if (newPassword.length < 8) { toast.error('Password must be at least 8 characters'); return; }
+    setSavingPassword(true);
+    try {
+      if (hasCredential) {
+        const { error } = await authClient.changePassword({
+          currentPassword, newPassword, revokeOtherSessions: true,
+        });
+        if (error) throw new Error(error.message || 'Failed to change password');
+      } else {
+        const res = await fetch('/api/auth/set-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ newPassword }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.message || 'Failed to set password');
+        }
+      }
+      toast.success(hasCredential ? 'Password changed' : 'Password set — you can now sign in with email');
+      setPasswordDialogOpen(false);
+      setCurrentPassword(''); setNewPassword('');
+      fetchAccounts();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Failed to save password');
+    } finally { setSavingPassword(false); }
+  };
 
   // Fetch sessions
   useEffect(() => {
@@ -290,9 +375,9 @@ export default function AccountPage() {
                 <div className="grid gap-2">
                   <Label htmlFor="name">Full name</Label>
                   <div className="flex gap-2">
-                    <Input id="name" defaultValue={user?.name || ''} disabled />
-                    <Button variant="outline" size="sm">
-                      Edit name
+                    <Input id="name" value={nameInput} onChange={(e) => setNameInput(e.target.value)} />
+                    <Button variant="outline" size="sm" onClick={handleSaveName} disabled={savingName || !nameInput.trim() || nameInput.trim() === user?.name}>
+                      {savingName ? 'Saving…' : 'Save name'}
                     </Button>
                   </div>
                 </div>
@@ -300,9 +385,9 @@ export default function AccountPage() {
                 <div className="grid gap-2">
                   <Label htmlFor="email">Email</Label>
                   <div className="flex gap-2">
-                    <Input id="email" defaultValue={user?.email || ''} disabled />
-                    <Button variant="outline" size="sm">
-                      Update email
+                    <Input id="email" type="email" value={emailInput} onChange={(e) => setEmailInput(e.target.value)} />
+                    <Button variant="outline" size="sm" onClick={handleChangeEmail} disabled={savingEmail || !emailInput.trim() || emailInput.trim() === user?.email}>
+                      {savingEmail ? 'Sending…' : 'Update email'}
                     </Button>
                   </div>
                 </div>
@@ -326,7 +411,7 @@ export default function AccountPage() {
                 Sign-in methods
               </CardTitle>
               <CardDescription>
-                Manage your ways of logging into xAI & Grok.
+                Manage your ways of logging into AJ.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -344,17 +429,17 @@ export default function AccountPage() {
                       </div>
                       <div>
                         <p className="font-medium">Email and password</p>
-                        <p className="text-sm text-muted-foreground">Enable login with email</p>
+                        <p className="text-sm text-muted-foreground">{hasCredential ? 'Enabled — sign in with your email and password' : 'Set a password to sign in with email'}</p>
                       </div>
                     </div>
-                    <Button variant="outline" size="sm">
-                      Enable
+                    <Button variant="outline" size="sm" onClick={() => setPasswordDialogOpen(true)}>
+                      {hasCredential ? 'Change' : 'Enable'}
                     </Button>
                   </div>
 
                   {/* OAuth Providers */}
                   {accounts.length > 0 ? (
-                    accounts.map((account) => (
+                    accounts.filter((a) => a.providerId !== 'credential').map((account) => (
                       <div key={account.id} className="flex items-center justify-between p-4 border rounded-lg">
                         <div className="flex items-center gap-3">
                           <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center text-xl">
@@ -365,15 +450,15 @@ export default function AccountPage() {
                             <p className="text-sm text-muted-foreground">{user?.email}</p>
                           </div>
                         </div>
-                        <Button variant="outline" size="sm">
-                          Disable
+                        <Button variant="outline" size="sm" onClick={() => handleUnlinkProvider(account.providerId)}>
+                          Disconnect
                         </Button>
                       </div>
                     ))
                   ) : null}
 
                   {/* Available Providers to Connect */}
-                  {['twitter', 'apple'].map((provider) => {
+                  {['google', 'github', 'twitter', 'microsoft'].map((provider) => {
                     const isConnected = accounts.some((acc) => acc.providerId.toLowerCase() === provider);
                     if (isConnected) return null;
                     
@@ -390,8 +475,8 @@ export default function AccountPage() {
                             </p>
                           </div>
                         </div>
-                        <Button variant="outline" size="sm">
-                          Connect
+                        <Button variant="outline" size="sm" onClick={() => handleLinkProvider(provider)} disabled={linkingProvider === provider}>
+                          {linkingProvider === provider ? 'Connecting…' : 'Connect'}
                         </Button>
                       </div>
                     );
@@ -416,8 +501,8 @@ export default function AccountPage() {
                   <p className="font-medium">Login with password</p>
                   <p className="text-sm text-muted-foreground">Manage the password for your account.</p>
                 </div>
-                <Button variant="outline" size="sm">
-                  Set password
+                <Button variant="outline" size="sm" onClick={() => setPasswordDialogOpen(true)}>
+                  {hasCredential ? 'Change password' : 'Set password'}
                 </Button>
               </div>
 
@@ -428,7 +513,7 @@ export default function AccountPage() {
                     Secure your account with a second factor of authentication.
                   </p>
                 </div>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" onClick={() => toast.info('Authenticator MFA setup is being enabled — check back shortly')}>
                   Enable MFA
                 </Button>
               </div>
@@ -468,7 +553,7 @@ export default function AccountPage() {
                       <h3 className="font-semibold mb-4">Current session</h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Map */}
-                        <div className="h-[250px] rounded-lg overflow-hidden border">
+                        <div className="relative isolate z-0 h-[250px] rounded-lg overflow-hidden border">
                           <SessionMap
                             city={sessions[0].location?.city}
                             region={sessions[0].location?.region}
@@ -607,6 +692,36 @@ export default function AccountPage() {
           </Card>
         </main>
 
+        {/* Set / Change Password Dialog */}
+        <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{hasCredential ? 'Change password' : 'Set a password'}</DialogTitle>
+              <DialogDescription>
+                {hasCredential ? 'Enter your current password and choose a new one.' : 'Set a password so you can also sign in with your email.'}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-2">
+              {hasCredential && (
+                <div className="grid gap-2">
+                  <Label htmlFor="current-password">Current password</Label>
+                  <Input id="current-password" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} autoComplete="current-password" />
+                </div>
+              )}
+              <div className="grid gap-2">
+                <Label htmlFor="new-password">New password</Label>
+                <Input id="new-password" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} autoComplete="new-password" placeholder="At least 8 characters" />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setPasswordDialogOpen(false)}>Cancel</Button>
+              <Button onClick={handleSavePassword} disabled={savingPassword || newPassword.length < 8}>
+                {savingPassword ? 'Saving…' : hasCredential ? 'Change password' : 'Set password'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
         {/* Delete Session Dialog */}
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent>
@@ -647,7 +762,7 @@ export default function AccountPage() {
 
         {/* View Session Dialog */}
         <Dialog open={!!sessionToView} onOpenChange={() => setSessionToView(null)}>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Session Details</DialogTitle>
               <DialogDescription>
@@ -657,7 +772,7 @@ export default function AccountPage() {
             {sessionToView && (
               <div className="space-y-6">
                 {/* Map */}
-                <div className="h-[300px] rounded-lg overflow-hidden border">
+                <div className="relative isolate z-0 h-[300px] rounded-lg overflow-hidden border">
                   <SessionMap
                     city={sessionToView.location?.city}
                     region={sessionToView.location?.region}
