@@ -3,6 +3,7 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { serverEnv } from '@/env/server';
 import { getSubtitles, getVideoDetails } from 'youtube-caption-extractor';
+import Exa from 'exa-js';
 
 interface VideoDetails {
   title?: string;
@@ -390,6 +391,35 @@ async function getVideosForMode({
   }));
 }
 
+
+async function searchYouTubeViaExa(query: string): Promise<SupadataYouTubeVideo[]> {
+  const exa = new Exa(serverEnv.EXA_API_KEY as string);
+  const { results } = await exa.search(query, {
+    numResults: SEARCH_LIMIT,
+    includeDomains: ['youtube.com'],
+    contents: { text: { maxCharacters: 1000 } },
+  } as Parameters<typeof exa.search>[1]);
+  const videos: SupadataYouTubeVideo[] = [];
+  for (const r of results as Array<{ url?: string; title?: string; text?: string; publishedDate?: string }>) {
+    const match = r.url?.match(/(?:watch\?v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    if (!match) continue;
+    videos.push({
+      type: 'video', id: match[1], title: r.title, description: r.text,
+      url: `${YOUTUBE_BASE_URL}${match[1]}`, uploadDate: r.publishedDate,
+      thumbnail: `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`,
+    });
+  }
+  return dedupeVideos(videos);
+}
+
+async function fetchOEmbed(videoUrl: string) {
+  try {
+    const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`);
+    if (!res.ok) return null;
+    return (await res.json()) as { title?: string; author_name?: string; author_url?: string; thumbnail_url?: string };
+  } catch { return null; }
+}
+
 export const youtubeSearchTool = tool({
   description: 'Search YouTube videos using Supadata and enrich them with transcripts, stats, and metadata.',
   inputSchema: z.object({
@@ -416,13 +446,16 @@ export const youtubeSearchTool = tool({
 
       console.log('🔎 Supadata YouTube search', { query, timeRange, mode, channelVideoType });
 
-      const videoResults = await getVideosForMode({
-        supadata,
-        query,
-        timeRange,
-        mode,
-        channelVideoType,
-      });
+      let videoResults: SupadataYouTubeVideo[];
+      try {
+        videoResults = await getVideosForMode({ supadata, query, timeRange, mode, channelVideoType });
+      } catch (error) {
+        console.warn('Supadata YouTube search failed, falling back to Exa:', error);
+        videoResults = await searchYouTubeViaExa(query);
+      }
+      if (videoResults.length === 0) {
+        videoResults = await searchYouTubeViaExa(query).catch(() => []);
+      }
 
       if (videoResults.length === 0) {
         console.log('ℹ️ Supadata returned no video IDs for the provided input');
@@ -456,13 +489,11 @@ export const youtubeSearchTool = tool({
               try {
                 const [transcripts, metadata] = await Promise.all([
                   buildTranscriptArtifacts(videoId, video.description),
-                  supadata.metadata({ url: video.url ?? videoUrl }).catch((error: unknown) => {
-                    console.warn(`⚠️ Supadata metadata failed for ${videoId}:`, error);
-                    return null;
-                  }),
+                  supadata.metadata({ url: video.url ?? videoUrl }).catch(() => null),
                 ]);
 
-                const metadataAuthor = metadata?.author;
+                const oembed = metadata ? null : await fetchOEmbed(videoUrl);
+                const metadataAuthor = (metadata?.author ?? (oembed ? { displayName: oembed.author_name } : undefined)) as { displayName?: string; username?: string; avatarUrl?: string } | undefined;
                 const metadataStats = metadata?.stats;
                 const metadataMedia = metadata?.media as { duration?: number; thumbnailUrl?: string } | undefined;
 
@@ -479,16 +510,17 @@ export const youtubeSearchTool = tool({
                 const processedVideo: VideoResult = {
                   ...baseResult,
                   details: {
-                    title: metadata?.title ?? video.title,
+                    title: metadata?.title ?? oembed?.title ?? video.title,
                     author_name: metadataAuthor?.displayName ?? video.channel?.name,
                     author_url:
-                      metadataAuthor?.username
+                      oembed?.author_url ?? (metadataAuthor?.username
                         ? `https://www.youtube.com/@${metadataAuthor.username}`
                         : video.channel?.id
                           ? `https://www.youtube.com/channel/${video.channel.id}`
-                          : video.channel?.url,
+                          : video.channel?.url),
                     thumbnail_url:
                       metadataMedia?.thumbnailUrl ??
+                      oembed?.thumbnail_url ??
                       video.thumbnail ??
                       `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
                     provider_name: 'YouTube',
@@ -536,7 +568,7 @@ export const youtubeSearchTool = tool({
       };
     } catch (error) {
       console.error('YouTube search error:', error);
-      throw error;
+      return { results: [], error: 'YouTube search is temporarily unavailable' };
     }
   },
 });

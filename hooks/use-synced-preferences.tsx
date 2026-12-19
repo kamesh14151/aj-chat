@@ -88,8 +88,13 @@ export function useSyncedPreferences<T extends PreferenceValue>(
   // Track pending saves to prevent overwriting local changes with stale DB data
   const pendingSaveRef = useRef<boolean>(false);
 
-  // Initialize with localStorage value immediately
-  const [localValue, setLocalValue] = useState<T>(() => getStoredValue(key, defaultValue));
+  // Start with the default so SSR and first client render match (React #418
+  // hydration mismatch otherwise), then load the stored value after mount.
+  const [localValue, setLocalValue] = useState<T>(defaultValue);
+  useEffect(() => {
+    setLocalValue(getStoredValue(key, defaultValue));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   // Fetch preferences from DB
   const { data: dbPreferences } = useQuery({

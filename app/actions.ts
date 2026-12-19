@@ -3450,6 +3450,10 @@ export async function createConnectorAction(provider: ConnectorProvider) {
     return { success: true, authLink };
   } catch (error) {
     console.error('Error creating connector:', error);
+    const message = error instanceof Error ? error.message : '';
+    if (/Pro plan|403/.test(message)) {
+      return { success: false, error: 'Connectors need a Supermemory Pro plan on the server account. Please contact the admin.' };
+    }
     return { success: false, error: 'Failed to create connector' };
   }
 }

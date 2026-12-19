@@ -44,16 +44,34 @@ export function academicSearchTool(dataStream?: UIMessageStreamWriter<ChatMessag
               },
             });
 
-            const firecrawlResults = await firecrawl.search(query, {
-              categories: ['research', 'pdf'],
-              limit: currentMaxResults,
-              scrapeOptions: {
-                storeInCache: true,
-              },
-            });
+            let processedResults: Array<{ url: string; title: string; summary: string }> = [];
+            try {
+              const firecrawlResults = await firecrawl.search(query, {
+                categories: ['research', 'pdf'],
+                limit: currentMaxResults,
+                scrapeOptions: { storeInCache: true },
+              });
+              processedResults = (firecrawlResults.web || []).map((result) => ({
+                url: (result as SearchResultWeb).url || '',
+                title: (result as SearchResultWeb).title || '',
+                summary: (result as SearchResultWeb).description || '',
+              }));
+            } catch (firecrawlError) {
+              console.warn('Firecrawl academic search failed, falling back to Exa:', firecrawlError);
+            }
 
-            // check if firecrawlResults.web is defined
-            if (!firecrawlResults.web) {
+            if (processedResults.length === 0) {
+              const { results } = await exa.search(query, {
+                numResults: Math.min(Math.max(currentMaxResults, 10), 25),
+                category: 'research paper',
+                contents: { text: { maxCharacters: 2000 } },
+              } as Parameters<typeof exa.search>[1]);
+              processedResults = (results as Array<{ url: string; title?: string; text?: string }>).map((r) => ({
+                url: r.url, title: r.title || r.url, summary: r.text || '',
+              }));
+            }
+
+            if (processedResults.length === 0) {
               // Send completion notification with 0 results
               dataStream?.write({
                 type: 'data-query_completion',
@@ -72,12 +90,6 @@ export function academicSearchTool(dataStream?: UIMessageStreamWriter<ChatMessag
                 results: [],
               };
             }
-
-            const processedResults = firecrawlResults.web.map((result) => ({
-              url: (result as SearchResultWeb).url || '',
-              title: (result as SearchResultWeb).title || '',
-              summary: (result as SearchResultWeb).description || '',
-            }));
 
             const resultsCount = processedResults.length;
 

@@ -3,6 +3,8 @@ import { z } from 'zod';
 import Parallel from 'parallel-web';
 import { UIMessageStreamWriter } from 'ai';
 import { ChatMessage } from '@/lib/types';
+import Exa from 'exa-js';
+import { serverEnv } from '@/env/server';
 
 const client = new Parallel({ apiKey: process.env.PARALLEL_API_KEY });
 
@@ -51,7 +53,9 @@ export function redditSearchTool(dataStream?: UIMessageStreamWriter<ChatMessage>
           },
         });
 
-        const data = await client.beta.search({
+        let data: { results: Array<{ url: string; title?: string | null; excerpts?: unknown; publish_date?: string | null }> };
+        try {
+          data = await client.beta.search({
           objective: query,
           mode: 'one-shot',
           max_results: currentMaxResults < 10 ? 10 : currentMaxResults,
@@ -61,11 +65,25 @@ export function redditSearchTool(dataStream?: UIMessageStreamWriter<ChatMessage>
           source_policy: {
             include_domains: ['reddit.com'],
           },
-          fetch_policy: {
-            max_age_seconds: 6000,
-            timeout_seconds: 120,
-          },
-        });
+            fetch_policy: {
+              max_age_seconds: 6000,
+              timeout_seconds: 120,
+            },
+          });
+        } catch (parallelError) {
+          console.warn('Parallel Reddit search failed, falling back to Exa:', parallelError);
+          const exa = new Exa(serverEnv.EXA_API_KEY as string);
+          const { results } = await exa.search(query, {
+            numResults: Math.min(Math.max(currentMaxResults, 10), 25),
+            includeDomains: ['reddit.com'],
+            contents: { text: { maxCharacters: 4000 } },
+          } as Parameters<typeof exa.search>[1]);
+          data = {
+            results: (results as Array<{ url: string; title?: string; text?: string; publishedDate?: string }>).map((r) => ({
+              url: r.url, title: r.title, excerpts: r.text ? [r.text] : [], publish_date: r.publishedDate,
+            })),
+          };
+        }
 
         const processedResults = data.results.map((result) => {
           const subredditMatch = typeof result.url === 'string' ? result.url.match(/reddit\.com\/r\/([^/]+)/i) : null;
