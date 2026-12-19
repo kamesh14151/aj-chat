@@ -90,7 +90,7 @@ export default function ApiPlatformPage() {
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <span>Developed by</span>
-            <span className="font-semibold text-foreground">MELLO STUDIOZ</span>
+            <span className="font-semibold text-foreground">AJ STUDIOZ</span>
           </div>
         </div>
 
@@ -244,7 +244,7 @@ export default function ApiPlatformPage() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">Developer</p>
-                  <p className="font-semibold">MELLO STUDIOZ</p>
+                  <p className="font-semibold">AJ STUDIOZ</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">Region</p>
@@ -317,7 +317,7 @@ export default function ApiPlatformPage() {
                 <Rocket className="h-4 w-4 text-primary" />
               </div>
               <div className="flex-1 space-y-1">
-                <p className="font-medium">Proprietary AI Model by MELLO STUDIOZ</p>
+                <p className="font-medium">Proprietary AI Model by AJ STUDIOZ</p>
                 <p className="text-sm text-muted-foreground">
                   BYTE Mini is our proprietary large language model with 70 billion parameters, designed for high-performance conversational AI.
                   Hosted in South India for optimal latency and reliability across the region.

@@ -12,18 +12,18 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#171717',
     icons: [
       {
-        src: '/icon-maskable.png',
+        src: '/cropped_circle_image.png',
         sizes: '1024x1024',
         type: 'image/png',
         purpose: 'maskable',
       },
       {
-        src: '/icon.png',
+        src: '/cropped_circle_image.png',
         sizes: '512x512',
         type: 'image/png',
       },
       {
-        src: '/apple-icon.png',
+        src: '/cropped_circle_image.png',
         sizes: '180x180',
         type: 'image/png',
       },

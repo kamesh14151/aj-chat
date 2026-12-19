@@ -229,7 +229,7 @@ export default function TermsPage() {
             <div className="flex items-center gap-3">
               <AJLogo className="size-4" />
               <span className="text-xs text-muted-foreground">
-                © {new Date().getFullYear()} Mello
+                © {new Date().getFullYear()} Mello by AJ STUDIOZ
               </span>
             </div>
             <div className="flex items-center gap-6">

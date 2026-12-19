@@ -17,7 +17,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
     const bgImageBase64 = `data:image/png;base64,${bgImageData.toString('base64')}`;
 
     // Read the Mello logo
-    const logoPath = path.join(process.cwd(), 'public', 'aj-logo.png');
+    const logoPath = path.join(process.cwd(), 'public', 'cropped_circle_image.png');
     const logoData = await fs.promises.readFile(logoPath);
     const logoBase64 = `data:image/png;base64,${logoData.toString('base64')}`;
 
