@@ -3449,7 +3449,7 @@ export async function createConnectorAction(provider: ConnectorProvider) {
     if (!process.env.NOTION_CLIENT_ID) {
       return { success: false, error: 'Notion connector is not configured yet. Admin must create a Notion integration and set NOTION_CLIENT_ID / NOTION_CLIENT_SECRET.' };
     }
-    const base = process.env.BETTER_AUTH_URL || 'https://scira-jade-one.vercel.app';
+    const base = process.env.BETTER_AUTH_URL || 'https://www.melllo.tech';
     const params = new URLSearchParams({
       client_id: process.env.NOTION_CLIENT_ID,
       response_type: 'code',
