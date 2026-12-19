@@ -57,6 +57,14 @@ export function SocialSearchResults({ result }: { result: SocialSearchOutput | n
   if (!result?.searches?.length) return null;
 
   const queryTerms = result.searches.map((s) => normalize(s.query.replace(/^@/, ''))).filter((q) => q.length >= 3);
+  // Distinctive context words from queries (college/company/city) boost matching cards.
+  const contextWords = Array.from(
+    new Set(
+      result.searches
+        .flatMap((s) => s.query.toLowerCase().split(/[^a-z0-9]+/))
+        .filter((w) => w.length >= 4 && !['instagram', 'linkedin', 'youtube', 'github', 'profile', 'reels', 'college', 'university', 'student'].includes(w)),
+    ),
+  );
   const seen = new Set<string>();
   const scored: Array<{ card: SocialResult & { platform: string; username: string | null }; score: number }> = [];
 
@@ -76,6 +84,10 @@ export function SocialSearchResults({ result }: { result: SocialSearchOutput | n
           if (titleNorm.includes(term)) score += 20;
         }
         if (username) score += 15;
+        const haystack = `${r.title || ''} ${r.excerpt || ''}`.toLowerCase();
+        for (const word of contextWords) {
+          if (haystack.includes(word)) score += 25;
+        }
         // Only show cards that actually match the searched person.
         if (score >= 40) scored.push({ card: { ...r, platform, username }, score });
       }

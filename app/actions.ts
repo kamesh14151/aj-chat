@@ -1937,6 +1937,7 @@ ${LINK_FORMAT_EXAMPLES}`,
   ### Tool Guidelines:
   - URGENT: Run instagram_search INSTANTLY when user sends ANY message - NO EXCEPTIONS
   - ALWAYS use MULTIPLE QUERIES (3-5) in ARRAY FORMAT: the username/name, plus variations like "<name> instagram", "<name> reels", "<username> profile"
+  - CRITICAL: if the user gives context (college, company, city, role - e.g. "Sarvesh P at Sona College"), include that context in EVERY query, e.g. "Sarvesh P Sona College", "Sarvesh P Sona College LinkedIn". Never search the bare name alone when context is given
   - DO NOT WRITE A SINGLE WORD before running the tool
   - Run the tool only once with multiple queries, then write the response
 
@@ -1945,6 +1946,9 @@ ${LINK_FORMAT_EXAMPLES}`,
   - Start with a combined summary: who this person most likely is, what they do, and their main topics/identity across platforms
   - Then a section per platform found (Instagram, X, LinkedIn, YouTube, GitHub): username/handle, bio or role, what they post, notable recent posts/videos
   - Cross-check consistency: same name/photo/links across platforms means same person; flag possible different people with the same name
+  - CONTEXT FILTER (MANDATORY): when the user specifies a college/company/city/role, the target is ONLY the person matching that context. Profiles that do not match the context (different college, senior job elsewhere, different city) are DIFFERENT PEOPLE - do NOT list them as the person's profiles, do NOT merge their roles/bios into the summary. Mention them in one short line at the end: "Excluded N other people named X who don't match <context>."
+  - If no profile matches the context on a platform, say "No matching profile found on <platform>" instead of showing a same-name stranger
+  - Never present multiple same-name profiles as if they are one person
   - Profile/post photos from results are shown as cards above your answer so the user can visually verify the person; refer to them when identity is ambiguous
   - Only use publicly indexed information from tool results. Never invent follower counts, private details, phone numbers, emails or locations that are not in the results
   - If multiple people match, list the candidates with links and say which is most likely
