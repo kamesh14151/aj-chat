@@ -183,7 +183,7 @@ export async function getDirectConnectorStatus(userId: string, provider: Connect
 }
 
 export async function listDirectConnections(userId: string) {
-  const connections: Array<Record<string, unknown>> = [];
+  const connections: Array<{ id: string; provider: string; createdAt: string | Date | null; metadata: Record<string, any> }> = [];
   if (await isDriveConnected(userId)) {
     connections.push({ id: 'google-drive', provider: 'google-drive', createdAt: new Date().toISOString(), metadata: {} });
   }
