@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   description:
     'Melllo is a free Agentic Research Platform that finds, analyzes, and cites information from the live web. Fast answers powered by AI.',
   icons: {
-    icon: '/melllo-logo.svg',
-    shortcut: '/melllo-logo.svg',
-    apple: '/melllo-logo.svg',
+    icon: '/cropped_circle_image-3.png',
+    shortcut: '/cropped_circle_image-3.png',
+    apple: '/cropped_circle_image-3.png',
   },
   verification: {
     google: 'r4L7kP-lRjoVIqMxSby5Kk5j_473BzzI3Ok6sZLlRxY',

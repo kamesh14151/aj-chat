@@ -37,12 +37,12 @@ export function AJLogo({
 
   return (
     <Image
-      src="/melllo-logo.svg"
+      src="/cropped_circle_image-3.png"
       alt="Melllo Logo"
       width={width || 32}
       height={height || 32}
       className={className}
-      style={{ display: 'block' }}
+      style={{ display: 'block', borderRadius: '50%' }}
     />
   );
 }
