@@ -29,9 +29,24 @@ export const metadata: Metadata = {
   verification: {
     google: 'r4L7kP-lRjoVIqMxSby5Kk5j_473BzzI3Ok6sZLlRxY',
   },
+  alternates: {
+    canonical: 'https://www.melllo.tech',
+  },
   openGraph: {
+    type: 'website',
     url: 'https://www.melllo.tech',
     siteName: 'Melllo',
+    title: 'Melllo - Research in speed of thought.',
+    description:
+      'Melllo is a free agentic research platform that finds, analyzes, and cites information from the live web. Fast answers powered by AI.',
+    images: [{ url: '/cropped_circle_image-3.png', width: 976, height: 976, alt: 'Melllo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Melllo - Research in speed of thought.',
+    description:
+      'Free agentic research platform that finds, analyzes, and cites information from the live web.',
+    images: ['/cropped_circle_image-3.png'],
   },
   keywords: [
     'agentic research platform',
@@ -40,8 +55,6 @@ export const metadata: Metadata = {
     'agentic search engine',
     'agentic search platform',
     'agentic search tool',
-    'aj search',
-    'aj.ai',
     'free ai search',
     'ai search',
     'ai research tool',
@@ -51,19 +64,10 @@ export const metadata: Metadata = {
     'chatgpt alternative',
     'ai search engine',
     'search engine',
-    'aj ai',
     'Melllo',
-    'aj AI',
     'Melllo.AI',
-    'aj github',
     'ai search engine',
     'Melllo',
-    'aj',
-    'aj.app',
-    'aj ai',
-    'aj ai app',
-    'aj',
-    'MiniPerplx',
     'Melllo AI',
     'Perplexity alternatives',
     'Perplexity AI alternatives',
@@ -73,12 +77,7 @@ export const metadata: Metadata = {
     'ai search',
     'minimal ai search',
     'minimal ai search alternatives',
-    'Melllo (Formerly MiniPerplx)',
     'AI Search Engine',
-    'mplx.run',
-    'mplx ai',
-    'zaid mukaddam',
-    'aj.how',
     'search engine',
     'AI',
     'perplexity',
@@ -151,6 +150,38 @@ export default async function RootLayout({
         className={`${sfPro.variable} ${beVietnamPro.variable} ${baumans.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'WebSite',
+                  name: 'Melllo',
+                  url: 'https://www.melllo.tech',
+                  description:
+                    'Free agentic research platform that finds, analyzes, and cites information from the live web.',
+                },
+                {
+                  '@type': 'Organization',
+                  name: 'AJ STUDIOZ',
+                  url: 'https://www.melllo.tech',
+                  logo: 'https://www.melllo.tech/cropped_circle_image-3.png',
+                  email: 'meow@melllo.ai',
+                },
+                {
+                  '@type': 'SoftwareApplication',
+                  name: 'Melllo',
+                  applicationCategory: 'SearchApplication',
+                  operatingSystem: 'Web',
+                  url: 'https://www.melllo.tech',
+                  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                },
+              ],
+            }),
+          }}
+        />
         <NuqsAdapter>
           <Providers>
             <AuthErrorHandler />
