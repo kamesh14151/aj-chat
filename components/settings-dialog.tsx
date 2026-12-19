@@ -1910,7 +1910,15 @@ export function ConnectorsSection({ user }: { user: any }) {
     setConnectingProvider(provider);
     try {
       const result = await createConnectorAction(provider);
-      if (result.success && result.authLink) {
+      if (result.success && (result as { linkSocial?: string }).linkSocial === 'google') {
+        const { authClient } = await import('@/lib/auth-client');
+        const { error } = await authClient.linkSocial({
+          provider: 'google',
+          callbackURL: '/settings?tab=connectors',
+          scopes: ['https://www.googleapis.com/auth/drive.readonly'],
+        });
+        if (error) toast.error(error.message || 'Failed to connect Google Drive');
+      } else if (result.success && result.authLink) {
         window.location.href = result.authLink;
       } else {
         toast.error(result.error || 'Failed to connect');
@@ -1979,8 +1987,7 @@ export function ConnectorsSection({ user }: { user: any }) {
         <HugeiconsIcon icon={InformationCircleIcon} className="h-4 w-4 text-primary" />
         <AlertTitle className="text-foreground">Connectors Available in Beta</AlertTitle>
         <AlertDescription className="text-muted-foreground">
-          Connectors are now available for all users! Please note that this feature is in beta and there may be breaking
-          changes as we continue to improve the experience.
+          Google Drive and Notion connect directly to your accounts. Search runs live against your documents — nothing is copied to a third party.
         </AlertDescription>
       </Alert>
 
@@ -2184,18 +2191,6 @@ export function ConnectorsSection({ user }: { user: any }) {
           })}
         </div>
 
-      <div className={cn('text-center', isMobile ? 'pt-1' : 'pt-2')}>
-        <div className="flex items-center gap-2 justify-center">
-          <p className={cn('text-muted-foreground', isMobile ? 'text-[10px]' : 'text-xs')}>powered by</p>
-          <Image
-            src="/supermemory.svg"
-            alt="Connectors"
-            className="invert dark:invert-0"
-            width={isMobile ? 100 : 120}
-            height={isMobile ? 100 : 120}
-          />
-        </div>
-      </div>
     </div>
   );
 }

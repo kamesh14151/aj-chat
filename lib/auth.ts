@@ -328,6 +328,8 @@ export const auth = betterAuth({
     google: {
       clientId: serverEnv.GOOGLE_CLIENT_ID,
       clientSecret: serverEnv.GOOGLE_CLIENT_SECRET,
+      accessType: 'offline',
+      prompt: 'select_account consent',
     },
     twitter: {
       clientId: serverEnv.TWITTER_CLIENT_ID,
