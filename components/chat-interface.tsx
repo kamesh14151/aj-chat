@@ -64,7 +64,7 @@ import { SEARCH_LIMITS } from '@/lib/constants';
 import { ChatSDKError } from '@/lib/errors';
 import { cn, SearchGroupId } from '@/lib/utils';
 import { requiresProSubscription } from '@/ai/providers';
-import { ConnectorProvider } from '@/lib/connectors';
+import { ConnectorProvider } from '@/lib/connector-configs';
 
 // State management imports
 import { chatReducer, createInitialState } from '@/components/chat-state';
