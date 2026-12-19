@@ -47,7 +47,7 @@ export function instagramSearchTool(dataStream?: UIMessageStreamWriter<ChatMessa
     inputSchema: z.object({
       queries: z
         .array(z.string().max(200))
-        .describe('Array of search queries: usernames, person names or topics. Minimum 1, recommended 3-5.')
+        .describe('Array of search queries. If user gave context (college/company/city), include it in every query, e.g. "Sarvesh P Sona College LinkedIn". Minimum 1, recommended 3-5.')
         .min(1)
         .max(5),
       maxResults: z.array(z.number()).optional().describe('Maximum results per query per platform. Default 6.'),
